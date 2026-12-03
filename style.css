@@ -987,3 +987,48 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .grupo-capitulo,.item-reflexion { animation:none !important; }
 }
+
+
+/* PULIDO FINAL: lectura táctil, estados claros y navegación accesible. */
+.pagina {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.item-biblioteca:focus-visible,
+.boton-cerrar-biblioteca:focus-visible,
+.boton-icono:focus-visible {
+  outline: 2px solid #f0d18a;
+  outline-offset: 3px;
+}
+.item-biblioteca:active,
+.boton-icono:active,
+.boton-cerrar-biblioteca:active {
+  transform: scale(.985);
+}
+.item-reflexion {
+  line-height: 1.35;
+}
+@media (max-width: 700px) {
+  .biblioteca {
+    width: min(390px, 90vw);
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+  }
+  .biblioteca-header {
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+  .lista-biblioteca {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .pagina {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina.pasando-adelante,
+  .pagina.pasando-atras {
+    animation: none !important;
+    transform: none !important;
+  }
+}
