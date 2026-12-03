@@ -1117,3 +1117,43 @@ if (fondoBiblioteca) {
 }
 
 crearBiblioteca();
+
+/* PASAR PÁGINAS DESLIZANDO EL DEDO O ARRASTRANDO EL RATÓN. */
+(() => {
+  const superficie = document.querySelector(".libro-hoja");
+  if (!superficie) return;
+
+  let inicioX = 0;
+  let inicioY = 0;
+  let gestoActivo = false;
+
+  superficie.addEventListener("pointerdown", (evento) => {
+    if (evento.pointerType === "mouse" && evento.button !== 0) return;
+    inicioX = evento.clientX;
+    inicioY = evento.clientY;
+    gestoActivo = true;
+  }, { passive: true });
+
+  superficie.addEventListener("pointerup", (evento) => {
+    if (!gestoActivo) return;
+    gestoActivo = false;
+
+    const cambioX = evento.clientX - inicioX;
+    const cambioY = evento.clientY - inicioY;
+
+    // Solo cambia de página con un gesto claramente horizontal.
+    if (Math.abs(cambioX) < 65 || Math.abs(cambioX) < Math.abs(cambioY) * 1.35) return;
+
+    if (cambioX < 0 && paginaActual < paginas.length - 1) {
+      paginaActual++;
+      mostrarPagina();
+    } else if (cambioX > 0 && paginaActual > 0) {
+      paginaActual--;
+      mostrarPagina();
+    }
+  }, { passive: true });
+
+  superficie.addEventListener("pointercancel", () => {
+    gestoActivo = false;
+  }, { passive: true });
+})();
