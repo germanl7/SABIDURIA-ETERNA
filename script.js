@@ -19,6 +19,9 @@ const botonMenu = document.getElementById("botonMenu");
 const biblioteca = document.getElementById("biblioteca");
 const cerrarBiblioteca = document.getElementById("cerrarBiblioteca");
 const listaBiblioteca = document.getElementById("listaBiblioteca");
+const listaFavoritos = document.getElementById("listaFavoritos");
+const favoritoActual = document.getElementById("favoritoActual");
+const pantallaCompleta = document.getElementById("pantallaCompleta");
 
 
 /* =====================================================
@@ -792,6 +795,47 @@ const paginas = [
 ===================================================== */
 
 let paginaActual = 0;
+let direccionAnimacion = "adelante";
+const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
+const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
+let favoritos = cargarFavoritos();
+
+function cargarFavoritos() {
+    try {
+        const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
+        return Array.isArray(guardados) ? guardados.filter(n => Number.isInteger(n) && n >= 0 && n < paginas.length) : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function guardarLectura() {
+    try { localStorage.setItem(CLAVE_LECTURA, String(paginaActual)); } catch (error) {}
+}
+
+function cambiarPagina(nuevaPagina, direccion) {
+    if (nuevaPagina < 0 || nuevaPagina >= paginas.length || nuevaPagina === paginaActual) return;
+    direccionAnimacion = direccion || (nuevaPagina > paginaActual ? "adelante" : "atras");
+    paginaActual = nuevaPagina;
+    mostrarPagina();
+}
+
+function actualizarBotonFavorito() {
+    if (!favoritoActual) return;
+    const esReflexion = paginas[paginaActual]?.tipo === "reflexion";
+    const guardado = favoritos.includes(paginaActual);
+    favoritoActual.disabled = !esReflexion;
+    favoritoActual.textContent = guardado ? "★" : "☆";
+    favoritoActual.setAttribute("aria-pressed", String(guardado));
+    favoritoActual.setAttribute("aria-label", guardado ? "Quitar de favoritos" : "Guardar reflexión favorita");
+    favoritoActual.title = esReflexion ? (guardado ? "Quitar de favoritos" : "Guardar en favoritos") : "Disponible en las reflexiones";
+}
+
+function guardarFavoritos() {
+    try { localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify(favoritos)); } catch (error) {}
+    actualizarBotonFavorito();
+    crearListaFavoritos();
+}
 
 
 /* =====================================================
@@ -802,7 +846,11 @@ function mostrarPagina() {
 
     const contenido = paginas[paginaActual];
 
+    guardarLectura();
+    pagina.classList.remove("pasando-adelante", "pasando-atras");
     pagina.innerHTML = "";
+    void pagina.offsetWidth;
+    pagina.classList.add(direccionAnimacion === "atras" ? "pasando-atras" : "pasando-adelante");
 
 
     /* ==========================================
@@ -910,6 +958,7 @@ function mostrarPagina() {
     =========================================== */
 
     pagina.scrollTop = 0;
+    actualizarBotonFavorito();
 }
 
 
@@ -923,7 +972,10 @@ abrirLibro.addEventListener("click", () => {
 
     libro.classList.remove("oculto");
 
-    paginaActual = 0;
+    try {
+        const ultima = Number(localStorage.getItem(CLAVE_LECTURA));
+        paginaActual = Number.isInteger(ultima) && ultima >= 0 && ultima < paginas.length ? ultima : 0;
+    } catch (error) { paginaActual = 0; }
 
     mostrarPagina();
 
@@ -976,9 +1028,7 @@ siguiente.addEventListener("click", () => {
 
     if (paginaActual < paginas.length - 1) {
 
-        paginaActual++;
-
-        mostrarPagina();
+        cambiarPagina(paginaActual + 1, "adelante");
 
     }
 
@@ -993,14 +1043,49 @@ anterior.addEventListener("click", () => {
 
     if (paginaActual > 0) {
 
-        paginaActual--;
-
-        mostrarPagina();
+        cambiarPagina(paginaActual - 1, "atras");
 
     }
 
 });
 
+
+
+// Guardar o quitar la reflexión visible de favoritos.
+if (favoritoActual) {
+    favoritoActual.addEventListener("click", () => {
+        if (paginas[paginaActual]?.tipo !== "reflexion") return;
+        favoritos = favoritos.includes(paginaActual)
+            ? favoritos.filter(indice => indice !== paginaActual)
+            : [...favoritos, paginaActual];
+        guardarFavoritos();
+    });
+}
+
+// Pantalla completa, con modo ampliado alternativo si el navegador no ofrece Fullscreen API.
+if (pantallaCompleta) {
+    pantallaCompleta.addEventListener("click", async () => {
+        try {
+            if (!document.fullscreenElement && libro.requestFullscreen) {
+                await libro.requestFullscreen();
+            } else if (document.fullscreenElement && document.exitFullscreen) {
+                await document.exitFullscreen();
+            } else {
+                libro.classList.toggle("pantalla-completa");
+            }
+        } catch (error) {
+            libro.classList.toggle("pantalla-completa");
+        }
+    });
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && libro.classList.contains("pantalla-completa")) {
+        libro.classList.remove("pantalla-completa");
+    }
+});
+
+// Al salir con Escape se conserva la página; en pantalla completa primero se sale de esa vista.
 
 /* =====================================================
    TECLADO
@@ -1017,9 +1102,7 @@ document.addEventListener("keydown", (evento) => {
 
         if (paginaActual < paginas.length - 1) {
 
-            paginaActual++;
-
-            mostrarPagina();
+            cambiarPagina(paginaActual + 1, "adelante");
 
         }
 
@@ -1030,9 +1113,7 @@ document.addEventListener("keydown", (evento) => {
 
         if (paginaActual > 0) {
 
-            paginaActual--;
-
-            mostrarPagina();
+            cambiarPagina(paginaActual - 1, "atras");
 
         }
 
@@ -1040,11 +1121,16 @@ document.addEventListener("keydown", (evento) => {
 
 
     if (evento.key === "Escape") {
-
+        if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen();
+            return;
+        }
+        if (libro.classList.contains("pantalla-completa")) {
+            libro.classList.remove("pantalla-completa");
+            return;
+        }
         libro.classList.add("oculto");
-
         inicio.classList.remove("oculto");
-
     }
 
 });
@@ -1079,28 +1165,50 @@ function actualizarEstadoBiblioteca(abierta) {
 
 function crearBiblioteca() {
     if (!listaBiblioteca) return;
-
     listaBiblioteca.innerHTML = "";
 
     paginas.forEach((item, indice) => {
         const boton = document.createElement("button");
         boton.type = "button";
         boton.classList.add("item-biblioteca");
-
         if (item.tipo === "capitulo") {
             boton.classList.add("item-capitulo");
             boton.textContent = `📖 ${item.numero} — ${item.titulo}`;
         } else {
             boton.textContent = `• ${item.titulo}`;
         }
-
         boton.addEventListener("click", () => {
-            paginaActual = indice;
-            mostrarPagina();
+            cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
             actualizarEstadoBiblioteca(false);
         });
-
         listaBiblioteca.appendChild(boton);
+    });
+    crearListaFavoritos();
+}
+
+function crearListaFavoritos() {
+    if (!listaFavoritos) return;
+    listaFavoritos.innerHTML = "";
+    const guardados = favoritos.filter(indice => paginas[indice]?.tipo === "reflexion");
+
+    if (!guardados.length) {
+        const vacio = document.createElement("p");
+        vacio.className = "favoritos-vacios";
+        vacio.textContent = "Todavía no has guardado reflexiones.";
+        listaFavoritos.appendChild(vacio);
+        return;
+    }
+
+    guardados.forEach(indice => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "item-biblioteca item-favorito";
+        boton.textContent = `★ ${paginas[indice].titulo}`;
+        boton.addEventListener("click", () => {
+            cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
+            actualizarEstadoBiblioteca(false);
+        });
+        listaFavoritos.appendChild(boton);
     });
 }
 
@@ -1145,11 +1253,9 @@ crearBiblioteca();
     if (Math.abs(cambioX) < 65 || Math.abs(cambioX) < Math.abs(cambioY) * 1.35) return;
 
     if (cambioX < 0 && paginaActual < paginas.length - 1) {
-      paginaActual++;
-      mostrarPagina();
+      cambiarPagina(paginaActual + 1, "adelante");
     } else if (cambioX > 0 && paginaActual > 0) {
-      paginaActual--;
-      mostrarPagina();
+      cambiarPagina(paginaActual - 1, "atras");
     }
   }, { passive: true });
 
