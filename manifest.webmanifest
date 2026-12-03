@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Sabiduría Eterna | Filosofía y Reflexiones",
+  "short_name": "Sabiduría Eterna",
+  "description": "Un libro de filosofía y reflexiones para pensar, aprender y encontrar sabiduría en la vida.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090806",
+  "theme_color": "#090806",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
