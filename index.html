@@ -4,8 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090806">
-  <meta name="description" content="Sabiduría Eterna: filosofía y reflexiones para pensar, aprender y seguir adelante.">
-  <title>Sabiduría Eterna | Filosofía y Reflexiones</title>
+  <meta name="description" content="Sabiduría Eterna: un libro de filosofía y reflexiones sobre la vida, la esperanza, el pensamiento y la sabiduría.">
+  <meta name="author" content="Sabiduría Eterna">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://germanl7.github.io/SABIDURIA-ETERNA/">
+  <title>Sabiduría Eterna | Libro de Filosofía y Reflexiones</title>
+
+  <meta property="og:type" content="book">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Sabiduría Eterna">
+  <meta property="og:title" content="Sabiduría Eterna | Filosofía y Reflexiones">
+  <meta property="og:description" content="Un libro de filosofía y reflexiones para pensar, aprender y encontrar sabiduría en la vida.">
+  <meta property="og:url" content="https://germanl7.github.io/SABIDURIA-ETERNA/">
+  <meta property="og:image" content="https://germanl7.github.io/SABIDURIA-ETERNA/portada.jpg">
+  <meta property="og:image:alt" content="Portada del libro Sabiduría Eterna de la Filosofía y Reflexiones">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sabiduría Eterna | Filosofía y Reflexiones">
+  <meta name="twitter:description" content="Un libro de filosofía y reflexiones para pensar, aprender y encontrar sabiduría en la vida.">
+  <meta name="twitter:image" content="https://germanl7.github.io/SABIDURIA-ETERNA/portada.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="portada.jpg">
+  <link rel="preload" as="image" href="portada.jpg" fetchpriority="high">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -17,7 +40,7 @@
       <div class="inicio-marco">
         <div class="cover-inner">
           <button id="abrirLibro" class="portada-clicable" type="button" aria-label="Abrir el libro">
-            <img class="cover-image" src="portada.jpg" alt="Portada de Sabiduría Eterna de la Filosofía y Reflexiones, en negro y dorado, con filósofos clásicos, el Partenón y un libro abierto.">
+            <img class="cover-image" src="portada.jpg" fetchpriority="high" decoding="async" alt="Portada de Sabiduría Eterna de la Filosofía y Reflexiones, en negro y dorado, con filósofos clásicos, el Partenón y un libro abierto.">
           </button>
         </div>
       </div>
@@ -63,5 +86,12 @@
     </section>
   </main>
   <script src="script.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
