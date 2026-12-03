@@ -385,3 +385,42 @@ body {
 .pie-ornamento {
   color: #a98249;
 }
+
+
+/* Portada centrada y a tamaño moderado; las hojas marfil son solo las páginas de lectura. */
+.escenario {
+  padding: 34px 18px;
+  background: #000;
+}
+.inicio {
+  width: min(690px, 100%);
+  margin: 0 auto;
+  padding: 8px 18px 38px;
+}
+.inicio-marco,
+.cover-inner {
+  width: 100%;
+}
+.portada-clicable {
+  width: min(100%, 610px);
+  max-width: 610px;
+  margin: 0 auto;
+}
+.portada-clicable .cover-image {
+  width: 100%;
+  max-width: 610px;
+  height: auto;
+}
+@media(max-width:700px) {
+  .escenario {
+    padding: 12px 5px 28px;
+  }
+  .inicio {
+    width: 100%;
+    padding: 4px 7px 34px;
+  }
+  .portada-clicable {
+    width: 100%;
+    max-width: 610px;
+  }
+}
