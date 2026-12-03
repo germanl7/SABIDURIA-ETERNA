@@ -200,3 +200,55 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4p
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+/* PORTADA REAL DEL LIBRO: imagen proporcionada por el autor */
+.inicio {
+  width: min(690px, 100%);
+  padding: 8px 18px 38px;
+}
+.inicio-marco {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.inicio-marco::before,
+.inicio-marco::after {
+  content: none;
+}
+.cover-inner {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cover-image {
+  display: block;
+  width: min(100%, 610px);
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid rgba(224, 185, 107, .9);
+  box-shadow: 0 24px 65px rgba(0,0,0,.78), 0 0 0 5px rgba(177,130,55,.12);
+}
+.cover-inner .boton-principal {
+  margin-top: 28px;
+}
+.credito-inicio {
+  bottom: 0;
+}
+@media(max-width:700px) {
+  .inicio {
+    padding: 4px 7px 34px;
+  }
+  .cover-image {
+    width: 100%;
+    border-width: 1px;
+    box-shadow: 0 14px 36px rgba(0,0,0,.72), 0 0 0 3px rgba(177,130,55,.12);
+  }
+  .cover-inner .boton-principal {
+    margin-top: 22px;
+  }
+}
