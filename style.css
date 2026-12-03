@@ -455,3 +455,213 @@ body {
     max-width: 390px;
   }
 }
+
+
+/* AJUSTE RESPONSIVE FINAL: portada proporcionada y lector cómodo en celular. */
+.escenario {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 16px;
+}
+.inicio {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 0;
+}
+.portada-clicable {
+  display: block;
+  width: min(100%, 400px);
+  max-width: 400px;
+  margin: 0 auto;
+}
+.portada-clicable .cover-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Las hojas marfil contienen el texto; no se modifica el contenido. */
+.libro-hoja {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 62%),
+    linear-gradient(120deg, #e9dcc0, #f5ecd9 50%, #e9dcc0);
+}
+
+@media (max-width: 700px) {
+  .escenario {
+    min-height: 100svh;
+    padding: 10px;
+  }
+  .inicio {
+    width: 100%;
+    max-width: 390px;
+    padding: 0;
+    margin: 0 auto;
+  }
+  .portada-clicable {
+    width: min(100%, 350px);
+    max-width: 350px;
+    margin: 0 auto;
+  }
+  .portada-clicable .cover-image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .libro {
+    width: 100%;
+    height: calc(100svh - 20px);
+    max-height: none;
+    min-height: 0;
+  }
+  .barra-superior {
+    height: 56px;
+    flex: 0 0 56px;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .marca-libro {
+    flex: 1;
+    text-align: center;
+    font-size: clamp(8px, 2.7vw, 11px);
+    letter-spacing: .08em;
+    white-space: nowrap;
+  }
+  .marca-libro span {
+    font-size: 9px;
+  }
+  .boton-icono {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .zona-lectura {
+    min-height: 0;
+    padding: 10px 7px;
+  }
+  .libro-hoja {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    padding: 30px 18px 24px;
+  }
+  .libro-hoja::before {
+    left: 9px;
+  }
+  .borde-hoja {
+    inset: 7px;
+  }
+  .pagina {
+    height: calc(100% - 28px);
+    padding: 8px 5px 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .reflexion {
+    max-width: 100%;
+    padding: 6px 0 20px;
+  }
+  .reflexion h2 {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    font-size: clamp(27px, 7vw, 36px);
+  }
+  .reflexion p {
+    font-size: 18px;
+    line-height: 1.65;
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+  .portada-capitulo {
+    padding: 14px 4px 30px;
+  }
+  .portada-capitulo h1 {
+    margin: 20px 0;
+    font-size: clamp(34px, 9vw, 48px);
+    overflow-wrap: anywhere;
+  }
+  .portada-capitulo p {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .controles-pagina {
+    width: 100%;
+    gap: 6px;
+    padding: 0 7px 9px;
+  }
+  .boton-navegacion,
+  .boton-secundario {
+    min-width: 0;
+    flex: 1 1 0;
+    padding: 11px 3px;
+    font-size: 9px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .pie-pagina {
+    bottom: 12px;
+    gap: 14px;
+  }
+  .biblioteca {
+    width: min(340px, 88vw);
+  }
+}
+
+@media (max-width: 380px) {
+  .escenario {
+    padding: 8px;
+  }
+  .portada-clicable {
+    width: min(100%, 320px);
+    max-width: 320px;
+  }
+  .portada-clicable .cover-image {
+    max-width: 320px;
+  }
+  .libro {
+    height: calc(100svh - 16px);
+  }
+  .barra-superior {
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .marca-libro {
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+  .boton-icono {
+    flex-basis: 33px;
+    width: 33px;
+    height: 33px;
+  }
+  .libro-hoja {
+    padding: 26px 14px 22px;
+  }
+  .reflexion p {
+    font-size: 17px;
+    line-height: 1.58;
+  }
+  .boton-navegacion,
+  .boton-secundario {
+    font-size: 8px;
+    padding: 10px 2px;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 700px) {
+  .libro {
+    height: calc(100svh - 12px);
+  }
+  .barra-superior {
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .controles-pagina {
+    padding-bottom: 5px;
+  }
+}
