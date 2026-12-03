@@ -793,3 +793,80 @@ body {
   .portada-capitulo h1 { font-size:clamp(32px,9vw,46px); }
   .portada-capitulo p { font-size:20px; line-height:1.55; }
 }
+
+
+/* FUNCIONES FINALES: giro de hoja, favoritos y pantalla completa. */
+.acciones-lector {
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.boton-favorito {
+  color:#f0c96e;
+  font-size:25px;
+}
+.boton-favorito:disabled {
+  opacity:.35;
+  cursor:default;
+}
+.boton-favorito[aria-pressed="true"] {
+  color:#f4c75f;
+  text-shadow:0 0 12px rgba(244,199,95,.35);
+}
+.zona-favoritos {
+  margin:18px 16px 0;
+  padding-top:16px;
+  border-top:1px solid rgba(194,148,69,.35);
+}
+.zona-favoritos h3 {
+  margin:0 8px 10px;
+  color:#e8ca8b;
+  font:600 13px 'Cinzel',serif;
+  letter-spacing:.04em;
+}
+.favoritos-vacios {
+  margin:8px;
+  color:#b8a486;
+  font:italic 16px 'Cormorant Garamond',serif;
+}
+.item-favorito { color:#f0d49a; }
+.libro.pantalla-completa {
+  position:fixed;
+  z-index:9999;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  max-height:none;
+  min-height:0;
+  border:0;
+}
+.pagina.pasando-adelante {
+  transform-origin:left center;
+  animation:pasarHojaAdelante .48s cubic-bezier(.2,.72,.25,1);
+  backface-visibility:hidden;
+}
+.pagina.pasando-atras {
+  transform-origin:right center;
+  animation:pasarHojaAtras .48s cubic-bezier(.2,.72,.25,1);
+  backface-visibility:hidden;
+}
+@keyframes pasarHojaAdelante {
+  0% { opacity:.55; transform:perspective(1200px) rotateY(-13deg) translateX(18px); filter:brightness(1.08); }
+  55% { opacity:.88; transform:perspective(1200px) rotateY(5deg) translateX(-3px); }
+  100% { opacity:1; transform:perspective(1200px) rotateY(0) translateX(0); filter:brightness(1); }
+}
+@keyframes pasarHojaAtras {
+  0% { opacity:.55; transform:perspective(1200px) rotateY(13deg) translateX(-18px); filter:brightness(1.08); }
+  55% { opacity:.88; transform:perspective(1200px) rotateY(-5deg) translateX(3px); }
+  100% { opacity:1; transform:perspective(1200px) rotateY(0) translateX(0); filter:brightness(1); }
+}
+@media (max-width:700px) {
+  .acciones-lector { gap:4px; }
+  .acciones-lector .boton-icono { flex:0 0 32px; width:32px; height:32px; }
+  .zona-favoritos { margin-left:10px; margin-right:10px; }
+  .zona-favoritos h3 { font-size:11px; }
+  .pagina.pasando-adelante,.pagina.pasando-atras { animation-duration:.4s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina.pasando-adelante,.pagina.pasando-atras { animation:none; }
+}
