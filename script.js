@@ -803,7 +803,10 @@ let favoritos = cargarFavoritos();
 function cargarFavoritos() {
     try {
         const guardados = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
-        return Array.isArray(guardados) ? guardados.filter(n => Number.isInteger(n) && n >= 0 && n < paginas.length) : [];
+        if (!Array.isArray(guardados)) return [];
+        return [...new Set(guardados)].filter(
+            n => Number.isInteger(n) && n >= 0 && n < paginas.length && paginas[n]?.tipo === "reflexion"
+        );
     } catch (error) {
         return [];
     }
@@ -979,6 +982,7 @@ abrirLibro.addEventListener("click", () => {
     inicio.classList.add("oculto");
 
     libro.classList.remove("oculto");
+    actualizarEstadoBiblioteca(false);
 
     try {
         const ultima = Number(localStorage.getItem(CLAVE_LECTURA));
@@ -996,6 +1000,7 @@ abrirLibro.addEventListener("click", () => {
 
 cerrarLibro.addEventListener("click", () => {
 
+    actualizarEstadoBiblioteca(false);
     libro.classList.add("oculto");
 
     inicio.classList.remove("oculto");
@@ -1019,6 +1024,8 @@ volverInicio.addEventListener("click", () => {
     inicio.classList.remove("oculto");
 
     paginaActual = 0;
+    guardarLectura();
+    mostrarPagina();
 
     window.scrollTo({
         top: 0,
@@ -1129,6 +1136,10 @@ document.addEventListener("keydown", (evento) => {
 
 
     if (evento.key === "Escape") {
+        if (biblioteca && biblioteca.classList.contains("abierta")) {
+            actualizarEstadoBiblioteca(false);
+            return;
+        }
         if (document.fullscreenElement && document.exitFullscreen) {
             document.exitFullscreen();
             return;
@@ -1148,7 +1159,12 @@ document.addEventListener("keydown", (evento) => {
    INICIAR
 ===================================================== */
 
-mostrarPagina();
+/*
+  La primera página se dibuja al abrir el libro.
+  No se debe ejecutar mostrarPagina() al cargar el sitio,
+  porque esa función guarda la página actual y sobrescribiría
+  la última lectura guardada con la página 1.
+*/
 
 /* =====================================================
    BIBLIOTECA E ÍNDICE
