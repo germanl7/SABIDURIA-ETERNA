@@ -995,11 +995,26 @@ abrirLibro.addEventListener("click", () => {
 
 
 /* =====================================================
+   SALIR DE PANTALLA COMPLETA
+===================================================== */
+
+function salirPantallaCompleta() {
+    if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    // También limpia el modo ampliado alternativo de navegadores sin Fullscreen API.
+    libro.classList.remove("pantalla-completa");
+}
+
+
+/* =====================================================
    CERRAR LIBRO
 ===================================================== */
 
 cerrarLibro.addEventListener("click", () => {
 
+    salirPantallaCompleta();
     actualizarEstadoBiblioteca(false);
     libro.classList.add("oculto");
 
@@ -1019,6 +1034,8 @@ cerrarLibro.addEventListener("click", () => {
 
 volverInicio.addEventListener("click", () => {
 
+    salirPantallaCompleta();
+    actualizarEstadoBiblioteca(false);
     libro.classList.add("oculto");
 
     inicio.classList.remove("oculto");
