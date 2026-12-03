@@ -332,3 +332,56 @@ body {
 .portada-clicable:hover .cover-image {
   box-shadow: none;
 }
+
+
+/* PAGINAS DEL LIBRO: papel marfil cálido con texto oscuro y legible. */
+.libro-hoja {
+  color: #352719;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.55), transparent 62%),
+    linear-gradient(120deg, #e9dcc0, #f5ecd9 50%, #e9dcc0);
+  border-color: #b99a65;
+  box-shadow: 0 18px 48px rgba(0,0,0,.32), inset 0 0 45px rgba(116,82,39,.08);
+}
+.libro-hoja::before {
+  background: rgba(142,105,54,.28);
+}
+.borde-hoja {
+  border-color: rgba(142,105,54,.28);
+}
+.pagina {
+  scrollbar-color: #a98249 transparent;
+}
+.pagina::-webkit-scrollbar-thumb {
+  background: #a98249;
+}
+.portada-capitulo h1,
+.reflexion h2 {
+  color: #49351f;
+  text-shadow: none;
+}
+.numero-capitulo {
+  color: #89632f;
+}
+.portada-capitulo p {
+  color: #68543b;
+}
+.reflexion p {
+  color: #382b1d;
+}
+.reflexion h2 {
+  border-bottom-color: rgba(142,105,54,.38);
+}
+.decoracion {
+  background: #a98249;
+}
+.decoracion::after {
+  background: #f1e6d0;
+  color: #98713c;
+}
+.pie-pagina {
+  color: #896b3e;
+}
+.pie-ornamento {
+  color: #a98249;
+}
