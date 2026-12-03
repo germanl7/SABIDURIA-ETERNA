@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://germanl7.github.io/SABIDURIA-ETERNA/sitemap.xml
