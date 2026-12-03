@@ -252,3 +252,29 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4p
     margin-top: 22px;
   }
 }
+
+
+/* La portada se muestra limpia: la imagen completa funciona como botón invisible. */
+.portada-clicable {
+  display: block;
+  width: 100%;
+  max-width: 610px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+  box-shadow: none;
+}
+.portada-clicable:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 6px;
+}
+.portada-clicable .cover-image {
+  width: 100%;
+  max-width: none;
+}
+.portada-clicable:hover .cover-image {
+  box-shadow: 0 24px 65px rgba(0,0,0,.78), 0 0 0 5px rgba(177,130,55,.12);
+}
