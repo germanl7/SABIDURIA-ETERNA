@@ -3,60 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11100d">
-  <meta name="description" content="Sabiduría Eterna: un libro digital de filosofía y reflexiones para la vida.">
-  <title>Sabiduría Eterna | Libro Digital</title>
+  <meta name="theme-color" content="#090806">
+  <meta name="description" content="Sabiduría Eterna: filosofía y reflexiones para pensar, aprender y seguir adelante.">
+  <title>Sabiduría Eterna | Filosofía y Reflexiones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="escenario">
-    <!-- PORTADA DE INICIO -->
-    <section id="inicio" class="inicio">
+    <section id="inicio" class="inicio" aria-label="Portada de Sabiduría Eterna">
       <div class="inicio-marco">
-        <p class="sello">UNA OBRA DE REFLEXIÓN</p>
-        <div class="ornamento" aria-hidden="true">✦</div>
-        <h1>Sabiduría<br><span>Eterna</span></h1>
-        <p class="subtitulo">Filosofía · Pensamiento · Reflexiones para la vida</p>
-        <div class="linea-dorada"></div>
-        <p class="frase-portada">«Conocerse a uno mismo es el comienzo de toda sabiduría»</p>
-        <button id="abrirLibro" class="boton-principal" type="button">Abrir el libro <span aria-hidden="true">→</span></button>
+        <div class="cover-spine" aria-hidden="true">
+          <span class="spine-leaves">❧</span>
+          <span class="spine-title">SABIDURÍA ETERNA DE LA FILOSOFÍA Y REFLEXIONES</span>
+          <span class="spine-temple">♜</span>
+        </div>
+        <div class="cover-inner">
+          <p class="cover-motto">EL CONOCIMIENTO ILUMINA,<br>LA SABIDURÍA TRANSFORMA.</p>
+          <div class="cover-rule"><span>✦</span></div>
+          <div class="cover-heading">
+            <h1><span>SABIDURÍA</span><span>ETERNA</span><small>DE LA</small><span>FILOSOFÍA</span><em>Y REFLEXIONES</em></h1>
+            <div class="cover-seal" aria-label="Ideas que inspiran, sabiduría que transforma">
+              <span>IDEAS · QUE INSPIRAN · SABIDURÍA · QUE TRANSFORMA · TU VIDA QUE TRASCIENDE</span>
+              <b>✦</b>
+            </div>
+          </div>
+          <div class="cover-art" aria-hidden="true">
+            <div class="sunset-glow"></div>
+            <div class="temple">
+              <div class="temple-roof"></div>
+              <div class="temple-columns"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="temple-base"></div>
+            </div>
+            <div class="philosophers">
+              <div class="philosopher philosopher-left"><span class="head"></span><span class="hair"></span><span class="beard"></span><span class="body"></span></div>
+              <div class="philosopher philosopher-center"><span class="head"></span><span class="hair"></span><span class="beard"></span><span class="body"></span></div>
+              <div class="philosopher philosopher-right"><span class="head"></span><span class="hair"></span><span class="beard"></span><span class="body"></span></div>
+            </div>
+            <div class="antique-books"><i></i><i></i><i></i></div>
+            <div class="open-book"><span></span><span></span></div>
+            <div class="quill"></div>
+            <div class="inkwell"></div>
+          </div>
+          <div class="cover-ribbon">REFLEXIONES PARA PENSAR,<br>APRENDER Y SEGUIR ADELANTE</div>
+          <div class="cover-footer"><span>❧</span><p>CONOCE, REFLEXIONA, TRANSFORMA TU VIDA.</p><span>❧</span></div>
+          <button id="abrirLibro" class="boton-principal" type="button">ABRIR EL LIBRO <span aria-hidden="true">→</span></button>
+        </div>
       </div>
-      <p class="credito-inicio">Una invitación a pensar, aprender y vivir con propósito.</p>
+      <p class="credito-inicio">UNA INVITACIÓN AL CONOCIMIENTO Y LA REFLEXIÓN</p>
     </section>
 
-    <!-- LIBRO: ocupa el mismo escenario; no aparece debajo de la portada -->
     <section id="libro" class="libro oculto" aria-label="Libro Sabiduría Eterna">
       <div class="barra-superior">
         <button id="botonMenu" class="boton-icono boton-menu" type="button" aria-label="Abrir biblioteca" aria-controls="biblioteca">☰</button>
-        <div class="marca-libro">SABIDURÍA ETERNA</div>
+        <div class="marca-libro"><span>✦</span> SABIDURÍA ETERNA <span>✦</span></div>
         <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
       </div>
-
       <div class="zona-lectura">
         <div class="libro-hoja">
           <div class="borde-hoja" aria-hidden="true"></div>
           <article id="pagina" class="pagina" aria-live="polite"></article>
-          <div class="pie-pagina">
-            <span class="pie-ornamento">✦</span>
-            <span id="numeroPagina">1 / 1</span>
-            <span class="pie-ornamento">✦</span>
-          </div>
+          <div class="pie-pagina"><span class="pie-ornamento">✦</span><span id="numeroPagina">1 / 1</span><span class="pie-ornamento">✦</span></div>
         </div>
       </div>
-
       <nav class="controles-pagina" aria-label="Navegación del libro">
         <button id="anterior" class="boton-navegacion" type="button">← Anterior</button>
         <button id="volverInicio" class="boton-secundario" type="button">Portada</button>
         <button id="siguiente" class="boton-navegacion" type="button">Siguiente →</button>
       </nav>
-
-      <!-- BIBLIOTECA LATERAL -->
       <div id="biblioteca" class="biblioteca" aria-label="Biblioteca e índice" aria-hidden="true">
         <div class="biblioteca-header">
-          <div>
-            <span class="biblioteca-kicker">ÍNDICE DEL LIBRO</span>
-            <h2>Biblioteca</h2>
-          </div>
+          <div><span class="biblioteca-kicker">ÍNDICE DEL LIBRO</span><h2>Biblioteca</h2></div>
           <button id="cerrarBiblioteca" class="boton-cerrar-biblioteca" type="button" aria-label="Cerrar biblioteca">×</button>
         </div>
         <div class="biblioteca-intro">Selecciona un capítulo o una reflexión para ir directamente a esa página.</div>
