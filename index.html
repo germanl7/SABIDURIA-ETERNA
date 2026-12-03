@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100d">
+  <meta name="description" content="Sabiduría Eterna: un libro digital de filosofía y reflexiones para la vida.">
+  <title>Sabiduría Eterna | Libro Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="escenario">
+    <!-- PORTADA DE INICIO -->
+    <section id="inicio" class="inicio">
+      <div class="inicio-marco">
+        <p class="sello">UNA OBRA DE REFLEXIÓN</p>
+        <div class="ornamento" aria-hidden="true">✦</div>
+        <h1>Sabiduría<br><span>Eterna</span></h1>
+        <p class="subtitulo">Filosofía · Pensamiento · Reflexiones para la vida</p>
+        <div class="linea-dorada"></div>
+        <p class="frase-portada">«Conocerse a uno mismo es el comienzo de toda sabiduría»</p>
+        <button id="abrirLibro" class="boton-principal" type="button">Abrir el libro <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="credito-inicio">Una invitación a pensar, aprender y vivir con propósito.</p>
+    </section>
+
+    <!-- LIBRO: ocupa el mismo escenario; no aparece debajo de la portada -->
+    <section id="libro" class="libro oculto" aria-label="Libro Sabiduría Eterna">
+      <div class="barra-superior">
+        <button id="botonMenu" class="boton-icono boton-menu" type="button" aria-label="Abrir biblioteca" aria-controls="biblioteca">☰</button>
+        <div class="marca-libro">SABIDURÍA ETERNA</div>
+        <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
+      </div>
+
+      <div class="zona-lectura">
+        <div class="libro-hoja">
+          <div class="borde-hoja" aria-hidden="true"></div>
+          <article id="pagina" class="pagina" aria-live="polite"></article>
+          <div class="pie-pagina">
+            <span class="pie-ornamento">✦</span>
+            <span id="numeroPagina">1 / 1</span>
+            <span class="pie-ornamento">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="controles-pagina" aria-label="Navegación del libro">
+        <button id="anterior" class="boton-navegacion" type="button">← Anterior</button>
+        <button id="volverInicio" class="boton-secundario" type="button">Portada</button>
+        <button id="siguiente" class="boton-navegacion" type="button">Siguiente →</button>
+      </nav>
+
+      <!-- BIBLIOTECA LATERAL -->
+      <div id="biblioteca" class="biblioteca" aria-label="Biblioteca e índice" aria-hidden="true">
+        <div class="biblioteca-header">
+          <div>
+            <span class="biblioteca-kicker">ÍNDICE DEL LIBRO</span>
+            <h2>Biblioteca</h2>
+          </div>
+          <button id="cerrarBiblioteca" class="boton-cerrar-biblioteca" type="button" aria-label="Cerrar biblioteca">×</button>
+        </div>
+        <div class="biblioteca-intro">Selecciona un capítulo o una reflexión para ir directamente a esa página.</div>
+        <div id="listaBiblioteca" class="lista-biblioteca"></div>
+      </div>
+      <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
+    </section>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
