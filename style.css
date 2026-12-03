@@ -424,3 +424,34 @@ body {
     max-width: 610px;
   }
 }
+
+
+/* Tamaño de portada corregido: presentación vertical, centrada y compacta. */
+.inicio {
+  width: min(500px, 100%);
+  margin: 0 auto;
+}
+.portada-clicable {
+  width: min(100%, 440px);
+  max-width: 440px;
+  margin: 0 auto;
+}
+.portada-clicable .cover-image {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+@media(max-width:700px) {
+  .inicio {
+    width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .portada-clicable {
+    width: min(100%, 390px);
+    max-width: 390px;
+  }
+  .portada-clicable .cover-image {
+    max-width: 390px;
+  }
+}
