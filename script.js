@@ -862,6 +862,8 @@ function mostrarPagina() {
         pagina.innerHTML = `
             <div class="portada-capitulo">
 
+                <div class="capitulo-kicker">SABIDURÍA ETERNA</div>
+
                 <div class="numero-capitulo">
                     ${contenido.numero}
                 </div>
@@ -920,13 +922,19 @@ function mostrarPagina() {
             .join("");
 
         pagina.innerHTML = `
-            <article class="reflexion">
+            <article class="reflexion pagina-final">
+
+                <div class="final-kicker">CIERRE DE LA OBRA</div>
 
                 <h2>
                     ${contenido.titulo}
                 </h2>
 
+                <div class="decoracion"></div>
+
                 ${texto}
+
+                <div class="final-sello" aria-hidden="true">✦</div>
 
             </article>
         `;
@@ -1167,22 +1175,63 @@ function crearBiblioteca() {
     if (!listaBiblioteca) return;
     listaBiblioteca.innerHTML = "";
 
+    let grupoActual = null;
+
     paginas.forEach((item, indice) => {
-        const boton = document.createElement("button");
-        boton.type = "button";
-        boton.classList.add("item-biblioteca");
         if (item.tipo === "capitulo") {
-            boton.classList.add("item-capitulo");
-            boton.textContent = `📖 ${item.numero} — ${item.titulo}`;
-        } else {
-            boton.textContent = `• ${item.titulo}`;
+            grupoActual = document.createElement("section");
+            grupoActual.className = "grupo-capitulo";
+
+            const botonCapitulo = document.createElement("button");
+            botonCapitulo.type = "button";
+            botonCapitulo.className = "item-biblioteca item-capitulo";
+            botonCapitulo.innerHTML = `<span class="indice-numero">${item.numero}</span><span class="indice-titulo">${item.titulo}</span><span class="indice-flecha">↗</span>`;
+            botonCapitulo.setAttribute("aria-label", `Abrir ${item.numero}: ${item.titulo}`);
+            botonCapitulo.addEventListener("click", () => {
+                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
+                actualizarEstadoBiblioteca(false);
+            });
+
+            const descripcion = document.createElement("p");
+            descripcion.className = "descripcion-capitulo";
+            descripcion.textContent = item.descripcion;
+
+            const lecturas = document.createElement("div");
+            lecturas.className = "lecturas-capitulo";
+
+            grupoActual.appendChild(botonCapitulo);
+            grupoActual.appendChild(descripcion);
+            grupoActual.appendChild(lecturas);
+            listaBiblioteca.appendChild(grupoActual);
+            return;
         }
-        boton.addEventListener("click", () => {
-            cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
-            actualizarEstadoBiblioteca(false);
-        });
-        listaBiblioteca.appendChild(boton);
+
+        if (item.tipo === "reflexion" && grupoActual) {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "item-biblioteca item-reflexion";
+            boton.innerHTML = `<span class="punto-indice">✦</span><span>${item.titulo}</span>`;
+            boton.addEventListener("click", () => {
+                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
+                actualizarEstadoBiblioteca(false);
+            });
+            grupoActual.querySelector(".lecturas-capitulo").appendChild(boton);
+            return;
+        }
+
+        if (item.tipo === "final") {
+            const botonFinal = document.createElement("button");
+            botonFinal.type = "button";
+            botonFinal.className = "item-biblioteca item-cierre";
+            botonFinal.textContent = `✦ ${item.titulo}`;
+            botonFinal.addEventListener("click", () => {
+                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
+                actualizarEstadoBiblioteca(false);
+            });
+            listaBiblioteca.appendChild(botonFinal);
+        }
     });
+
     crearListaFavoritos();
 }
 
