@@ -27,7 +27,11 @@
       <div class="barra-superior">
         <button id="botonMenu" class="boton-icono boton-menu" type="button" aria-label="Abrir biblioteca" aria-controls="biblioteca">☰</button>
         <div class="marca-libro"><span>✦</span> SABIDURÍA ETERNA <span>✦</span></div>
-        <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
+        <div class="acciones-lector">
+          <button id="favoritoActual" class="boton-icono boton-favorito" type="button" aria-label="Guardar reflexión favorita" title="Guardar en favoritos" aria-pressed="false">☆</button>
+          <button id="pantallaCompleta" class="boton-icono" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button>
+          <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
+        </div>
       </div>
       <div class="zona-lectura">
         <div class="libro-hoja">
@@ -48,6 +52,12 @@
         </div>
         <div class="biblioteca-intro">Selecciona un capítulo o una reflexión para ir directamente a esa página.</div>
         <div id="listaBiblioteca" class="lista-biblioteca"></div>
+        <section class="zona-favoritos" aria-label="Reflexiones favoritas">
+          <h3>★ Mis reflexiones favoritas</h3>
+          <div id="listaFavoritos" class="lista-biblioteca lista-favoritos">
+            <p class="favoritos-vacios">Todavía no has guardado reflexiones.</p>
+          </div>
+        </section>
       </div>
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
