@@ -1219,3 +1219,61 @@ body,
     background: transparent;
   }
 }
+
+
+/* EDICIÓN EDITORIAL: páginas de apertura y presentación de la obra. */
+.pagina-editorial {
+  justify-content: center;
+  padding: 24px 0 30px;
+}
+.editorial-kicker {
+  margin: 0 auto 22px;
+  color: #a77b3a;
+  font: 600 9px/1.5 'Montserrat', sans-serif;
+  letter-spacing: .28em;
+  text-align: center;
+}
+.pagina-editorial h2 {
+  margin: 0 auto 20px;
+  color: #49351f;
+  font: 600 clamp(30px, 4vw, 42px)/1.12 'Cinzel', serif;
+  text-align: center;
+}
+.pagina-editorial .decoracion {
+  width: 74px;
+  height: 1px;
+  margin: 0 auto 26px;
+  background: linear-gradient(90deg, transparent, #b78b49, transparent);
+}
+.pagina-editorial p {
+  max-width: 690px;
+  margin: 0 auto 17px;
+  color: #382b1d;
+  font: 500 19px/1.82 'Cormorant Garamond', serif;
+  text-align: center;
+}
+.editorial-sello {
+  margin: 18px auto 0;
+  color: #bd9143;
+  font-size: 17px;
+}
+.item-editorial {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 9px;
+  width: calc(100% - 20px);
+  margin: 7px 10px;
+  padding: 12px 8px;
+  border: 1px solid rgba(194,148,69,.25);
+  background: linear-gradient(120deg,rgba(189,145,67,.07),transparent 75%);
+  color: #e8c987;
+  text-align: left;
+}
+@media (max-width: 700px) {
+  .pagina-editorial { padding: 12px 0 22px; }
+  .editorial-kicker { margin-bottom: 18px; font-size: 8px; }
+  .pagina-editorial h2 { font-size: clamp(27px, 7vw, 35px); margin-bottom: 18px; }
+  .pagina-editorial .decoracion { margin-bottom: 20px; }
+  .pagina-editorial p { font-size: 17px; line-height: 1.65; margin-bottom: 14px; }
+}
