@@ -79,6 +79,15 @@ const paginas = [
     },
 
 
+
+    {
+        tipo: "reflexion",
+        titulo: "No te destruyas por los demás",
+        texto: `
+            No te destruyas para mantener a los demás enteros. No tengas miedo de perder a alguien que no se siente afortunado de tenerte. Deja de estar siempre disponible para las personas que ni siquiera te dan prioridad. Aprende a dar la misma importancia que recibes. Nunca permitas que las opiniones de otros dominen tu vida. A veces es mejor olvidar lo que sientes y recordar lo que vales.
+        `
+    },
+
     /* ============================
        CAPÍTULO 3
     ============================= */
@@ -126,6 +135,23 @@ const paginas = [
     },
 
 
+
+    {
+        tipo: "reflexion",
+        titulo: "No se puede volar junto a quienes te despluman",
+        texto: `
+            Antes de reinar, comerás polvo; serás vendido por tus amigos y familiares. Y es que no se puede volar junto a los que te despluman. Así que deja de suspirar y comienza solo, porque los sueños no están hechos de pereza ni apatía. Tu éxito será el fracaso de un mediocre, y tus amigos te perdonarán todo menos el éxito.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Cuando la oscuridad revela las compañías",
+        texto: `
+            No confíes demasiado en nadie, porque cuando la vida se llena de oscuridad, hasta tu propia sombra desaparece; imagínate las personas. Y es ahí cuando entiendes que siempre estuviste solo.
+        `
+    },
+
     /* ============================
        CAPÍTULO 4
     ============================= */
@@ -162,6 +188,15 @@ const paginas = [
         `
     },
 
+
+
+    {
+        tipo: "reflexion",
+        titulo: "La riqueza de poder ayudar",
+        texto: `
+            Un día tendrás tanto dinero que el mayor problema ya no será conseguirlo, sino decidir a cuántas personas podrás ayudar con todo lo que Dios puso en tus manos. Y cuando llegue ese día, recuerda todas las veces que empezaste sin nada, cuando nadie creía en ti.
+        `
+    },
 
     /* ============================
        CAPÍTULO 5
@@ -202,6 +237,23 @@ const paginas = [
         `
     },
 
+
+
+    {
+        tipo: "reflexion",
+        titulo: "El tiempo es la verdadera riqueza",
+        texto: `
+            La vida no es solo trabajar; hay que dejarle un buen capítulo para la locura que tenga cada uno. Porque una cosa que haces por obligación, no sos libre; sos libre cuando gastas tiempo de tu vida en cosas que a ti te motivan, que te gustan. Entonces no es solo una cuestión de riqueza, es una cuestión de felicidad, porque pasas por la vida y tú no compras con plata, compras con el tiempo de tu vida que gastaste para tener esa plata. Pero el tiempo de la vida no se repone. La vida es una aventura, y no queda tiempo de tu vida para gastarlo en los afectos; al final es lo único que te vas a llevar.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El valor de atreverse a cambiar",
+        texto: `
+            A veces el miedo al cambio nos ata a lugares donde ya no somos felices. Creemos que irnos dolerá demasiado, pero nos olvidamos de cuánto nos duele quedarnos. Sí, irte costará: llorarás, dudarás, sentirás el vacío de lo desconocido. Pero creo que hay algo peor que llorar por unos días: llorar todos los días en el mismo sitio, por las mismas razones. Elige el dolor que te mueve, no el que te estanca, porque al final quedarse donde no eres feliz también tiene un precio, y suele ser mucho más alto.
+        `
+    },
 
     /* ============================
        CAPÍTULO 6
@@ -269,6 +321,25 @@ const paginas = [
         `
     },
 
+
+
+    {
+        tipo: "reflexion",
+        titulo: "Una persona con quien hablar sin máscaras",
+        texto: `
+            "Quiero hablar de todo con al menos una persona, como hablo conmigo mismo."
+
+            Con esa frase, Dostoievski resumió la conexión que todos buscamos. Queremos al menos una persona con quien hablar sin máscaras: de lo incómodo y lo torpe, de los miedos que nos dan vergüenza nombrar, de las contradicciones que nos atraviesan. No buscamos que nos resuelva nada, solo sentir que nuestros pensamientos no rebotan siempre contra las paredes de nuestra cabeza. Cuando alguien escucha de verdad, con paciencia y sin juicio, la carga se vuelve más ligera y, por un momento, sientes que por fin ya no estás solo dentro de ti.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La tristeza también tiene su momento",
+        texto: `
+            Cuando la tristeza me visita, no la niego ni la escondo. La dejo entrar, la escucho, le doy su espacio. Paso tiempo con ella, la reconozco, y cuando su momento ha pasado, la dejo ir. Porque la tristeza también tiene su propósito, pero no está hecha para quedarse. Mi corazón, a pesar de todo, sigue comprometido con la felicidad. Y eso significa permitir que las emociones vayan y vengan, sin quedarme atrapado en ninguna de ellas.
+        `
+    },
 
     /* ============================
        CAPÍTULO 8
@@ -375,6 +446,31 @@ const paginas = [
         `
     },
 
+
+
+    {
+        tipo: "reflexion",
+        titulo: "Jamás te des por vencido",
+        texto: `
+            En el camino hacia tus sueños vas a encontrar obstáculos, momentos de incertidumbre y situaciones que pondrán a prueba tu determinación.
+
+            Habrá días en los que avanzar parezca imposible, pero recordá que una dificultad no significa que tengas que abandonar.
+
+            Cada caída puede enseñarte algo. Cada error puede ayudarte a mejorar. Y cada vez que decidís volver a intentarlo, fortalecés tu carácter y tu confianza.
+
+            No necesitás tener todo resuelto. Necesitás mantener viva tu visión y seguir dando pasos, incluso cuando el camino se vuelva difícil.
+
+            No abandones una gran misión solamente porque estás atravesando un momento complicado.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Sigue de pie y actúa",
+        texto: `
+            Aunque no vea resultados, siga de pie y actúe. No se rinda y actúe. Nadie le aplaude, siga de pie. Estás cansado: levántese y actúe. Resista y siga de pie, aunque duela, aunque nadie crea en usted. Y si te comienzan a llamar loco, siga solo, sin voltear atrás, porque el que se mueve al final llega más lejos que el que espera señales.
+        `
+    },
 
     /* ============================
        CAPÍTULO 9
@@ -555,6 +651,25 @@ const paginas = [
     },
 
 
+
+    {
+        tipo: "reflexion",
+        titulo: "Sócrates y el valor de pedir ayuda",
+        texto: `
+            Sócrates probablemente consideraría que pedir ayuda no es una señal de debilidad, sino una muestra de reconocer los límites del propio conocimiento.
+
+            Una de las características de su filosofía era reconocer que uno puede estar equivocado o no saber algo. Desde esa perspectiva, sería contradictorio pretender saberlo todo y rechazar ayuda simplemente por orgullo.
+
+            Además, Sócrates entendía el aprendizaje como algo que ocurre mediante el diálogo. Preguntar, escuchar y aceptar que otra persona puede enseñarnos son formas de acercarnos al conocimiento.
+
+            Pero también haría una distinción: pedir ayuda no significa entregar completamente tu responsabilidad a otra persona. Puedes recibir orientación, consejo o conocimiento, pero sigues siendo responsable de examinarlo y decidir cómo actuar.
+
+            Y podría preguntarte:
+
+            "¿Qué es más ignorante: reconocer que no sabes, o fingir que sabes para no tener que pedir ayuda?"
+        `
+    },
+
     /* ============================
        CAPÍTULO 10
     ============================= */
@@ -613,6 +728,41 @@ const paginas = [
         `
     },
 
+
+
+    {
+        tipo: "reflexion",
+        titulo: "La persistencia y la confianza en uno mismo",
+        texto: `
+            Jamás, jamás se den por vencidos, y creo que esto es más importante que cualquier otra cosa. Si resuelve con anticipación que una vez que haya pensado lograr su meta, nunca se dará por vencido, nunca se rendirá, que nada podrá detenerlo, que todas las dificultades serán solamente incentivos para continuar, que se convertirá en un paranoide inverso y que considerará todos los problemas, buscando el lado bueno de estos, sin buscar la lección que va a aprender, que buscará la forma de voltear esta situación para su provecho: si sigue haciendo eso, si se mantiene optimista, si mantiene la actitud de expectativas de confianza, debe y podrá tener éxito.
+
+            Y finalmente, con respecto a la persistencia —la cualidad que determina todo su éxito— déjeme decirle esto: su persistencia es la medida de su creencia en sí mismo, y cada vez que persista ante la adversidad, su creencia en sí mismo aumentará, hasta llegar a un punto en que no va a parar hasta alcanzar su meta y lograr sus objetivos. Se lo aseguro.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El arrepentimiento de lo que nunca intentamos",
+        texto: `
+            Algún día vas a recordar esta etapa de tu vida y desearás haber hecho algunas cosas de otra manera. Vas a pensar en ese proyecto que nunca comenzaste, en aquella habilidad que siempre quisiste desarrollar, en las veces que sabías que debías cambiar pero preferiste esperar. Y quizás lo más doloroso no sea recordar los errores que cometiste, sino darte cuenta de que hubo cosas que ni siquiera intentaste. No fracasaste en ellas; simplemente las dejaste pendientes, hasta que la vida siguió avanzando sin esperarte, porque el tiempo tiene una característica que deberías tomar mucho más en serio.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El peso del arrepentimiento",
+        texto: `
+            Sabes qué duele más que un puñetazo? El arrepentimiento: llegar a viejo, mirar atrás y decir «debí haberlo intentado». Ese dolor no se quita con nada. Arriésgalo todo hoy.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El poder del enfoque y la perseverancia",
+        texto: `
+            La obsesión vence absolutamente todo. La gente te dirá que vayas con calma, que todo llega a su tiempo... mentira. Nada llega solo; nada. Las cosas grandes solo le llegan al que las persigue sin descanso. La obsesión no es locura, es enfoque total.
+        `
+    },
 
     /* ============================
        CAPÍTULO 11
@@ -759,6 +909,128 @@ const paginas = [
     },
 
 
+
+    /* ============================
+       CAPÍTULO XIV
+    ============================= */
+
+    {
+        tipo: "capitulo",
+        numero: "Capítulo XIV",
+        titulo: "Dios, la fe y el poder de la oración",
+        descripcion:
+            "Oraciones, gratitud y reflexiones sobre la fe, el amor y la transformación del corazón."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una oración por los tiempos que vienen",
+        texto: `
+            Solo le pido a Dios que los tiempos que vengan sean mejores, que me dé la fuerza para cambiar todo lo que me afecte, y que con su magia y amor llene todos mis vacíos.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El Padre nuestro",
+        texto: `
+            Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a tu reino; hágase tu voluntad en la tierra así como en el cielo. Danos el pan de cada día; perdona nuestros pecados, así como nosotros perdonamos a los que nos ofenden; no nos dejes caer en tentación, y líbranos del mal. Amén.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Las puertas que Dios abre",
+        texto: `
+            La puerta que te abriré es mucho más grande que la que se cerró. No te lamentes, no mires atrás con tristeza ni insistas en retener lo que ya terminó. Si la cerré fue porque no sostenía tu propósito ni te llevaría al destino que tengo preparado para ti. Si permití que se terminara fue porque algo infinitamente mayor, más valioso y lleno de bendición viene en camino.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La alegría del arrepentimiento",
+        texto: `
+            Del mismo modo les digo que habrá más alegría en los cielos por un pecador que se arrepiente, que por 99 personas justas que no deben arrepentirse.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Dios transforma nuestro corazón",
+        texto: `
+            Un humano no puede cambiar verdaderamente por sí solo; necesita reconocer que hay alguien más grande que él: Dios, nuestro Creador. Porque podemos tener dinero, inteligencia, fuerza y muchas capacidades, pero si no tenemos a Dios en nuestro corazón, siempre habrá algo que nos hará falta. Dios no nos creó para vivir haciendo daño, guardando rencor, envidiando al prójimo o creyéndonos superiores a los demás. Nos creó para amar, perdonar, ayudar, ser humildes y hacer el bien incluso cuando nadie nos está mirando. Recuerda algo: no se trata de ser perfectos, se trata de reconocer nuestros errores, arrepentirnos y permitir que Dios transforme nuestro corazón. Porque el verdadero cambio no comienza cuando cambia el mundo que nos rodea, sino cuando dejamos que Dios cambie lo que llevamos dentro.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Nunca olvides agradecer a Dios",
+        texto: `
+            Nunca te olvides de Dios en los buenos momentos, porque él estuvo contigo cuando todo parecía caer en pedazos. Recuerda siempre agradecer por lo bueno y también por lo malo. Gracias, Dios.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Oración para comenzar el día",
+        texto: `
+            Gracias, Señor, por permitirme despertar esta mañana y regalarme un nuevo día de vida. Hoy pongo mi vida en tus manos, mis pensamientos, mis pasos y todo lo que hay en mi corazón. Bendíceme, Señor, guíame por tu camino y no permitas que me aparte de ti. Dame fuerzas para enfrentar este día con fe, sabiduría para tomar buenas decisiones, y paz para confiar en que todo lo que venga estará bajo tu cuidado y tu perfecta voluntad.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El Señor es mi pastor",
+        texto: `
+            El Señor es mi pastor, nada me faltará. Él me hace descansar en verdes praderas, me guía hacia arroyos de aguas tranquilas, recobra mis fuerzas y me lleva por el camino de la rectitud, haciendo honor a su nombre. Aunque pase por el valle más oscuro, no temeré peligro alguno, porque él está conmigo.
+        `
+    },
+
+
+    /* ============================
+       CAPÍTULO XV
+    ============================= */
+
+    {
+        tipo: "capitulo",
+        numero: "Capítulo XV",
+        titulo: "El amor y el valor de la familia",
+        descripcion:
+            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El amor incondicional de una madre",
+        texto: `
+            Mamá, gracias por darme lo que nunca nadie podrá darme jamás: tus palabras sinceras y tu amor incondicional. Te amo, mami.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Todo lo que soy lleva tu huella",
+        texto: `
+            Mamá, hoy quiero recordarte cuánto te admiro y te agradezco por cada sacrificio, cada consejo y cada momento en que estuviste a mi lado. Todo lo que soy lleva tu huella. Te quiero mucho, hoy y siempre.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El amor más grande de mi vida",
+        texto: `
+            Que si amo a mi madre... yo la adoro. Eso es lo más lindo que tengo en la vida. ¿Y cómo no dar la vida por ella, si ella me la dio?
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una historia que nos une: mis hermanos",
+        texto: `
+            Para mis hermanos: solo nosotros sabemos lo que vivimos, lo que tuvimos, lo que nos faltó y los recuerdos que marcaron nuestra infancia. Nos une mucho más que la sangre; nos une una historia que nadie más podrá entender. Los amo, y deseo de corazón verlos felices, cumpliendo sus sueños y recibiendo todo lo bonito que merecen.
+        `
+    },
+
     /* ============================
        FIN
     ============================= */
@@ -798,6 +1070,100 @@ let paginaActual = 0;
 let direccionAnimacion = "adelante";
 const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
+
+const VERSION_CONTENIDO = "2";
+const CLAVE_VERSION_CONTENIDO = "sabiduriaEterna_versionContenido";
+const TITULOS_PAGINAS_ANTIGUAS = [
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "El camino continúa"
+];
+
+function migrarDatosGuardados() {
+    try {
+        if (localStorage.getItem(CLAVE_VERSION_CONTENIDO) === VERSION_CONTENIDO) return;
+
+        const indicePorTitulo = new Map(
+            paginas.map((item, indice) => [item.titulo, indice])
+        );
+
+        const favoritosAntiguos = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
+        if (Array.isArray(favoritosAntiguos)) {
+            const favoritosNuevos = favoritosAntiguos
+                .map(indice => TITULOS_PAGINAS_ANTIGUAS[indice])
+                .map(titulo => indicePorTitulo.get(titulo))
+                .filter(indice => Number.isInteger(indice) && paginas[indice]?.tipo === "reflexion");
+            localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify([...new Set(favoritosNuevos)]));
+        }
+
+        const lecturaAntigua = Number(localStorage.getItem(CLAVE_LECTURA));
+        if (Number.isInteger(lecturaAntigua) && lecturaAntigua >= 0) {
+            const tituloAnterior = TITULOS_PAGINAS_ANTIGUAS[lecturaAntigua];
+            const nuevaUbicacion = indicePorTitulo.get(tituloAnterior);
+            if (Number.isInteger(nuevaUbicacion)) {
+                localStorage.setItem(CLAVE_LECTURA, String(nuevaUbicacion));
+            }
+        }
+
+        localStorage.setItem(CLAVE_VERSION_CONTENIDO, VERSION_CONTENIDO);
+    } catch (error) {
+        // Si el almacenamiento está bloqueado, el libro sigue funcionando normalmente.
+    }
+}
+
+migrarDatosGuardados();
+
 let favoritos = cargarFavoritos();
 
 function cargarFavoritos() {
