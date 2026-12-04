@@ -31,6 +31,53 @@ const pantallaCompleta = document.getElementById("pantallaCompleta");
 const paginas = [
 
     /* ============================
+       APERTURA EDITORIAL
+    ============================= */
+
+    {
+        tipo: "editorial",
+        seccion: "PRESENTACIÓN DE LA OBRA",
+        titulo: "Una invitación a la sabiduría",
+        texto: `
+            Sabiduría Eterna nace del deseo de detenernos a pensar, mirar la vida con mayor profundidad y encontrar enseñanzas en las experiencias que nos forman.
+
+            En estas páginas se reúnen pensamientos sobre el valor propio, las relaciones, la fortaleza, el conocimiento, la fe y la familia. Cada reflexión es una invitación a observar el mundo desde otra perspectiva y a descubrir qué podemos aprender de cada etapa del camino.
+
+            No pretende ofrecer respuestas definitivas ni enseñar una única manera de vivir. Su propósito es acompañar al lector, despertar preguntas y recordarnos que la sabiduría no consiste solamente en conocer palabras, sino en convertir lo aprendido en una forma más consciente de vivir.
+        `
+    },
+
+    {
+        tipo: "editorial",
+        seccion: "DEDICATORIA",
+        titulo: "A quienes buscan comprender",
+        texto: `
+            A quienes alguna vez necesitaron una palabra para continuar; a quienes han aprendido de sus errores, han encontrado fuerza en los momentos difíciles y todavía conservan la voluntad de crecer.
+
+            A quienes valoran el conocimiento, la bondad, la fe, el amor y la familia.
+
+            Que estas páginas sean una compañía en los días de reflexión y un recordatorio de que siempre podemos aprender, cambiar y mirar la vida con un corazón más sabio.
+        `
+    },
+
+    {
+        tipo: "editorial",
+        seccion: "PRÓLOGO",
+        titulo: "El comienzo de un camino interior",
+        texto: `
+            La vida está llena de preguntas. Algunas encuentran respuesta con el tiempo; otras nos acompañan durante años y nos enseñan a observar con más atención. En ese recorrido, cada experiencia puede convertirse en una oportunidad para comprendernos mejor.
+
+            La filosofía nos invita a pensar; las reflexiones nos permiten detenernos; la fe puede ofrecernos esperanza, y el amor nos recuerda el valor de aquello que compartimos con los demás.
+
+            Este libro reúne ideas nacidas de distintas miradas y experiencias. No está hecho para leerse con prisa ni para aceptar cada frase sin pensar. Está hecho para abrirse, recorrer sus páginas, cuestionar, recordar y encontrar aquello que tenga sentido para cada lector.
+
+            Que cada capítulo sea una pausa. Que cada lectura deje una pregunta valiosa. Y que, al cerrar el libro, algo de lo leído pueda acompañarte en la vida cotidiana.
+        `
+    },
+
+
+
+    /* ============================
        PORTADA DEL CAPÍTULO 1
     ============================= */
 
@@ -1031,6 +1078,20 @@ const paginas = [
         `
     },
 
+
+    {
+        tipo: "editorial",
+        seccion: "SOBRE ESTA OBRA",
+        titulo: "Una obra para seguir creciendo",
+        texto: `
+            Sabiduría Eterna es una recopilación de filosofía, pensamientos y reflexiones sobre distintos aspectos de la vida. Sus capítulos recorren temas como el valor propio, las relaciones humanas, la generosidad, la libertad, el pensamiento crítico, la fortaleza, el crecimiento personal, la fe y la familia.
+
+            Esta obra permanece abierta al aprendizaje. Sus páginas pueden crecer con nuevas ideas y nuevas reflexiones, conservando siempre el propósito de invitar a pensar y a vivir con mayor conciencia.
+
+            Gracias por dedicar parte de tu tiempo a recorrer estas páginas. La lectura termina, pero la reflexión continúa en cada decisión, en cada acto de bondad y en cada paso que damos.
+        `
+    },
+
     /* ============================
        FIN
     ============================= */
@@ -1071,7 +1132,92 @@ let direccionAnimacion = "adelante";
 const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 
-const VERSION_CONTENIDO = "2";
+const VERSION_CONTENIDO = "3";
+const TITULOS_PAGINAS_VERSION_2 = [
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "El camino continúa"
+];
 const CLAVE_VERSION_CONTENIDO = "sabiduriaEterna_versionContenido";
 const TITULOS_PAGINAS_ANTIGUAS = [
     "Fe y esperanza",
@@ -1132,7 +1278,12 @@ const TITULOS_PAGINAS_ANTIGUAS = [
 
 function migrarDatosGuardados() {
     try {
-        if (localStorage.getItem(CLAVE_VERSION_CONTENIDO) === VERSION_CONTENIDO) return;
+        const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
+        if (versionAnterior === VERSION_CONTENIDO) return;
+
+        const titulosAnteriores = versionAnterior === "2"
+            ? TITULOS_PAGINAS_VERSION_2
+            : TITULOS_PAGINAS_ANTIGUAS;
 
         const indicePorTitulo = new Map(
             paginas.map((item, indice) => [item.titulo, indice])
@@ -1141,7 +1292,7 @@ function migrarDatosGuardados() {
         const favoritosAntiguos = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
         if (Array.isArray(favoritosAntiguos)) {
             const favoritosNuevos = favoritosAntiguos
-                .map(indice => TITULOS_PAGINAS_ANTIGUAS[indice])
+                .map(indice => titulosAnteriores[indice])
                 .map(titulo => indicePorTitulo.get(titulo))
                 .filter(indice => Number.isInteger(indice) && paginas[indice]?.tipo === "reflexion");
             localStorage.setItem(CLAVE_FAVORITOS, JSON.stringify([...new Set(favoritosNuevos)]));
@@ -1149,7 +1300,7 @@ function migrarDatosGuardados() {
 
         const lecturaAntigua = Number(localStorage.getItem(CLAVE_LECTURA));
         if (Number.isInteger(lecturaAntigua) && lecturaAntigua >= 0) {
-            const tituloAnterior = TITULOS_PAGINAS_ANTIGUAS[lecturaAntigua];
+            const tituloAnterior = titulosAnteriores[lecturaAntigua];
             const nuevaUbicacion = indicePorTitulo.get(tituloAnterior);
             if (Number.isInteger(nuevaUbicacion)) {
                 localStorage.setItem(CLAVE_LECTURA, String(nuevaUbicacion));
@@ -1221,6 +1372,28 @@ function mostrarPagina() {
     void pagina.offsetWidth;
     pagina.classList.add(direccionAnimacion === "atras" ? "pasando-atras" : "pasando-adelante");
 
+
+    /* ==========================================
+       PÁGINAS EDITORIALES
+    =========================================== */
+
+    if (contenido.tipo === "editorial") {
+        const texto = contenido.texto
+            .trim()
+            .split("\n\n")
+            .map(parrafo => `<p>${parrafo.trim()}</p>`)
+            .join("");
+
+        pagina.innerHTML = `
+            <article class="reflexion pagina-editorial">
+                <div class="editorial-kicker">${contenido.seccion}</div>
+                <h2>${contenido.titulo}</h2>
+                <div class="decoracion"></div>
+                ${texto}
+                <div class="editorial-sello" aria-hidden="true">✦</div>
+            </article>
+        `;
+    }
 
     /* ==========================================
        PORTADA DE CAPÍTULO
@@ -1577,6 +1750,19 @@ function crearBiblioteca() {
     let grupoActual = null;
 
     paginas.forEach((item, indice) => {
+        if (item.tipo === "editorial") {
+            const botonEditorial = document.createElement("button");
+            botonEditorial.type = "button";
+            botonEditorial.className = "item-biblioteca item-editorial";
+            botonEditorial.innerHTML = `<span class="indice-numero">✦</span><span class="indice-titulo">${item.titulo}</span><span class="indice-flecha">↗</span>`;
+            botonEditorial.addEventListener("click", () => {
+                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
+                actualizarEstadoBiblioteca(false);
+            });
+            listaBiblioteca.appendChild(botonEditorial);
+            return;
+        }
+
         if (item.tipo === "capitulo") {
             grupoActual = document.createElement("section");
             grupoActual.className = "grupo-capitulo";
