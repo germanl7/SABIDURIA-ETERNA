@@ -393,6 +393,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Una persona con quien hablar sin máscaras",
+        referencia: "Fiódor Dostoyevski, El idiota, parte III, capítulo VIII; palabras del personaje Aglaya.",
         texto: `
             "Quiero hablar de todo con al menos una persona, como hablo conmigo mismo."
 
@@ -1609,6 +1610,7 @@ function mostrarPagina() {
                 </h2>
 
                 ${texto}
+                ${contenido.referencia ? `<div class="referencia-literaria">${contenido.referencia}</div>` : ""}
 
             </article>
         `;
