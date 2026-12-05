@@ -1307,3 +1307,6 @@ body,
  .indice-parte { font-size:8px; letter-spacing:.12em; }
 }
 @media(prefers-reduced-motion:reduce) { .progreso-ruta span { transition:none; } }
+
+.referencia-literaria { max-width:560px; margin:26px auto 0; padding-top:10px; border-top:1px solid rgba(183,139,73,.28); color:#806a4b; font:italic 14px/1.5 'Cormorant Garamond',serif; text-align:center; }
+@media(max-width:700px) { .referencia-literaria { margin-top:20px; font-size:13px; } }
