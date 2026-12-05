@@ -62,6 +62,16 @@ const paginas = [
 
     {
         tipo: "editorial",
+        seccion: "FRASE DE APERTURA",
+        titulo: "Una verdad para comenzar",
+        destacadaEditorial: true,
+        texto: `
+            «La sabiduría no se encuentra únicamente en las respuestas, sino también en las preguntas que nos enseñan a comprender la vida».
+        `
+    },
+
+    {
+        tipo: "editorial",
         seccion: "PRÓLOGO",
         titulo: "El comienzo de un camino interior",
         texto: `
@@ -86,7 +96,8 @@ const paginas = [
         numero: "Capítulo I",
         titulo: "Fe y esperanza",
         descripcion:
-            "Reflexiones sobre los nuevos comienzos, la esperanza y la fuerza para continuar."
+            "Reflexiones sobre los nuevos comienzos, la esperanza y la fuerza para continuar.",
+        frase: "La esperanza no elimina las dificultades; nos recuerda que siempre puede comenzar algo nuevo."
     },
 
     {
@@ -111,12 +122,14 @@ const paginas = [
         numero: "Capítulo II",
         titulo: "Valor propio",
         descripcion:
-            "Aprender a reconocer el valor que existe dentro de nosotros."
+            "Aprender a reconocer el valor que existe dentro de nosotros.",
+        frase: "Reconocer nuestro valor es el primer paso para vivir con dignidad."
     },
 
     {
         tipo: "reflexion",
         titulo: "Tu verdadero valor",
+        destacada: true,
         texto: `
             Tu valor no está en lo que muestras, sino en lo que eres.
             No te midas por lo que tienes, sino por lo que llevas dentro.
@@ -144,7 +157,8 @@ const paginas = [
         numero: "Capítulo III",
         titulo: "Relaciones y entorno",
         descripcion:
-            "Sobre las personas que nos rodean, sus intenciones y nuestros límites."
+            "Sobre las personas que nos rodean, sus intenciones y nuestros límites.",
+        frase: "Las personas que elegimos cerca también influyen en el camino que construimos."
     },
 
     {
@@ -208,7 +222,8 @@ const paginas = [
         numero: "Capítulo IV",
         titulo: "Generosidad y nobleza",
         descripcion:
-            "El valor de ayudar, compartir y entregar nuestro tiempo."
+            "El valor de ayudar, compartir y entregar nuestro tiempo.",
+        frase: "La nobleza se demuestra en el bien que hacemos, incluso cuando nadie lo ve."
     },
 
     {
@@ -254,7 +269,8 @@ const paginas = [
         numero: "Capítulo V",
         titulo: "Propósito y libertad",
         descripcion:
-            "Vivir de acuerdo con nuestros propios principios y aprender a poner límites."
+            "Vivir de acuerdo con nuestros propios principios y aprender a poner límites.",
+        frase: "La libertad comienza cuando nuestras decisiones reflejan nuestros principios."
     },
 
     {
@@ -289,6 +305,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "El tiempo es la verdadera riqueza",
+        destacada: true,
         texto: `
             La vida no es solo trabajar; hay que dejarle un buen capítulo para la locura que tenga cada uno. Porque una cosa que haces por obligación, no sos libre; sos libre cuando gastas tiempo de tu vida en cosas que a ti te motivan, que te gustan. Entonces no es solo una cuestión de riqueza, es una cuestión de felicidad, porque pasas por la vida y tú no compras con plata, compras con el tiempo de tu vida que gastaste para tener esa plata. Pero el tiempo de la vida no se repone. La vida es una aventura, y no queda tiempo de tu vida para gastarlo en los afectos; al final es lo único que te vas a llevar.
         `
@@ -311,12 +328,14 @@ const paginas = [
         numero: "Capítulo VI",
         titulo: "Pensamiento crítico",
         descripcion:
-            "Pensar por nosotros mismos en un mundo lleno de información."
+            "Pensar por nosotros mismos en un mundo lleno de información.",
+        frase: "Pensar con criterio es aprender a distinguir antes de aceptar."
     },
 
     {
         tipo: "reflexion",
         titulo: "Pensar antes de creer",
+        destacada: true,
         texto: `
             En un mundo lleno de ruido, la verdadera riqueza no es tener
             información, es saber distinguir la información de la desinformación.
@@ -337,7 +356,8 @@ const paginas = [
         numero: "Capítulo VII",
         titulo: "Amor y emociones",
         descripcion:
-            "Reflexiones sobre el amor, el miedo a perder y la verdadera compañía."
+            "Reflexiones sobre el amor, el miedo a perder y la verdadera compañía.",
+        frase: "El amor se comprende mejor en la presencia, el respeto y la compañía sincera."
     },
 
     {
@@ -397,7 +417,8 @@ const paginas = [
         numero: "Capítulo VIII",
         titulo: "Fortaleza y resiliencia",
         descripcion:
-            "Caer, aprender, levantarse y proteger aquello que realmente importa."
+            "Caer, aprender, levantarse y proteger aquello que realmente importa.",
+        frase: "La fortaleza no consiste en no caer, sino en aprender y continuar."
     },
 
     {
@@ -528,7 +549,8 @@ const paginas = [
         numero: "Capítulo IX",
         titulo: "Sabiduría de los filósofos",
         descripcion:
-            "Pensamientos atribuidos a grandes pensadores sobre la vida, el carácter y el sentido."
+            "Pensamientos atribuidos a grandes pensadores sobre la vida, el carácter y el sentido.",
+        frase: "Los grandes pensadores nos dejan preguntas que cada generación debe volver a examinar."
     },
 
     {
@@ -726,7 +748,8 @@ const paginas = [
         numero: "Capítulo X",
         titulo: "Disciplina y éxito",
         descripcion:
-            "El trabajo constante, la preparación y el valor de comenzar."
+            "El trabajo constante, la preparación y el valor de comenzar.",
+        frase: "La disciplina convierte las intenciones en pasos y los pasos en resultados."
     },
 
     {
@@ -820,7 +843,8 @@ const paginas = [
         numero: "Capítulo XI",
         titulo: "Verdad y sinceridad",
         descripcion:
-            "La verdad, el silencio y aquello que necesitamos aprender a expresar."
+            "La verdad, el silencio y aquello que necesitamos aprender a expresar.",
+        frase: "La verdad puede ser difícil, pero la sinceridad nos permite caminar con claridad."
     },
 
     {
@@ -863,7 +887,8 @@ const paginas = [
         numero: "Capítulo XII",
         titulo: "Crecimiento personal",
         descripcion:
-            "Cambiar nuestra mirada, aprender de las caídas y construir carácter."
+            "Cambiar nuestra mirada, aprender de las caídas y construir carácter.",
+        frase: "Crecer es revisar nuestras ideas y permitir que la experiencia nos enseñe."
     },
 
     {
@@ -921,12 +946,14 @@ const paginas = [
         numero: "Capítulo XIII",
         titulo: "Reflexiones finales",
         descripcion:
-            "La sabiduría comienza cuando dejamos de escuchar solamente y empezamos a vivir."
+            "La sabiduría comienza cuando dejamos de escuchar solamente y empezamos a vivir.",
+        frase: "La sabiduría se vuelve real cuando transforma nuestra manera de vivir."
     },
 
     {
         tipo: "reflexion",
         titulo: "La sabiduría se vive",
+        destacada: true,
         texto: `
             No busques fuera lo que solo puedes encontrar dentro.
 
@@ -966,12 +993,14 @@ const paginas = [
         numero: "Capítulo XIV",
         titulo: "Dios, la fe y el poder de la oración",
         descripcion:
-            "Oraciones, gratitud y reflexiones sobre la fe, el amor y la transformación del corazón."
+            "Oraciones, gratitud y reflexiones sobre la fe, el amor y la transformación del corazón.",
+        frase: "La fe también se expresa en la gratitud, la esperanza y la oración."
     },
 
     {
         tipo: "reflexion",
         titulo: "Una oración por los tiempos que vienen",
+        destacada: true,
         texto: `
             Solo le pido a Dios que los tiempos que vengan sean mejores, que me dé la fuerza para cambiar todo lo que me afecte, y que con su magia y amor llene todos mis vacíos.
         `
@@ -1043,12 +1072,14 @@ const paginas = [
         numero: "Capítulo XV",
         titulo: "El amor y el valor de la familia",
         descripcion:
-            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos."
+            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos.",
+        frase: "La familia es una historia compartida que merece cuidado, amor y reconocimiento."
     },
 
     {
         tipo: "reflexion",
         titulo: "El amor incondicional de una madre",
+        destacada: true,
         texto: `
             Mamá, gracias por darme lo que nunca nadie podrá darme jamás: tus palabras sinceras y tu amor incondicional. Te amo, mami.
         `
@@ -1118,7 +1149,25 @@ const paginas = [
 
             sino en atreverse a hacerlo.
         `
-    }
+    },
+
+    {
+        tipo: "creditos",
+        seccion: "EDICIÓN DIGITAL",
+        titulo: "Créditos de la obra",
+        texto: `
+            SABIDURÍA ETERNA
+            Filosofía · Conocimiento · Reflexiones
+
+            Una obra dedicada a explorar la vida, el carácter, el pensamiento, la fe, el amor y el valor de la familia.
+
+            Su propósito es invitar a la reflexión, despertar preguntas y recordar que el conocimiento adquiere verdadero sentido cuando se convierte en una forma más consciente de vivir.
+
+            Edición digital · 2026
+
+            Esta obra permanece abierta al aprendizaje y al crecimiento. Cada nueva lectura puede abrir una nueva manera de comprender.
+        `
+    },
 
 ];
 
@@ -1131,8 +1180,98 @@ let paginaActual = 0;
 let direccionAnimacion = "adelante";
 const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
+const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "3";
+const VERSION_CONTENIDO = "4";
+const TITULOS_PAGINAS_VERSION_3 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "El comienzo de un camino interior",
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "Una obra para seguir creciendo",
+    "El camino continúa"
+];
 const TITULOS_PAGINAS_VERSION_2 = [
     "Fe y esperanza",
     "Una nueva oportunidad",
@@ -1281,9 +1420,11 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "2"
-            ? TITULOS_PAGINAS_VERSION_2
-            : TITULOS_PAGINAS_ANTIGUAS;
+        const titulosAnteriores = versionAnterior === "3"
+            ? TITULOS_PAGINAS_VERSION_3
+            : versionAnterior === "2"
+                ? TITULOS_PAGINAS_VERSION_2
+                : TITULOS_PAGINAS_ANTIGUAS;
 
         const indicePorTitulo = new Map(
             paginas.map((item, indice) => [item.titulo, indice])
@@ -1333,6 +1474,27 @@ function guardarLectura() {
     try { localStorage.setItem(CLAVE_LECTURA, String(paginaActual)); } catch (error) {}
 }
 
+function cargarCapitulosVisitados() {
+    try {
+        const guardados = JSON.parse(localStorage.getItem(CLAVE_CAPITULOS_VISITADOS) || "[]");
+        return Array.isArray(guardados) ? [...new Set(guardados.filter(x => typeof x === "string"))] : [];
+    } catch (error) { return []; }
+}
+
+function registrarCapituloVisitado() {
+    let capitulo = null;
+    for (let i = paginaActual; i >= 0; i--) {
+        if (paginas[i]?.tipo === "capitulo") { capitulo = paginas[i].numero; break; }
+    }
+    if (!capitulo) return;
+    const visitados = cargarCapitulosVisitados();
+    if (!visitados.includes(capitulo)) {
+        visitados.push(capitulo);
+        try { localStorage.setItem(CLAVE_CAPITULOS_VISITADOS, JSON.stringify(visitados)); } catch (error) {}
+        if (biblioteca?.classList.contains("abierta")) crearBiblioteca();
+    }
+}
+
 function cambiarPagina(nuevaPagina, direccion) {
     if (nuevaPagina < 0 || nuevaPagina >= paginas.length || nuevaPagina === paginaActual) return;
     direccionAnimacion = direccion || (nuevaPagina > paginaActual ? "adelante" : "atras");
@@ -1367,6 +1529,7 @@ function mostrarPagina() {
     const contenido = paginas[paginaActual];
 
     guardarLectura();
+    registrarCapituloVisitado();
     pagina.classList.remove("pasando-adelante", "pasando-atras");
     pagina.innerHTML = "";
     void pagina.offsetWidth;
@@ -1377,7 +1540,7 @@ function mostrarPagina() {
        PÁGINAS EDITORIALES
     =========================================== */
 
-    if (contenido.tipo === "editorial") {
+    if (contenido.tipo === "editorial" || contenido.tipo === "creditos") {
         const texto = contenido.texto
             .trim()
             .split("\n\n")
@@ -1385,7 +1548,7 @@ function mostrarPagina() {
             .join("");
 
         pagina.innerHTML = `
-            <article class="reflexion pagina-editorial">
+            <article class="reflexion pagina-editorial ${contenido.destacadaEditorial ? "pagina-apertura" : ""}">
                 <div class="editorial-kicker">${contenido.seccion}</div>
                 <h2>${contenido.titulo}</h2>
                 <div class="decoracion"></div>
@@ -1419,6 +1582,7 @@ function mostrarPagina() {
                 <p>
                     ${contenido.descripcion}
                 </p>
+                <blockquote class="frase-capitulo">${contenido.frase || ""}</blockquote>
 
             </div>
         `;
@@ -1746,77 +1910,83 @@ function actualizarEstadoBiblioteca(abierta) {
 function crearBiblioteca() {
     if (!listaBiblioteca) return;
     listaBiblioteca.innerHTML = "";
+    const capitulos = paginas.filter(item => item.tipo === "capitulo");
+    const visitados = cargarCapitulosVisitados();
+    const totalVisitados = capitulos.filter(item => visitados.includes(item.numero)).length;
+    const porcentaje = capitulos.length ? Math.round(totalVisitados / capitulos.length * 100) : 0;
 
+    const resumen = document.createElement("section");
+    resumen.className = "progreso-indice";
+    resumen.innerHTML = `
+        <div class="progreso-cabecera"><span>PROGRESO DE LECTURA</span><strong>${totalVisitados} de ${capitulos.length} capítulos</strong></div>
+        <div class="progreso-ruta" role="progressbar" aria-label="Capítulos visitados" aria-valuemin="0" aria-valuemax="${capitulos.length}" aria-valuenow="${totalVisitados}"><span style="width:${porcentaje}%"></span></div>
+        <p>${porcentaje}% del recorrido explorado</p>
+    `;
+    listaBiblioteca.appendChild(resumen);
+
+    const partes = {
+        "Capítulo I": "PARTE I · VIDA, CARÁCTER Y DECISIONES",
+        "Capítulo VI": "PARTE II · CONOCIMIENTO, REFLEXIÓN Y SUPERACIÓN",
+        "Capítulo XI": "PARTE III · VERDAD, CRECIMIENTO Y SABIDURÍA",
+        "Capítulo XIV": "PARTE IV · DIOS, FE Y ORACIÓN",
+        "Capítulo XV": "PARTE V · AMOR Y FAMILIA"
+    };
     let grupoActual = null;
-
     paginas.forEach((item, indice) => {
-        if (item.tipo === "editorial") {
-            const botonEditorial = document.createElement("button");
-            botonEditorial.type = "button";
-            botonEditorial.className = "item-biblioteca item-editorial";
-            botonEditorial.innerHTML = `<span class="indice-numero">✦</span><span class="indice-titulo">${item.titulo}</span><span class="indice-flecha">↗</span>`;
-            botonEditorial.addEventListener("click", () => {
-                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
-                actualizarEstadoBiblioteca(false);
-            });
-            listaBiblioteca.appendChild(botonEditorial);
+        if (item.tipo === "editorial" || item.tipo === "creditos") {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "item-biblioteca item-editorial";
+            boton.innerHTML = `<span class="indice-numero">✦</span><span class="indice-titulo">${item.titulo}</span><span class="indice-flecha">↗</span>`;
+            boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
+            listaBiblioteca.appendChild(boton);
             return;
         }
-
         if (item.tipo === "capitulo") {
+            if (partes[item.numero]) {
+                const encabezado = document.createElement("div");
+                encabezado.className = "indice-parte";
+                encabezado.textContent = partes[item.numero];
+                listaBiblioteca.appendChild(encabezado);
+            }
             grupoActual = document.createElement("section");
             grupoActual.className = "grupo-capitulo";
-
-            const botonCapitulo = document.createElement("button");
-            botonCapitulo.type = "button";
-            botonCapitulo.className = "item-biblioteca item-capitulo";
-            botonCapitulo.innerHTML = `<span class="indice-numero">${item.numero}</span><span class="indice-titulo">${item.titulo}</span><span class="indice-flecha">↗</span>`;
-            botonCapitulo.setAttribute("aria-label", `Abrir ${item.numero}: ${item.titulo}`);
-            botonCapitulo.addEventListener("click", () => {
-                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
-                actualizarEstadoBiblioteca(false);
-            });
-
+            const visitado = visitados.includes(item.numero);
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "item-biblioteca item-capitulo" + (visitado ? " capitulo-visitado" : "");
+            boton.innerHTML = `<span class="indice-numero">${item.numero}</span><span class="indice-titulo">${item.titulo}</span><span class="indice-estado" aria-label="${visitado ? "Visitado" : "Pendiente"}">${visitado ? "✓" : "○"}</span>`;
+            boton.setAttribute("aria-label", `Abrir ${item.numero}: ${item.titulo}. ${visitado ? "Capítulo visitado" : "Capítulo pendiente"}`);
+            boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
             const descripcion = document.createElement("p");
             descripcion.className = "descripcion-capitulo";
             descripcion.textContent = item.descripcion;
-
             const lecturas = document.createElement("div");
             lecturas.className = "lecturas-capitulo";
-
-            grupoActual.appendChild(botonCapitulo);
+            grupoActual.appendChild(boton);
             grupoActual.appendChild(descripcion);
             grupoActual.appendChild(lecturas);
             listaBiblioteca.appendChild(grupoActual);
             return;
         }
-
         if (item.tipo === "reflexion" && grupoActual) {
             const boton = document.createElement("button");
             boton.type = "button";
-            boton.className = "item-biblioteca item-reflexion";
-            boton.innerHTML = `<span class="punto-indice">✦</span><span>${item.titulo}</span>`;
-            boton.addEventListener("click", () => {
-                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
-                actualizarEstadoBiblioteca(false);
-            });
+            boton.className = "item-biblioteca item-reflexion" + (item.destacada ? " indice-destacado" : "");
+            boton.innerHTML = `<span class="punto-indice">${item.destacada ? "✧" : "✦"}</span><span>${item.titulo}</span>`;
+            boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
             grupoActual.querySelector(".lecturas-capitulo").appendChild(boton);
             return;
         }
-
         if (item.tipo === "final") {
-            const botonFinal = document.createElement("button");
-            botonFinal.type = "button";
-            botonFinal.className = "item-biblioteca item-cierre";
-            botonFinal.textContent = `✦ ${item.titulo}`;
-            botonFinal.addEventListener("click", () => {
-                cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
-                actualizarEstadoBiblioteca(false);
-            });
-            listaBiblioteca.appendChild(botonFinal);
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.className = "item-biblioteca item-cierre";
+            boton.textContent = `✦ ${item.titulo}`;
+            boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
+            listaBiblioteca.appendChild(boton);
         }
     });
-
     crearListaFavoritos();
 }
 
