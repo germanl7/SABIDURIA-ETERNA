@@ -1277,3 +1277,33 @@ body,
   .pagina-editorial .decoracion { margin-bottom: 20px; }
   .pagina-editorial p { font-size: 17px; line-height: 1.65; margin-bottom: 14px; }
 }
+
+
+/* EDICIÓN DE PRESTIGIO: frase de apertura, separadores, citas y progreso editorial. */
+.pagina-apertura .editorial-kicker { letter-spacing:.34em; margin-bottom:30px; }
+.pagina-apertura h2 { font-size:clamp(29px,4.2vw,43px); letter-spacing:.035em; }
+.pagina-apertura p { max-width:610px; margin:14px auto; color:#59452c; font:italic 600 clamp(22px,3vw,29px)/1.65 'Cormorant Garamond',serif; }
+.frase-capitulo { max-width:520px; margin:30px auto 0; padding:17px 22px 0; border-top:1px solid rgba(183,139,73,.42); color:#705a3b; font:italic 500 18px/1.65 'Cormorant Garamond',serif; text-align:center; }
+.reflexion-kicker { margin:0 auto 17px; color:#a77b3a; font:600 8px/1.5 'Montserrat',sans-serif; letter-spacing:.28em; text-align:center; }
+.reflexion-destacada { position:relative; }
+.reflexion-destacada h2 { color:#49351f; }
+.reflexion-destacada h2::after { content:"✦"; display:block; margin:14px auto 0; color:#b78b49; font-size:13px; }
+.indice-general-titulo { margin:15px 13px 4px; color:#d9bd87; font:600 10px 'Montserrat',sans-serif; letter-spacing:.22em; }
+.indice-parte { margin:20px 8px 8px; padding:10px 8px 8px; border-bottom:1px solid rgba(194,148,69,.35); color:#bd9143; font:600 9px/1.5 'Montserrat',sans-serif; letter-spacing:.16em; }
+.progreso-indice { margin:8px 8px 20px; padding:15px 13px 13px; border:1px solid rgba(194,148,69,.32); background:linear-gradient(120deg,rgba(189,145,67,.09),transparent 85%); }
+.progreso-cabecera { display:flex; align-items:center; justify-content:space-between; gap:8px; color:#d9bd87; font:600 9px/1.5 'Montserrat',sans-serif; letter-spacing:.08em; }
+.progreso-cabecera strong { color:#f0d49a; font-size:10px; white-space:nowrap; }
+.progreso-ruta { height:4px; margin-top:11px; overflow:hidden; border-radius:5px; background:rgba(220,190,139,.16); }
+.progreso-ruta span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#9b7137,#e2c17e); transition:width .35s ease; }
+.progreso-indice p { margin:8px 0 0; color:#a99576; font:italic 14px 'Cormorant Garamond',serif; }
+.indice-estado { color:#8d7857; font-size:13px; }
+.capitulo-visitado .indice-estado { color:#d9bd87; font-weight:700; }
+.indice-destacado { color:#f0d49a; }
+@media(max-width:700px) {
+ .frase-capitulo { margin-top:22px; padding:13px 12px 0; font-size:16px; line-height:1.55; }
+ .pagina-apertura p { font-size:21px; line-height:1.55; }
+ .progreso-indice { margin-left:5px; margin-right:5px; }
+ .progreso-cabecera { font-size:8px; }
+ .indice-parte { font-size:8px; letter-spacing:.12em; }
+}
+@media(prefers-reduced-motion:reduce) { .progreso-ruta span { transition:none; } }
