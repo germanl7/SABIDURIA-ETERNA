@@ -275,6 +275,12 @@ const paginas = [
     ============================= */
 
     {
+        tipo: "reflexion",
+        titulo: "Quejarse sin cambiar también es aceptar",
+        texto: "“Cuando uno se queja de una situación y no la cambia, la está aceptando.” —Anónimo\n\nQuejarse sin actuar es otra forma de rendirse, pero sin asumirlo.\n\nEs permanecer en un lugar que no te gusta, esperando que algo externo lo transforme por ti. Pero la vida no funciona así.\n\nCada vez que te quejas sin hacer nada, estás diciendo: “esto me duele, pero no tanto como para moverme”.\n\nCambiar duele, pero quedarte también. Solo tú decides cuál es el dolor que quieres cargar.\n\nHoy, pregúntate: ¿Estás dispuesto a seguir aceptando lo que te roba la paz?"
+    },
+
+    {
         tipo: "capitulo",
         numero: "Capítulo V",
         titulo: "Propósito y libertad",
@@ -372,6 +378,67 @@ const paginas = [
     /* ============================
        CAPÍTULO 7
     ============================= */
+
+    {
+        tipo: "reflexion",
+        titulo: "Qué hermoso fue enamorarme de ti",
+        texto: "Qué hermoso fue enamorarme de ti, y descubrir que no tenía ni idea de lo que se sentía amar y ser amado de verdad."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Siempre serás mi persona favorita",
+        texto: "Siempre serás mi persona favorita, no importa el tiempo, la distancia ni nada, siempre serás tú ✨💖"
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una historia que elijo creer",
+        texto: "¿Que si te quiero? Jaja... Te estoy esperando sabiendo que no tengo ni el 7% de posibilidad de hacer vida contigo... pero elijo creer en lo imposible..."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Si no eres el amor de mi vida",
+        texto: "Si no eres el amor de mi vida, diré que me equivoqué de vida, pero no de amor."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Bonita",
+        texto: "Ella es bonita, no bonita de aquellas que roban portadas, ella es bonita de aquellas que con una sola sonrisa te roban el alma 😍💖🥰"
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Amarte fue mi castigo",
+        texto: "Amarte fue mi castigo. Perderte fue mi destino. Besarte fue mi ilusión. Olvidarte fue mi misión. Recordarte fue mi pasión y sufrir fue mi lección..."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Como un atardecer y un amanecer",
+        texto: "Eres tan bonita como un atardecer, y brillas tan hermoso como el amanecer, que me gustaría permanecer siempre en tu ser."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Las almas que se reconocen",
+        texto: "Dicen que las almas que se encuentran y se reconocen nunca se sueltan. Y tú, amor mío, eres la chispa divina, la gracia escondida, el amor de mi vida, mi otra mitad perdida. Eres todo lo que busco y también todo lo que anhelo.",
+        referencia: "Escrito por: Club del Escritor de la vida."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El amor es paciente y verdadero",
+        texto: "El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.\n\n1 Corintios 13:4-7."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Hermosa ante los ojos de Dios",
+        texto: "Eres hermosa y pura ante los ojos de Dios, y serás igual de hermosa y pura ante los ojos de aquel joven que Dios preparó para ti, desde antes de la fundación del mundo."
+    },
 
     {
         tipo: "capitulo",
@@ -853,6 +920,12 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     ============================= */
 
     {
+        tipo: "reflexion",
+        titulo: "Confía en tu propio proceso",
+        texto: "No te compares con nadie. Tu proceso es único, tu momento llegará y todo aquello por lo que estás luchando tendrá sentido. Confía en ti y sigue adelante."
+    },
+
+    {
         tipo: "capitulo",
         numero: "Capítulo X",
         titulo: "Disciplina y éxito",
@@ -992,6 +1065,12 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     ============================= */
 
     {
+        tipo: "reflexion",
+        titulo: "Habla con tus demonios",
+        texto: "“No luches con tus demonios, habla con ellos.” —Anónimo\n\nLos demonios que más temes no vienen a destruirte, vienen a enseñarte.\n\nCada miedo, cada herida, cada sombra interna guarda un mensaje esperando ser escuchado.\n\nSi los ignoras, gritan. Si los atacas, se defienden. Pero si los miras con calma y les preguntas por qué están ahí, algo cambia.\n\nA veces, lo que más te atormenta solo quiere tu atención.\n\nHoy, en vez de huir de eso que te inquieta, siéntate con ello.\n\nEscucha.\n\nPuede que ahí esté tu mayor crecimiento."
+    },
+
+    {
         tipo: "capitulo",
         numero: "Capítulo XII",
         titulo: "Crecimiento personal",
@@ -1096,6 +1175,30 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     /* ============================
        CAPÍTULO XIV
     ============================= */
+
+    {
+        tipo: "reflexion",
+        titulo: "La fe también exige acción",
+        texto: "“Reza como si todo dependiera de Dios... Pero actúa como si todo dependiera de ti.” —Anónimo\n\nConfiar no es cruzarse de brazos. Pedir ayuda al cielo no significa abandonar tu tarea en la tierra. Esta frase nos recuerda que fe y acción no son opuestas, sino aliadas.\n\nLa fe te da dirección. La acción, el camino.\n\nEsperar sin moverte es miedo disfrazado de espiritualidad. Moverte sin confiar es ego disfrazado de valentía.\n\nHoy, haz ambas cosas: eleva tu mirada, pero también tus pasos.\n\nDios abrirá las puertas, pero tú debes llamar."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Oración de agradecimiento",
+        texto: "Dios mío, gracias por darme más de lo que necesito y protegerme mucho más de lo que merezco. Donde hay fe, hay amor; donde hay amor, hay paz; donde hay paz, está Dios. Y donde está Dios, nada falta.\n\nSeñor, te amo. Amén."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una oración para comenzar el día con fe",
+        texto: "Padre bueno, al abrir mis ojos hoy te doy gracias por cuidarme durante la noche y regalarme un nuevo comienzo. Renueva mi mente y ordena mis pensamientos. Dame paciencia para esperar, sabiduría para decidir y un corazón humilde para hacer el bien en todo lo que haga. Bendice mi trabajo, mis manos y cada paso que dé. Cuida a mi familia al salir y al regresar, y líbranos de todo peligro. Cuando llegue la preocupación, recuérdame que no camino solo: Tu presencia va conmigo, Tu paz me sostiene y Tu amor me levanta. Elijo confiar en Ti, Señor, y vivir este día con fe, gratitud y esperanza.\n\nAmén."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Confía y deja que Dios actúe",
+        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tú no puedes resolver por tu cuenta. Hoy tu deber es soltar el control, mantener la paz y confiar. Deja que Dios se encargue de tus batallas; la victoria ya está asegurada para ti."
+    },
 
     {
         tipo: "capitulo",
@@ -1217,6 +1320,24 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     /* ============================
        CAPÍTULO XV
     ============================= */
+
+    {
+        tipo: "reflexion",
+        titulo: "Mi mujer fuerte",
+        texto: "Casi no te lo conté, pero gracias por cuidar tan bien de mí. Siempre serás la primera persona que amé y admiré. Siempre serás mi ejemplo de perseverancia...\n\nMI MUJER FUERTE...."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Mi madre, mi luz y mi orgullo",
+        texto: "Mamita, tú eres mi luz en la oscuridad, mi orgullo, mi todo. Te amo más que a mi vida, mamá. ❤️🥺🌷"
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Gracias por tus oraciones, mamita",
+        texto: "Gracias, mamita, por tus oraciones, por tu amor y por siempre pedirle a Dios por mí. Tenerte en mi vida es mi mayor bendición. Te amo mucho."
+    },
 
     {
         tipo: "capitulo",
@@ -1343,7 +1464,111 @@ const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "5";
+const VERSION_CONTENIDO = "6";
+const TITULOS_PAGINAS_VERSION_5 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "La verdadera clase",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Leer de derecha a izquierda",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Cuando el silencio habla",
+    "Un mundo sin tu risa",
+    "Encontrarte antes",
+    "Lo que nunca llegamos a ser",
+    "Decir que me gustas se queda pequeño",
+    "Cómo dejar de pensarte",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Agradecer haberlo atravesado",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "Vivir para agradar a Dios",
+    "Salmo 71: una roca de refugio",
+    "No tengas miedo: Dios está contigo",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "La fuerza que aprendí de mi madre",
+    "Una obra para seguir creciendo",
+    "El camino continúa",
+    "Créditos de la obra"
+];
 const TITULOS_PAGINAS_VERSION_4 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -1672,7 +1897,9 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "4"
+        const titulosAnteriores = versionAnterior === "5"
+            ? TITULOS_PAGINAS_VERSION_5
+            : versionAnterior === "4"
             ? TITULOS_PAGINAS_VERSION_4
             : versionAnterior === "3"
                 ? TITULOS_PAGINAS_VERSION_3
