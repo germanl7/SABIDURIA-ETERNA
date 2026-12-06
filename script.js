@@ -2714,20 +2714,64 @@ function crearListaFavoritos() {
     if (!listaFavoritos) return;
     listaFavoritos.innerHTML = "";
     const guardados = favoritos.filter(indice => paginas[indice]?.tipo === "reflexion");
+    const contador = document.getElementById("contadorFavoritos");
+    if (contador) {
+        contador.textContent = String(guardados.length);
+        contador.setAttribute("aria-label", `${guardados.length} reflexiones favoritas`);
+    }
 
     if (!guardados.length) {
-        const vacio = document.createElement("p");
+        const vacio = document.createElement("div");
         vacio.className = "favoritos-vacios";
-        vacio.textContent = "Todavía no has guardado reflexiones.";
+
+        const simbolo = document.createElement("span");
+        simbolo.className = "favoritos-vacios-icono";
+        simbolo.setAttribute("aria-hidden", "true");
+        simbolo.textContent = "☆";
+
+        const mensaje = document.createElement("strong");
+        mensaje.textContent = "Tu colección comienza aquí";
+
+        const ayuda = document.createElement("span");
+        ayuda.textContent = "Cuando encuentres una reflexión especial, pulsa la estrella del lector y aparecerá guardada en este espacio.";
+
+        vacio.append(simbolo, mensaje, ayuda);
         listaFavoritos.appendChild(vacio);
         return;
     }
 
     guardados.forEach(indice => {
+        const reflexion = paginas[indice];
+        const capitulo = paginas.slice(0, indice + 1).filter(item => item.tipo === "capitulo").at(-1);
+
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "item-biblioteca item-favorito";
-        boton.textContent = `★ ${paginas[indice].titulo}`;
+
+        const estrella = document.createElement("span");
+        estrella.className = "favorito-estrella";
+        estrella.setAttribute("aria-hidden", "true");
+        estrella.textContent = "★";
+
+        const contenido = document.createElement("span");
+        contenido.className = "favorito-contenido";
+
+        const titulo = document.createElement("span");
+        titulo.className = "favorito-titulo";
+        titulo.textContent = reflexion.titulo;
+
+        const contexto = document.createElement("span");
+        contexto.className = "favorito-contexto";
+        contexto.textContent = capitulo ? capitulo.titulo : "Reflexión de la obra";
+
+        const flecha = document.createElement("span");
+        flecha.className = "favorito-flecha";
+        flecha.setAttribute("aria-hidden", "true");
+        flecha.textContent = "↗";
+
+        contenido.append(titulo, contexto);
+        boton.append(estrella, contenido, flecha);
+        boton.setAttribute("aria-label", `Abrir reflexión favorita: ${reflexion.titulo}`);
         boton.addEventListener("click", () => {
             cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras");
             actualizarEstadoBiblioteca(false);
