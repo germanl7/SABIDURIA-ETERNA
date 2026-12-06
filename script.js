@@ -153,6 +153,12 @@ const paginas = [
     ============================= */
 
     {
+        tipo: "reflexion",
+        titulo: "Una mujer maravillosa",
+        texto: "Buenos días, mujer. No importa si hoy despiertas despeinada, si tienes mil pendientes o si el cansancio te acompaña, sigues siendo una mujer maravillosa.\n\nAsí que arréglate el alma con una sonrisa, sal a conquistar tus pequeños sueños y recuerda que no necesitas demostrarle nada a nadie: tu valor no depende de los ojos que te miran.\n\nEres mucho más que un rostro bonito, eres tus sueños, tus luchas y tus ganas de salir adelante. Nunca permitas que las dificultades de la vida te hagan olvidar lo extraordinaria que eres."
+    },
+
+    {
         tipo: "capitulo",
         numero: "Capítulo III",
         titulo: "Relaciones y entorno",
@@ -1197,7 +1203,7 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     {
         tipo: "reflexion",
         titulo: "Confía y deja que Dios actúe",
-        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tú no puedes resolver por tu cuenta. Hoy tu deber es soltar el control, mantener la paz y confiar. Deja que Dios se encargue de tus batallas; la victoria ya está asegurada para ti."
+        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tu único no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
     },
 
     {
@@ -1464,7 +1470,131 @@ const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "6";
+const VERSION_CONTENIDO = "7";
+const TITULOS_PAGINAS_VERSION_6 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "La verdadera clase",
+    "Quejarse sin cambiar también es aceptar",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Leer de derecha a izquierda",
+    "Qué hermoso fue enamorarme de ti",
+    "Siempre serás mi persona favorita",
+    "Una historia que elijo creer",
+    "Si no eres el amor de mi vida",
+    "Bonita",
+    "Amarte fue mi castigo",
+    "Como un atardecer y un amanecer",
+    "Las almas que se reconocen",
+    "El amor es paciente y verdadero",
+    "Hermosa ante los ojos de Dios",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Cuando el silencio habla",
+    "Un mundo sin tu risa",
+    "Encontrarte antes",
+    "Lo que nunca llegamos a ser",
+    "Decir que me gustas se queda pequeño",
+    "Cómo dejar de pensarte",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Agradecer haberlo atravesado",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Confía en tu propio proceso",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Habla con tus demonios",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "La fe también exige acción",
+    "Oración de agradecimiento",
+    "Una oración para comenzar el día con fe",
+    "Confía y deja que Dios actúe",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "Vivir para agradar a Dios",
+    "Salmo 71: una roca de refugio",
+    "No tengas miedo: Dios está contigo",
+    "Mi mujer fuerte",
+    "Mi madre, mi luz y mi orgullo",
+    "Gracias por tus oraciones, mamita",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "La fuerza que aprendí de mi madre",
+    "Una obra para seguir creciendo",
+    "El camino continúa",
+    "Créditos de la obra"
+];
 const TITULOS_PAGINAS_VERSION_5 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -1897,7 +2027,9 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "5"
+        const titulosAnteriores = versionAnterior === "6"
+            ? TITULOS_PAGINAS_VERSION_6
+            : versionAnterior === "5"
             ? TITULOS_PAGINAS_VERSION_5
             : versionAnterior === "4"
             ? TITULOS_PAGINAS_VERSION_4
