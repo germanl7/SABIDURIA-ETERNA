@@ -437,8 +437,9 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "El amor es paciente y verdadero",
-        texto: "El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.\n\n1 Corintios 13:4-7."
+        texto: "1 Corintios 13, 4-7\n\n4 El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; 5 no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; 6 no se goza de la injusticia, mas se goza de la verdad. 7 Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta."
     },
+
 
     {
         tipo: "reflexion",
