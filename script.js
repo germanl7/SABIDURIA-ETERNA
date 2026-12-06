@@ -1463,6 +1463,7 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
 let paginaActual = 0;
 let direccionAnimacion = "adelante";
 const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
+const CLAVE_LECTURA_TITULO = "sabiduriaEterna_ultimaPaginaTitulo";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
@@ -2080,7 +2081,33 @@ function cargarFavoritos() {
 }
 
 function guardarLectura() {
-    try { localStorage.setItem(CLAVE_LECTURA, String(paginaActual)); } catch (error) {}
+    try {
+        localStorage.setItem(CLAVE_LECTURA, String(paginaActual));
+        const contenido = paginas[paginaActual];
+        if (contenido?.titulo) {
+            localStorage.setItem(CLAVE_LECTURA_TITULO, JSON.stringify({
+                tipo: contenido.tipo,
+                titulo: contenido.titulo
+            }));
+        }
+    } catch (error) {}
+}
+
+function recuperarUltimaLectura() {
+    try {
+        const referencia = JSON.parse(localStorage.getItem(CLAVE_LECTURA_TITULO) || "null");
+        if (referencia && typeof referencia.titulo === "string") {
+            const indice = paginas.findIndex(item =>
+                item.tipo === referencia.tipo && item.titulo === referencia.titulo
+            );
+            if (indice >= 0) return indice;
+        }
+
+        const ultima = Number(localStorage.getItem(CLAVE_LECTURA));
+        return Number.isInteger(ultima) && ultima >= 0 && ultima < paginas.length ? ultima : 0;
+    } catch (error) {
+        return 0;
+    }
 }
 
 function cargarCapitulosVisitados() {
@@ -2297,10 +2324,7 @@ abrirLibro.addEventListener("click", () => {
     libro.classList.remove("oculto");
     actualizarEstadoBiblioteca(false);
 
-    try {
-        const ultima = Number(localStorage.getItem(CLAVE_LECTURA));
-        paginaActual = Number.isInteger(ultima) && ultima >= 0 && ultima < paginas.length ? ultima : 0;
-    } catch (error) { paginaActual = 0; }
+    paginaActual = recuperarUltimaLectura();
 
     mostrarPagina();
 
