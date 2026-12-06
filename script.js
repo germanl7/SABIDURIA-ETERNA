@@ -2584,6 +2584,8 @@ function crearBiblioteca() {
             boton.type = "button";
             boton.className = "item-biblioteca item-reflexion" + (item.destacada ? " indice-destacado" : "");
             boton.innerHTML = `<span class="punto-indice">${item.destacada ? "✧" : "✦"}</span><span>${item.titulo}</span>`;
+            // El texto completo se usa solo para buscar; no se muestra en el índice.
+            boton.dataset.searchText = item.texto || "";
             boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
             grupoActual.querySelector(".lecturas-capitulo").appendChild(boton);
             return;
@@ -2629,7 +2631,9 @@ function filtrarBiblioteca() {
             let coincidenciasReflexiones = 0;
 
             reflexiones.forEach(boton => {
-                const coincide = !consulta || coincideTitulo || normalizarBusqueda(boton.textContent).includes(consulta);
+                const coincideTituloReflexion = normalizarBusqueda(boton.textContent).includes(consulta);
+                const coincideTextoReflexion = normalizarBusqueda(boton.dataset.searchText).includes(consulta);
+                const coincide = !consulta || coincideTitulo || coincideTituloReflexion || coincideTextoReflexion;
                 boton.hidden = !coincide;
                 if (coincide && consulta) coincidenciasReflexiones++;
             });
