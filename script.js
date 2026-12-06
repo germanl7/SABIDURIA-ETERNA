@@ -260,6 +260,16 @@ const paginas = [
         `
     },
 
+    {
+        tipo: "reflexion",
+        titulo: "La verdadera clase",
+        texto: `
+            La verdadera clase se nota en cómo tratas a los demás cuando no estás obligado a hacerlo.
+        `
+    },
+
+
+
     /* ============================
        CAPÍTULO 5
     ============================= */
@@ -346,6 +356,18 @@ const paginas = [
         `
     },
 
+    {
+        tipo: "reflexion",
+        titulo: "Leer de derecha a izquierda",
+        texto: `
+            La pereza mata la ambición. La ira mata la sabiduría. El miedo mata los sueños. El ego mata el crecimiento. La envidia mata la paz. La duda mata la confianza.
+            
+            Ahora lee eso de derecha a izquierda.
+        `
+    },
+
+
+
 
     /* ============================
        CAPÍTULO 7
@@ -408,6 +430,80 @@ const paginas = [
             Cuando la tristeza me visita, no la niego ni la escondo. La dejo entrar, la escucho, le doy su espacio. Paso tiempo con ella, la reconozco, y cuando su momento ha pasado, la dejo ir. Porque la tristeza también tiene su propósito, pero no está hecha para quedarse. Mi corazón, a pesar de todo, sigue comprometido con la felicidad. Y eso significa permitir que las emociones vayan y vengan, sin quedarme atrapado en ninguna de ellas.
         `
     },
+
+    {
+        tipo: "reflexion",
+        titulo: "Cuando el silencio habla",
+        texto: `
+            Mi silencio es la peor versión de mí. Porque a mí me encanta hablar, reír, bromear, hacer ruido de mil formas; y cuando llega el silencio, es porque algo se rompió dentro de mí.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Un mundo sin tu risa",
+        texto: `
+            No es que no pueda vivir sin ti; es que simplemente no quiero vivir en un mundo en el que tu risa no exista.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Encontrarte antes",
+        referencia: "Marina Annenskaya.",
+        texto: `
+            Si pudiera vivir nuevamente mi vida, en la próxima te encontraría antes para amarte más tiempo.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Lo que nunca llegamos a ser",
+        referencia: "Adrián SC.",
+        texto: `
+            Dicen que todo comienzo tiene un final, pero entonces, ¿por qué siento que nosotros nos quedamos a la mitad?
+            
+            Como una pausa en el tiempo que nunca llegó a conocer un desenlace, solo preguntas sin respuestas.
+            
+            ¿Qué habría pasado si nuestra historia hubiera sido diferente?
+            
+            ¿Qué habría sido de nosotros, de aquellos planes que alguna vez hicimos y de los hijos que nunca llegamos a conocer?
+            
+            Pero supongo que hay preguntas que nunca encontrarán respuesta y comienzos que nunca llegan a tener un final.
+            
+            Y quizá lo más triste no sea que nos hayamos perdido, sino que nunca sabremos cómo habría sido nuestra historia si hubiéramos podido vivirla hasta el final.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Decir que me gustas se queda pequeño",
+        referencia: "Pablo Fernández · Un poeta solitario.",
+        texto: `
+            Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualquier día ordinario en uno especial.
+            
+            Que tu sonrisa tiene algo de magia, porque basta imaginarla para encontrar un motivo de alegría, y que tus ojos son ese lugar donde podría perderme sin desear encontrar el camino de regreso.
+            
+            Que no solamente me pareces hermosa, sino que admiro la mujer que eres, tus virtudes, tus ocurrencias, tus sueños y hasta esos pequeños detalles que quizá tú no alcanzas a notar, pero que te hacen maravillosa.
+            
+            Que si pudiera pedirle un regalo a la vida, no sería una fortuna ni una eternidad de promesas; pediría la oportunidad de coincidir contigo, compartir tus alegrías, cuidar tus tristezas y ser una de las razones por las que sonrías cada mañana.
+            
+            Porque decir que me gustas se queda pequeño cuando lo que siento es esta bonita ilusión de conocerte cada día, admirarte en cada etapa y seguir encontrando motivos para elegirte.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Cómo dejar de pensarte",
+        referencia: "Club del Escritor de la vida",
+        texto: `
+            Cómo le digo a mi mente que deje de pensarte. A mi corazón que deje de extrañarte. A mis ojos que dejen de buscarte. Al silencio que deje de nombrarte. A mi insomnio que deje de recordarte. A mi alma que deje de añorarte.
+        `
+    },
+
+
+
+
 
     /* ============================
        CAPÍTULO 8
@@ -532,6 +628,16 @@ const paginas = [
             No abandones una gran misión solamente porque estás atravesando un momento complicado.
         `
     },
+
+    {
+        tipo: "reflexion",
+        titulo: "Agradecer haberlo atravesado",
+        texto: `
+            Cuando este año termine, no voy a celebrarlo; voy a agradecer haberlo atravesado. Me golpeó, me rompió, me obligó a reconstruirme y, en el proceso, me enseñó quién soy y qué realmente importa. No fue un año fácil, pero sí uno que me cambió.
+        `
+    },
+
+
 
     {
         tipo: "reflexion",
@@ -1063,6 +1169,48 @@ const paginas = [
         `
     },
 
+    {
+        tipo: "reflexion",
+        titulo: "Vivir para agradar a Dios",
+        texto: `
+            Gálatas 1:10
+            
+            No vivas para agradar al mundo; vive para agradar a Dios.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Salmo 71: una roca de refugio",
+        referencia: "Salmo 71:1-5.",
+        texto: `
+            En ti, SEÑOR, me he refugiado; jamás me dejes quedar en vergüenza. Por tu justicia, rescátame y líbrame; dígnate escucharme, y sálvame. Sé tú mi roca de refugio adonde pueda yo siempre acudir; porque tú eres mi roca, mi fortaleza, del poder de los malvados y violentos. Líbrame, Dios mío, de manos de los impíos, del poder de los malvados y violentos. Tú, SEÑOR, has sido mi esperanza; en ti he confiado desde mi juventud.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "No tengas miedo: Dios está contigo",
+        referencia: "Reflexión inspirada en Isaías 41:10-13.",
+        texto: `
+            No tengas miedo, porque yo estoy contigo.
+            
+            No te desalientes, porque Yo soy tu Dios.
+            
+            Yo te daré fuerzas, te ayudaré y te sostendré con mi mano victoriosa.
+            
+            No importa cuán difícil sea la batalla que estés enfrentando, no estás solo.
+            
+            Yo, prometo estar a tu lado, fortalecerte y sostenerte.
+            
+            Cuando sientas que ya no puedes más, recuerda que mi poder es mayor que cualquier dificultad.
+            
+            Confía en el Señor tu Dios y no tengas miedo.
+        `
+    },
+
+
+
 
     /* ============================
        CAPÍTULO XV
@@ -1109,6 +1257,16 @@ const paginas = [
             Para mis hermanos: solo nosotros sabemos lo que vivimos, lo que tuvimos, lo que nos faltó y los recuerdos que marcaron nuestra infancia. Nos une mucho más que la sangre; nos une una historia que nadie más podrá entender. Los amo, y deseo de corazón verlos felices, cumpliendo sus sueños y recibiendo todo lo bonito que merecen.
         `
     },
+
+    {
+        tipo: "reflexion",
+        titulo: "La fuerza que aprendí de mi madre",
+        texto: `
+            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos, sus lágrimas y esas batallas que libró en silencio. De ella aprendí a ser fuerte, a levantarme después de cada caída y a nunca rendirme. Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mí. Gracias, Dios, por darme una madre como ella. Te amo, mamita.
+        `
+    },
+
+
 
 
     {
@@ -1183,7 +1341,98 @@ const CLAVE_LECTURA = "sabiduriaEterna_ultimaPagina";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "4";
+const VERSION_CONTENIDO = "5";
+const TITULOS_PAGINAS_VERSION_4 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "Una obra para seguir creciendo",
+    "El camino continúa",
+    "Créditos de la obra"
+];
 const TITULOS_PAGINAS_VERSION_3 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -1421,9 +1670,11 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "3"
-            ? TITULOS_PAGINAS_VERSION_3
-            : versionAnterior === "2"
+        const titulosAnteriores = versionAnterior === "4"
+            ? TITULOS_PAGINAS_VERSION_4
+            : versionAnterior === "3"
+                ? TITULOS_PAGINAS_VERSION_3
+                : versionAnterior === "2"
                 ? TITULOS_PAGINAS_VERSION_2
                 : TITULOS_PAGINAS_ANTIGUAS;
 
