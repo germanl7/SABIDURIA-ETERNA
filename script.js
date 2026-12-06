@@ -2600,6 +2600,67 @@ function crearBiblioteca() {
     crearListaFavoritos();
 }
 
+function normalizarBusqueda(valor) {
+    return String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("es");
+}
+
+function filtrarBiblioteca() {
+    if (!listaBiblioteca) return;
+    const campo = document.getElementById("buscarContenido");
+    const contador = document.getElementById("resultadoBusqueda");
+    const consulta = normalizarBusqueda(campo?.value || "");
+    let resultados = 0;
+
+    [...listaBiblioteca.children].forEach(elemento => {
+        if (elemento.classList.contains("progreso-indice")) {
+            elemento.hidden = Boolean(consulta);
+            return;
+        }
+
+        if (elemento.classList.contains("grupo-capitulo")) {
+            const titulo = elemento.querySelector(".item-capitulo");
+            const descripcion = elemento.querySelector(".descripcion-capitulo");
+            const reflexiones = [...elemento.querySelectorAll(".item-reflexion")];
+            const coincideTitulo = !consulta || normalizarBusqueda(titulo?.textContent).includes(consulta);
+            const coincideDescripcion = Boolean(consulta) && normalizarBusqueda(descripcion?.textContent).includes(consulta);
+            let coincidenciasReflexiones = 0;
+
+            reflexiones.forEach(boton => {
+                const coincide = !consulta || coincideTitulo || normalizarBusqueda(boton.textContent).includes(consulta);
+                boton.hidden = !coincide;
+                if (coincide && consulta) coincidenciasReflexiones++;
+            });
+
+            const visible = !consulta || coincideTitulo || coincideDescripcion || coincidenciasReflexiones > 0;
+            elemento.hidden = !visible;
+            if (titulo) titulo.hidden = Boolean(consulta) && !coincideTitulo;
+            if (descripcion) descripcion.hidden = Boolean(consulta) && !coincideDescripcion && !coincideTitulo;
+            resultados += consulta && visible ? (coincideTitulo || coincideDescripcion ? 1 : coincidenciasReflexiones) : 0;
+            return;
+        }
+
+        if (elemento.classList.contains("item-editorial") || elemento.classList.contains("item-cierre")) {
+            const coincide = !consulta || normalizarBusqueda(elemento.textContent).includes(consulta);
+            elemento.hidden = !coincide;
+            if (consulta && coincide) resultados++;
+        }
+    });
+
+    [...listaBiblioteca.querySelectorAll(".indice-parte")].forEach(encabezado => {
+        const siguiente = encabezado.nextElementSibling;
+        encabezado.hidden = Boolean(consulta) && (!siguiente || siguiente.hidden);
+    });
+
+    if (contador) {
+        contador.textContent = consulta
+            ? (resultados ? `${resultados} coincidencia${resultados === 1 ? "" : "s"} encontrada${resultados === 1 ? "" : "s"}` : "No se encontraron coincidencias. Prueba con otra palabra.")
+            : "Explora los capítulos y sus reflexiones.";
+    }
+}
+
 function crearListaFavoritos() {
     if (!listaFavoritos) return;
     listaFavoritos.innerHTML = "";
@@ -2639,6 +2700,9 @@ if (fondoBiblioteca) {
 }
 
 crearBiblioteca();
+
+const buscarContenido = document.getElementById("buscarContenido");
+if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca);
 
 /* PASAR PÁGINAS DESLIZANDO EL DEDO O ARRASTRANDO EL RATÓN. */
 (() => {
