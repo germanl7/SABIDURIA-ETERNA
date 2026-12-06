@@ -1337,3 +1337,39 @@ body,
   .buscador-indice { margin-top: 14px; }
   .buscador-indice input { min-height: 44px; font-size: 12px; }
 }
+
+
+/* ÍNDICE: ubicación de lectura actual */
+.item-capitulo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 3px;
+}
+.item-capitulo .indice-titulo {
+  flex: 1;
+  min-width: 0;
+}
+.item-capitulo.capitulo-actual {
+  padding-left: 12px;
+  padding-right: 12px;
+  color: #f3d99f;
+  background: linear-gradient(90deg, rgba(190,145,67,.19), rgba(190,145,67,.045));
+  box-shadow: inset 2px 0 #d6b16d;
+}
+.indice-actual {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  border: 1px solid rgba(214,177,109,.42);
+  color: #e8c987;
+  font: 600 7px/1.2 'Montserrat', sans-serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.capitulo-actual .indice-estado {
+  color: #f0d18a;
+}
+@media (max-width: 380px) {
+  .indice-actual { font-size: 6px; padding: 3px 4px; }
+  .item-capitulo { gap: 6px; }
+}
