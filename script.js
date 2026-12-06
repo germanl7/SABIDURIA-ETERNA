@@ -1194,11 +1194,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         texto: "Dios mío, gracias por darme más de lo que necesito y protegerme mucho más de lo que merezco. Donde hay fe, hay amor; donde hay amor, hay paz; donde hay paz, está Dios. Y donde está Dios, nada falta.\n\nSeñor, te amo. Amén."
     },
 
-    {
-        tipo: "reflexion",
-        titulo: "Una oración para comenzar el día con fe",
-        texto: "Padre bueno, al abrir mis ojos hoy te doy gracias por cuidarme durante la noche y regalarme un nuevo comienzo. Renueva mi mente y ordena mis pensamientos. Dame paciencia para esperar, sabiduría para decidir y un corazón humilde para hacer el bien en todo lo que haga. Bendice mi trabajo, mis manos y cada paso que dé. Cuida a mi familia al salir y al regresar, y líbranos de todo peligro. Cuando llegue la preocupación, recuérdame que no camino solo: Tu presencia va conmigo, Tu paz me sostiene y Tu amor me levanta. Elijo confiar en Ti, Señor, y vivir este día con fe, gratitud y esperanza.\n\nAmén."
-    },
 
     {
         tipo: "reflexion",
