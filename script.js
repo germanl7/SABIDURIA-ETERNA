@@ -2545,6 +2545,7 @@ function crearBiblioteca() {
     if (!listaBiblioteca) return;
     listaBiblioteca.innerHTML = "";
     const capitulos = paginas.filter(item => item.tipo === "capitulo");
+    const capituloActual = paginas.slice(0, paginaActual + 1).filter(item => item.tipo === "capitulo").at(-1);
     const visitados = cargarCapitulosVisitados();
     const totalVisitados = capitulos.filter(item => visitados.includes(item.numero)).length;
     const porcentaje = capitulos.length ? Math.round(totalVisitados / capitulos.length * 100) : 0;
@@ -2588,8 +2589,9 @@ function crearBiblioteca() {
             const visitado = visitados.includes(item.numero);
             const boton = document.createElement("button");
             boton.type = "button";
-            boton.className = "item-biblioteca item-capitulo" + (visitado ? " capitulo-visitado" : "");
-            boton.innerHTML = `<span class="indice-numero">${item.numero}</span><span class="indice-titulo">${item.titulo}</span><span class="indice-estado" aria-label="${visitado ? "Visitado" : "Pendiente"}">${visitado ? "✓" : "○"}</span>`;
+            const esActual = capituloActual?.numero === item.numero;
+            boton.className = "item-biblioteca item-capitulo" + (visitado ? " capitulo-visitado" : "") + (esActual ? " capitulo-actual" : "");
+            boton.innerHTML = `<span class="indice-numero">${item.numero}</span><span class="indice-titulo">${item.titulo}</span>${esActual ? '<span class="indice-actual">ESTÁS AQUÍ</span>' : ""}<span class="indice-estado" aria-label="${visitado ? "Visitado" : "Pendiente"}">${visitado ? "✓" : "○"}</span>`;
             boton.setAttribute("aria-label", `Abrir ${item.numero}: ${item.titulo}. ${visitado ? "Capítulo visitado" : "Capítulo pendiente"}`);
             boton.addEventListener("click", () => { cambiarPagina(indice, indice >= paginaActual ? "adelante" : "atras"); actualizarEstadoBiblioteca(false); });
             const descripcion = document.createElement("p");
