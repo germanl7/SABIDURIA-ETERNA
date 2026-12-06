@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=busqueda-indice-8">
+  <link rel="stylesheet" href="style.css?v=busqueda-contenido-9">
 </head>
 <body>
   <main class="escenario">
@@ -78,7 +78,7 @@
           <button id="cerrarBiblioteca" class="boton-cerrar-biblioteca" type="button" aria-label="Cerrar biblioteca">×</button>
         </div>
         <div class="biblioteca-intro">Presentación, dedicatoria, frase de apertura, prólogo, índice y los 15 capítulos de esta edición.</div>
-        <label class="buscador-indice"><span class="sr-only">Buscar en el libro</span><input id="buscarContenido" type="search" autocomplete="off" placeholder="Buscar capítulo o reflexión…" aria-label="Buscar capítulos y reflexiones"><span aria-hidden="true">⌕</span></label>
+        <label class="buscador-indice"><span class="sr-only">Buscar en el libro</span><input id="buscarContenido" type="search" autocomplete="off" placeholder="Buscar palabra, frase o reflexión…" aria-label="Buscar en los títulos y el contenido de las reflexiones"><span aria-hidden="true">⌕</span></label>
         <p id="resultadoBusqueda" class="resultado-busqueda" aria-live="polite">Explora los capítulos y sus reflexiones.</p>
         <div class="indice-general-titulo">ÍNDICE GENERAL</div>
         <div id="listaBiblioteca" class="lista-biblioteca"></div>
@@ -92,7 +92,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=busqueda-indice-8" defer></script>
+  <script src="script.js?v=busqueda-contenido-9" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
