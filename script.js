@@ -2529,6 +2529,12 @@ const fondoBiblioteca = document.getElementById("fondoBiblioteca");
 function actualizarEstadoBiblioteca(abierta) {
     if (!biblioteca) return;
 
+    // Al abrir el índice, reconstruye el progreso y marca el capítulo de la página actual.
+    if (abierta) {
+        crearBiblioteca();
+        filtrarBiblioteca();
+    }
+
     biblioteca.classList.toggle("abierta", abierta);
     biblioteca.setAttribute("aria-hidden", String(!abierta));
 
