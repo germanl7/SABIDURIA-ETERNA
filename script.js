@@ -14,6 +14,8 @@ const anterior = document.getElementById("anterior");
 const siguiente = document.getElementById("siguiente");
 
 const numeroPagina = document.getElementById("numeroPagina");
+const barraProgresoLectura = document.getElementById("barraProgresoLectura");
+const contenedorProgresoLectura = barraProgresoLectura?.parentElement;
 
 const botonMenu = document.getElementById("botonMenu");
 const biblioteca = document.getElementById("biblioteca");
@@ -2290,6 +2292,17 @@ function mostrarPagina() {
 
     numeroPagina.textContent =
         `${paginaActual + 1} / ${paginas.length}`;
+
+    // Actualiza la línea dorada de avance sin alterar el contenido del libro.
+    const porcentajeLectura = Math.round(((paginaActual + 1) / paginas.length) * 100);
+    if (barraProgresoLectura) {
+        barraProgresoLectura.style.width = `${porcentajeLectura}%`;
+    }
+    if (contenedorProgresoLectura) {
+        contenedorProgresoLectura.setAttribute("aria-valuemax", String(paginas.length));
+        contenedorProgresoLectura.setAttribute("aria-valuenow", String(paginaActual + 1));
+        contenedorProgresoLectura.setAttribute("aria-valuetext", `Página ${paginaActual + 1} de ${paginas.length}, ${porcentajeLectura}%`);
+    }
 
        pagina.setAttribute(
         "data-pagina",
