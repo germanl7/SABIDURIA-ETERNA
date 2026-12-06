@@ -1,12 +1,12 @@
-const CACHE_NAME = "sabiduria-eterna-v16";
+const CACHE_NAME = "sabiduria-eterna-v17";
 const BASE = self.registration.scope;
 const APP_FILES = [
   BASE,
   BASE + "index.html",
   BASE + "style.css",
-  BASE + "style.css?v=indice-actual-11",
+  BASE + "style.css?v=indice-actual-12",
   BASE + "script.js",
-  BASE + "script.js?v=indice-actual-11",
+  BASE + "script.js?v=indice-actual-12",
   BASE + "portada.jpg",
   BASE + "favicon.svg",
   BASE + "icon-192.png",
