@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=progreso-lectura-13">
+  <link rel="stylesheet" href="style.css?v=favoritos-elegantes-14">
 </head>
 <body>
   <main class="escenario">
@@ -86,7 +86,7 @@
         <div class="indice-general-titulo">ÍNDICE GENERAL</div>
         <div id="listaBiblioteca" class="lista-biblioteca"></div>
         <section class="zona-favoritos" aria-label="Reflexiones favoritas">
-          <h3>★ Mis reflexiones favoritas</h3>
+          <h3><span>★ Mis reflexiones favoritas</span><span id="contadorFavoritos" class="contador-favoritos" aria-label="0 favoritas">0</span></h3>
           <div id="listaFavoritos" class="lista-biblioteca lista-favoritos">
             <p class="favoritos-vacios">Todavía no has guardado reflexiones.</p>
           </div>
@@ -95,7 +95,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=progreso-lectura-13" defer></script>
+  <script src="script.js?v=favoritos-elegantes-14" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
