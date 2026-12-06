@@ -360,7 +360,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Leer de derecha a izquierda",
         texto: `
-            La pereza mata la ambición. La ira mata la sabiduría. El miedo mata los sueños. El ego mata el crecimiento. La envidia mata la paz. La duda mata la confianza.
+            La pereza mata la ambición La ira mata la sabiduría El miedo mata los sueños El ego mata el crecimiento La envidia mata la paz La duda mata la confianza.
             
             Ahora lee eso de derecha a izquierda.
         `
@@ -435,7 +435,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Cuando el silencio habla",
         texto: `
-            Mi silencio es la peor versión de mí. Porque a mí me encanta hablar, reír, bromear, hacer ruido de mil formas; y cuando llega el silencio, es porque algo se rompió dentro de mí.
+            Mi silencio es la peor versión de mi. Porque a mi me encanta habar, Reír, Bromear. Hacer ruido de mil formas y cuando llega el silencio,Es porque algo se rompió dentro de mi. 😔😔
         `
     },
 
@@ -480,7 +480,9 @@ const paginas = [
         titulo: "Decir que me gustas se queda pequeño",
         referencia: "Pablo Fernández · Un poeta solitario.",
         texto: `
-            Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualquier día ordinario en uno especial.
+            EN ESPAÑOL DECIMOS: «ME GUSTAS MUCHO», PERO EN POESÍA DECIMOS:
+
+Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualquier día ordinario en uno especial.
             
             Que tu sonrisa tiene algo de magia, porque basta imaginarla para encontrar un motivo de alegría, y que tus ojos son ese lugar donde podría perderme sin desear encontrar el camino de regreso.
             
@@ -633,7 +635,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Agradecer haberlo atravesado",
         texto: `
-            Cuando este año termine, no voy a celebrarlo; voy a agradecer haberlo atravesado. Me golpeó, me rompió, me obligó a reconstruirme y, en el proceso, me enseñó quién soy y qué realmente importa. No fue un año fácil, pero sí uno que me cambió.
+            Cuando este año termine, no voy a celebrarlo; voy a agradecer haberlo atravesado. Me golpeó, me rompió, me obligó a reconstruirme y, en el proceso, me enseñó quién soy y qué realmente importa. No fue un año fácil, pero sí uno que me cambio.
         `
     },
 
@@ -1262,7 +1264,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "La fuerza que aprendí de mi madre",
         texto: `
-            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos, sus lágrimas y esas batallas que libró en silencio. De ella aprendí a ser fuerte, a levantarme después de cada caída y a nunca rendirme. Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mí. Gracias, Dios, por darme una madre como ella. Te amo, mamita.
+            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos sus lágrimas y esas batallas que libró en silencio,De ella aprendí ser fuerte, a levantarme después de cada caída y a nunca rendirme.Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mi gracias Dios por darme una madre como ella Te amo mamita.
         `
     },
 
