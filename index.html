@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=audio-voz-23">
+  <link rel="stylesheet" href="style.css?v=sorpresa-1">
 </head>
 <body>
   <main class="escenario">
@@ -123,6 +123,11 @@
         <button id="volverInicio" class="boton-secundario" type="button">Portada</button>
         <button id="siguiente" class="boton-navegacion" type="button">Siguiente →</button>
       </nav>
+      <div class="sorpresa-wrap">
+        <button id="sorprendeme" class="boton-sorpresa" type="button" aria-label="Abrir una reflexión aleatoria">
+          <span aria-hidden="true">✦</span> SORPRÉNDEME <span aria-hidden="true">✦</span>
+        </button>
+      </div>
       <div id="biblioteca" class="biblioteca" aria-label="Biblioteca e índice" aria-hidden="true">
         <div class="biblioteca-header">
           <div><span class="biblioteca-kicker">SABIDURÍA ETERNA · CONTENIDO</span><h2>Índice</h2></div>
@@ -143,7 +148,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=audio-voz-22" defer></script>
+  <script src="script.js?v=sorpresa-1" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
