@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=sorpresa-2">
+  <link rel="stylesheet" href="style.css?v=dia-1">
 </head>
 <body>
   <main class="escenario">
@@ -118,6 +118,15 @@
           <div class="pie-pagina"><span class="pie-ornamento">✦</span><span id="numeroPagina">1 / 1</span><span class="pie-ornamento">✦</span></div>
         </div>
       </div>
+      <section id="reflexionDelDia" class="reflexion-dia" aria-label="La reflexión del día">
+        <div class="reflexion-dia-sello" aria-hidden="true">✦</div>
+        <div class="reflexion-dia-contenido">
+          <span class="reflexion-dia-etiqueta">LA REFLEXIÓN DEL DÍA</span>
+          <h2 id="tituloReflexionDia">Una pausa para pensar</h2>
+          <p id="textoReflexionDia"></p>
+        </div>
+        <button id="leerReflexionDia" class="reflexion-dia-enlace" type="button">Leer completa <span aria-hidden="true">→</span></button>
+      </section>
       <nav class="controles-pagina" aria-label="Navegación del libro">
         <button id="anterior" class="boton-navegacion" type="button">← Anterior</button>
         <button id="volverInicio" class="boton-secundario" type="button">Portada</button>
@@ -148,7 +157,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=sorpresa-1" defer></script>
+  <script src="script.js?v=dia-1" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
