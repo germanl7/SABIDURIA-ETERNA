@@ -1790,7 +1790,7 @@ body,
     z-index: -1;
     inset: -18px;
     background: url("portada.jpg.png") center / cover no-repeat;
-    filter: blur(16px) brightness(.48);
+    filter: blur(5px) brightness(.52);
     transform: scale(1.04);
   }
 
