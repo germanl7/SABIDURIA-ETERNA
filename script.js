@@ -3035,8 +3035,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const disponibles = vocesSistema
             .map((voz, indice) => ({ voz, indice }))
             .filter(item => (item.voz.lang || "").toLowerCase().split(/[-_]/)[0] === idioma)
-            .sort((a, b) => Number(Boolean(b.voz.default)) - Number(Boolean(a.voz.default)) || a.voz.name.localeCompare(b.voz.name))
-            .slice(0, 5);
+            .sort((a, b) => Number(Boolean(b.voz.default)) - Number(Boolean(a.voz.default)) || a.voz.name.localeCompare(b.voz.name));
         selectorVoz.innerHTML = "";
         const inicial = document.createElement("option");
         inicial.value = "";
