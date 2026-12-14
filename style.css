@@ -1582,3 +1582,83 @@ body,
     object-fit: contain;
   }
 }
+
+
+/* PORTADA DEFINITIVA: ampliar en móvil sin cortar ni deformar la imagen. */
+@media (max-width: 700px) {
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    background: #090806;
+  }
+  .escenario {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  #inicio.inicio {
+    position: relative;
+    inset: auto;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #inicio .inicio-marco,
+  #inicio .cover-inner {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #090806;
+  }
+  #inicio .portada-clicable {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #090806;
+  }
+  #inicio .cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+@media (min-width: 701px) {
+  #inicio .portada-clicable {
+    width: min(100%, 560px);
+    max-width: 560px;
+  }
+  #inicio .cover-image {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 36px);
+    object-fit: contain;
+  }
+}
