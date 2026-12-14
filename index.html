@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=audio-voz-22">
+  <link rel="stylesheet" href="style.css?v=audio-voz-23">
 </head>
 <body>
   <main class="escenario">
@@ -73,7 +73,7 @@
         </div>
 
         <section class="herramienta-bloque" aria-labelledby="tituloRinconMusical">
-          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Melodías instrumentales para acompañar la lectura.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Seis piezas escogidas para crear calma; la música baja cuando comienza la narración.</p></div></div>
           <label class="sr-only" for="seleccionMusica">Elegir melodía</label>
           <select id="seleccionMusica" class="control-audio-select">
             <option value="0">Morning · Guitarra clásica, arpa y flautas</option>
@@ -88,18 +88,18 @@
             <button id="reproducirMusica" type="button" class="control-reproducir">▶ Reproducir</button>
             <button id="musicaSiguiente" type="button" class="control-redondo" aria-label="Canción siguiente">›</button>
           </div>
-          <label class="volumen-musica" for="volumenMusica"><span>Volumen</span><input id="volumenMusica" type="range" min="0" max="1" step="0.05" value="0.35"><output id="valorVolumenMusica">35%</output></label>
-          <p id="estadoMusica" class="estado-herramienta" aria-live="polite">La música está apagada. Tú decides cuándo escucharla.</p>
+          <label class="volumen-musica" for="volumenMusica"><span>Volumen</span><input id="volumenMusica" type="range" min="0" max="1" step="0.05" value="0.24"><output id="valorVolumenMusica">35%</output></label>
+          <p id="estadoMusica" class="estado-herramienta" aria-live="polite">La música está apagada. Elige una melodía cuando quieras crear tu ambiente.</p>
           <p class="credito-musica">Música de Kevin MacLeod (incompetech.com). Licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons BY 4.0</a>. La primera reproducción requiere conexión. El navegador puede guardar la pista en caché para futuras escuchas sin conexión, aunque esto depende del dispositivo.</p>
         </section>
 
         <section class="herramienta-bloque herramienta-voz" aria-labelledby="tituloLecturaVoz">
-          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Escoge un idioma y una voz disponible. Escucha una muestra antes de comenzar.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Una narración pausada para leer sin prisa. Las voces disponibles dependen de tu dispositivo.</p></div></div>
           <label class="etiqueta-audio" for="seleccionIdiomaVoz">Idioma de narración</label>
           <select id="seleccionIdiomaVoz" class="control-audio-select" aria-label="Elegir idioma de narración"><option value="es">Español</option></select>
           <label class="etiqueta-audio" for="seleccionVoz">Voz disponible</label>
           <select id="seleccionVoz" class="control-audio-select"><option value="">Cargando voces del dispositivo…</option></select>
-          <p class="nota-voces">Se muestran hasta cinco voces instaladas para el idioma elegido. Puedes instalar más voces desde los ajustes de tu dispositivo.</p>
+          <p class="nota-voces">Hasta cinco voces por idioma. La narración usa un ritmo más lento y cálido; puedes probar cada voz antes de escuchar la página.</p>
           <div class="controles-voz controles-prueba-voz">
             <button id="probarVoz" type="button" class="control-secundario">♫ Probar esta voz</button>
             <button id="iniciarVoz" type="button" class="control-reproducir">▶ Escuchar página</button>
@@ -143,7 +143,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=audio-voz-18" defer></script>
+  <script src="script.js?v=audio-voz-19" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
