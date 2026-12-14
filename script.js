@@ -2457,36 +2457,63 @@ if (botonSorprendeme) {
    NOTIFICACIONES DIARIAS · ONESIGNAL
 ===================================================== */
 if (botonNotificaciones) {
+    let instanciaOneSignal = null;
+
+    const actualizarBotonNotificaciones = () => {
+        const activadas = instanciaOneSignal?.User?.PushSubscription?.optedIn === true;
+        botonNotificaciones.textContent = activadas ? "✓" : "♢";
+        botonNotificaciones.setAttribute("aria-pressed", String(activadas));
+        botonNotificaciones.title = activadas
+            ? "Notificaciones diarias activadas"
+            : "Activar reflexión diaria";
+        botonNotificaciones.setAttribute(
+            "aria-label",
+            activadas ? "Notificaciones diarias activadas" : "Activar notificaciones diarias"
+        );
+    };
+
+    // El botón queda conectado incluso si OneSignal tarda en inicializarse.
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async (OneSignal) => {
-        const actualizarBoton = () => {
-            const activadas = OneSignal.User?.PushSubscription?.optedIn === true;
-            botonNotificaciones.textContent = activadas ? "✓" : "♢";
-            botonNotificaciones.setAttribute("aria-pressed", String(activadas));
-            botonNotificaciones.title = activadas
-                ? "Notificaciones diarias activadas"
-                : "Activar reflexión diaria";
-            botonNotificaciones.setAttribute(
-                "aria-label",
-                activadas ? "Notificaciones diarias activadas" : "Activar notificaciones diarias"
-            );
-        };
+    window.OneSignalDeferred.push((OneSignal) => {
+        instanciaOneSignal = OneSignal;
+        OneSignal.User?.PushSubscription?.addEventListener?.(
+            "change",
+            actualizarBotonNotificaciones
+        );
+        actualizarBotonNotificaciones();
+    });
 
-        botonNotificaciones.addEventListener("click", async () => {
-            try {
-                if (OneSignal.User?.PushSubscription?.optedIn === true) {
-                    botonNotificaciones.title = "Ya recibes las notificaciones diarias";
-                    return;
-                }
-                await OneSignal.Slidedown.promptPush();
-                window.setTimeout(actualizarBoton, 700);
-            } catch (error) {
-                botonNotificaciones.title = "No se pudo abrir el permiso. Revisa los ajustes del navegador.";
+    botonNotificaciones.addEventListener("click", async () => {
+        const textoOriginal = botonNotificaciones.textContent;
+        botonNotificaciones.disabled = true;
+        botonNotificaciones.textContent = "…";
+
+        try {
+            if (!instanciaOneSignal) {
+                throw new Error("OneSignal todavía no termina de cargar. Recarga la página e inténtalo otra vez.");
             }
-        });
 
-        OneSignal.User?.PushSubscription?.addEventListener?.("change", actualizarBoton);
-        actualizarBoton();
+            if (instanciaOneSignal.User?.PushSubscription?.optedIn === true) {
+                botonNotificaciones.title = "Ya recibes las notificaciones diarias";
+                return;
+            }
+
+            if (instanciaOneSignal.Notifications?.permissionNative === "denied") {
+                throw new Error("El navegador tiene bloqueados los avisos de este sitio. Permítelos desde los ajustes del sitio.");
+            }
+
+            await instanciaOneSignal.Slidedown.promptPush();
+            actualizarBotonNotificaciones();
+        } catch (error) {
+            botonNotificaciones.textContent = "!";
+            botonNotificaciones.title = error?.message || "No se pudo abrir el permiso de notificaciones.";
+            console.error("[Sabiduría Eterna] Error al activar notificaciones:", error);
+        } finally {
+            botonNotificaciones.disabled = false;
+            if (botonNotificaciones.textContent === "…") {
+                botonNotificaciones.textContent = textoOriginal;
+            }
+        }
     });
 }
 
