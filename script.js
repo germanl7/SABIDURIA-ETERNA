@@ -3175,7 +3175,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
                 temporizadorFragmento = setTimeout(() => {
                     temporizadorFragmento = null;
                     if (!lecturaContinua) return;
-                    const textoSiguiente = (document.getElementById("pagina")?.innerText || "").replace(/\\s+/g, " ").trim();
+                    const textoSiguiente = (document.getElementById("pagina")?.innerText || "").replace(/\s+/g, " ").trim();
                     if (textoSiguiente) iniciarCola(textoSiguiente, false);
                     else detenerLecturaVoz();
                 }, 420);
