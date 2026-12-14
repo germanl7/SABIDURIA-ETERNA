@@ -1886,3 +1886,39 @@ body,
   font: 10px/1.5 'Montserrat', sans-serif;
 }
 #seleccionIdiomaVoz { margin-bottom: 8px; }
+
+
+/* EXPERIENCIA DE LECTURA: controles de audio serenos y claros. */
+.panel-herramientas-audio {
+  border-color: rgba(197,151,72,.42);
+  box-shadow: 0 16px 48px rgba(0,0,0,.62), inset 0 0 24px rgba(190,145,68,.045);
+}
+.herramienta-titulo p { line-height: 1.55; }
+.estado-herramienta { min-height: 18px; line-height: 1.6; }
+.control-reproducir,
+.control-secundario,
+.control-redondo,
+.panel-audio-cerrar {
+  transition: transform .22s ease, border-color .22s ease, background .22s ease, opacity .22s ease;
+}
+.control-reproducir:hover,
+.control-secundario:not(:disabled):hover,
+.control-redondo:hover,
+.panel-audio-cerrar:hover {
+  transform: translateY(-1px);
+  border-color: rgba(231,199,131,.78);
+}
+.control-secundario:focus-visible,
+.control-reproducir:focus-visible,
+.control-redondo:focus-visible,
+.control-audio-select:focus-visible,
+.panel-audio-cerrar:focus-visible {
+  outline: 2px solid rgba(226,190,123,.8);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-reproducir,
+  .control-secundario,
+  .control-redondo,
+  .panel-audio-cerrar { transition: none; }
+}
