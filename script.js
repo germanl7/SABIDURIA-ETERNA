@@ -2878,9 +2878,9 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             autor: "Meditation Impromptu 01 — Kevin MacLeod"
         },
         {
-            titulo: "Peace of Mind · Piano ambiental",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Peace%20of%20Mind.mp3",
-            autor: "Peace of Mind — Kevin MacLeod"
+            titulo: "Evening Fall · Piano suave",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening%20Fall%20(Piano).mp3",
+            autor: "Evening Fall (Piano) — Kevin MacLeod"
         }
     ];
 
