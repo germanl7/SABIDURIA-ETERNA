@@ -25,6 +25,10 @@ const listaFavoritos = document.getElementById("listaFavoritos");
 const favoritoActual = document.getElementById("favoritoActual");
 const pantallaCompleta = document.getElementById("pantallaCompleta");
 const botonSorprendeme = document.getElementById("sorprendeme");
+const tituloReflexionDia = document.getElementById("tituloReflexionDia");
+const textoReflexionDia = document.getElementById("textoReflexionDia");
+const leerReflexionDia = document.getElementById("leerReflexionDia");
+let indiceReflexionDia = -1;
 let ultimaReflexionAleatoria = -1;
 
 
@@ -2450,6 +2454,33 @@ if (botonSorprendeme) {
     });
 }
 
+
+
+// La reflexión del día cambia automáticamente según la fecha local del lector.
+function prepararReflexionDelDia() {
+    const reflexiones = paginas
+        .map((contenido, indice) => contenido?.tipo === "reflexion" ? indice : -1)
+        .filter(indice => indice >= 0);
+
+    if (!reflexiones.length || !tituloReflexionDia || !textoReflexionDia || !leerReflexionDia) return;
+
+    const ahora = new Date();
+    const inicioDelDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
+    const dia = Math.floor(inicioDelDia / 86400000);
+    indiceReflexionDia = reflexiones[((dia % reflexiones.length) + reflexiones.length) % reflexiones.length];
+
+    const contenido = paginas[indiceReflexionDia];
+    const textoPlano = contenido.texto.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const resumen = textoPlano.length > 150 ? textoPlano.slice(0, 147).replace(/\s+\S*$/, "") + "…" : textoPlano;
+
+    tituloReflexionDia.textContent = contenido.titulo;
+    textoReflexionDia.textContent = resumen;
+    leerReflexionDia.addEventListener("click", () => {
+        cambiarPagina(indiceReflexionDia, indiceReflexionDia >= paginaActual ? "adelante" : "atras");
+    });
+}
+
+prepararReflexionDelDia();
 
 /* =====================================================
    ANTERIOR
