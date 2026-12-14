@@ -2879,6 +2879,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
     let pistaActual = 0;
     let vozSeleccionada = null;
+    let lecturaContinua = false;
     let utteranceActual = null;
     let leyendo = false;
     let narracionActiva = false;
@@ -3132,6 +3133,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         leyendo = false;
         utteranceActual = null;
         modoMuestraVoz = false;
+        lecturaContinua = false;
         ajustarMusicaParaNarracion(false);
         actualizarControlesVoz();
         if (estadoVoz) estadoVoz.textContent = "Lectura detenida. La música vuelve a su volumen habitual.";
@@ -3160,10 +3162,27 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             utteranceActual = null;
             ajustarMusicaParaNarracion(false);
             actualizarControlesVoz();
-            if (estadoVoz) estadoVoz.textContent = modoMuestraVoz
-                ? "Muestra terminada. Puedes probar otra voz."
-                : "La lectura de esta página ha terminado.";
-            modoMuestraVoz = false;
+            if (modoMuestraVoz) {
+                if (estadoVoz) estadoVoz.textContent = "Muestra terminada. Puedes probar otra voz.";
+                modoMuestraVoz = false;
+                return;
+            }
+            if (lecturaContinua && paginaActual < paginas.length - 1) {
+                if (estadoVoz) estadoVoz.textContent = "Página terminada. Pasando a la siguiente…";
+                paginaActual++;
+                direccionAnimacion = "adelante";
+                mostrarPagina();
+                temporizadorFragmento = setTimeout(() => {
+                    temporizadorFragmento = null;
+                    if (!lecturaContinua) return;
+                    const textoSiguiente = (document.getElementById("pagina")?.innerText || "").replace(/\\s+/g, " ").trim();
+                    if (textoSiguiente) iniciarCola(textoSiguiente, false);
+                    else detenerLecturaVoz();
+                }, 420);
+                return;
+            }
+            lecturaContinua = false;
+            if (estadoVoz) estadoVoz.textContent = "Has llegado al final del libro. La lectura ha terminado.";
             return;
         }
         const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
@@ -3211,6 +3230,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     }
 
     if (probarVoz) probarVoz.addEventListener("click", () => {
+        lecturaContinua = false;
         if (!vozSeleccionada) {
             if (estadoVoz) estadoVoz.textContent = "Primero selecciona una voz de la lista.";
             return;
@@ -3219,6 +3239,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     });
     if (iniciarVoz) iniciarVoz.addEventListener("click", () => {
         if (!("speechSynthesis" in window)) return;
+        lecturaContinua = true;
         const texto = (document.getElementById("pagina")?.innerText || "").replace(/\s+/g, " ").trim();
         if (!texto) {
             if (estadoVoz) estadoVoz.textContent = "No hay texto disponible en esta página.";
