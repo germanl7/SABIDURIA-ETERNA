@@ -35,6 +35,6 @@ jobs:
             "contents": {
               "es": "Tu reflexión diaria te espera. Haz una pausa y encuentra un pensamiento para hoy."
             },
-            "url": "https://germanl7.github.io/SABIDURIA-ETERNA/"
+            "url": "https://germanl7.github.io/SABIDURIA-ETERNA/?reflexion=diaria"
           }
           JSON
