@@ -1967,3 +1967,78 @@ body,
 @media (prefers-reduced-motion:reduce) {
   .boton-sorpresa { transition: none; }
 }
+
+
+/* REFLEXIÓN DEL DÍA: pequeño rincón editorial, sin competir con la lectura. */
+.reflexion-dia {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto 13px;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(190,148,76,.25);
+  border-bottom: 1px solid rgba(190,148,76,.25);
+  background: linear-gradient(90deg, rgba(190,148,76,.035), rgba(190,148,76,.09), rgba(190,148,76,.035));
+}
+.reflexion-dia-sello {
+  color: #c5a36a;
+  font: 18px/1 'Cormorant Garamond',serif;
+  text-align: center;
+}
+.reflexion-dia-contenido { min-width: 0; }
+.reflexion-dia-etiqueta {
+  display: block;
+  margin-bottom: 3px;
+  color: #ad8b55;
+  font: 600 7px/1.4 'Montserrat',sans-serif;
+  letter-spacing: .2em;
+}
+.reflexion-dia h2 {
+  overflow: hidden;
+  margin: 0 0 2px;
+  color: #e6ca91;
+  font: 600 17px/1.15 'Cormorant Garamond',serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reflexion-dia p {
+  overflow: hidden;
+  margin: 0;
+  color: #aa9a80;
+  font: 10px/1.4 'Montserrat',sans-serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reflexion-dia-enlace {
+  flex: 0 0 auto;
+  padding: 7px 0 7px 10px;
+  border: 0;
+  color: #d3b477;
+  background: transparent;
+  font: 600 8px 'Montserrat',sans-serif;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.reflexion-dia-enlace span { padding-left: 3px; color: #a98750; }
+.reflexion-dia-enlace:hover { color: #f2dfb5; }
+.reflexion-dia-enlace:focus-visible { outline: 1px solid #e5c783; outline-offset: 3px; }
+@media (max-width:700px) {
+  .reflexion-dia {
+    width: calc(100% - 20px);
+    grid-template-columns: 18px minmax(0,1fr) auto;
+    gap: 7px;
+    margin-bottom: 8px;
+    padding: 7px 9px;
+  }
+  .reflexion-dia-sello { font-size: 15px; }
+  .reflexion-dia-etiqueta { font-size: 6px; margin-bottom: 2px; }
+  .reflexion-dia h2 { font-size: 15px; }
+  .reflexion-dia p { font-size: 8px; }
+  .reflexion-dia-enlace { padding-left: 4px; font-size: 7px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reflexion-dia-enlace { transition: none; }
+}
