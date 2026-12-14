@@ -1863,3 +1863,9 @@ body,
   .controles-voz { gap:6px; }
   .control-secundario { font-size:8px; }
 }
+
+/* Selector y prueba de voces para elegir una narración agradable. */
+.controles-prueba-voz { margin-top:9px; }
+.controles-prueba-voz .control-secundario { min-height:38px; color:#ead3a0; font-size:10px; }
+#seleccionVoz { margin-top:2px; min-height:42px; }
+#iniciarVoz { min-height:38px; }
