@@ -2986,6 +2986,14 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         botonPanel.setAttribute("aria-expanded", String(abrir));
     });
     if (cerrarPanel) cerrarPanel.addEventListener("click", cerrarPanelHerramientasAudio);
+
+    // Cierra el panel de audio al tocar cualquier zona vacía fuera de él.
+    document.addEventListener("pointerdown", (evento) => {
+        if (panel.hidden) return;
+        const destino = evento.target;
+        if (panel.contains(destino) || botonPanel.contains(destino)) return;
+        cerrarPanelHerramientasAudio();
+    });
     if (selectorMusica) selectorMusica.addEventListener("change", () => cambiarPista(Number(selectorMusica.value)));
     if (botonMusica) botonMusica.addEventListener("click", () => audio.paused ? reproducirMusica() : pausarMusica());
     if (anteriorMusica) anteriorMusica.addEventListener("click", () => cambiarPista(pistaActual - 1));
@@ -3161,8 +3169,8 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
         fragmento.lang = vozSeleccionada?.lang || "es-CO";
         if (vozSeleccionada) fragmento.voice = vozSeleccionada;
-        fragmento.rate = 0.82;
-        fragmento.pitch = 0.96;
+        fragmento.rate = 0.9;
+        fragmento.pitch = 1.0;
         fragmento.onstart = () => {
             leyendo = true;
             utteranceActual = fragmento;
