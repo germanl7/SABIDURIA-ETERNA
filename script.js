@@ -2868,19 +2868,34 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
     const pistas = [
         {
-            titulo: "Gymnopédie n.º 1 · Piano",
+            titulo: "Gymnopédie n.º 1 · Piano clásico",
             src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
-            autor: "Gymnopedie No. 1 — Kevin MacLeod"
+            autor: "Gymnopédie No. 1 — Kevin MacLeod"
         },
         {
-            titulo: "Meditation Impromptu 01 · Piano sereno",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3",
-            autor: "Meditation Impromptu 01 — Kevin MacLeod"
+            titulo: "Evening · Guitarra, cello y oboe",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3",
+            autor: "Evening — Kevin MacLeod"
         },
         {
-            titulo: "Evening Fall · Piano suave",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening%20Fall%20(Piano).mp3",
-            autor: "Evening Fall (Piano) — Kevin MacLeod"
+            titulo: "When The Wind Blows · Guitarra y ambiente",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
+            autor: "When The Wind Blows — Kevin MacLeod"
+        },
+        {
+            titulo: "Inner Light · Dulcimer y ambiente",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inner%20Light.mp3",
+            autor: "Inner Light — Kevin MacLeod"
+        },
+        {
+            titulo: "Organic Meditations Three · Meditación",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3",
+            autor: "Organic Meditations Three — Kevin MacLeod"
+        },
+        {
+            titulo: "Music for Manatees · Piano y cuerdas",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Music%20for%20Manatees.mp3",
+            autor: "Music for Manatees — Kevin MacLeod"
         }
     ];
 
@@ -2968,41 +2983,91 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     cargarPista(0, false);
     actualizarEstadoMusica("La música está apagada. Tú decides cuándo escucharla.");
 
-    function obtenerVoces() {
-        if (!("speechSynthesis" in window) || !selectorVoz) return;
-        const voces = window.speechSynthesis.getVoices();
-        const anteriores = selectorVoz.value;
-        const espanolas = voces
-            .map((voz, indice) => ({voz, indice}))
-            .filter(item => /^es([_-]|$)/i.test(item.voz.lang));
-        const disponibles = espanolas.length ? espanolas : voces.map((voz, indice) => ({voz, indice}));
+    const selectorIdiomaVoz = document.getElementById("seleccionIdiomaVoz");
+    let vocesSistema = [];
+
+    function nombreIdioma(codigo) {
+        try {
+            return new Intl.DisplayNames(["es"], { type: "language" }).of(codigo) || codigo;
+        } catch (error) {
+            return codigo;
+        }
+    }
+
+    function actualizarSelectorVoces() {
+        if (!selectorVoz || !selectorIdiomaVoz) return;
+        const idioma = selectorIdiomaVoz.value || "es";
+        const anteriores = vozSeleccionada ? vozSeleccionada.voiceURI : "";
+        const disponibles = vocesSistema
+            .map((voz, indice) => ({ voz, indice }))
+            .filter(item => (item.voz.lang || "").toLowerCase().split(/[-_]/)[0] === idioma)
+            .sort((a, b) => a.voz.name.localeCompare(b.voz.name))
+            .slice(0, 5);
+
         selectorVoz.innerHTML = "";
         const inicial = document.createElement("option");
         inicial.value = "";
-        inicial.textContent = "Selecciona una voz...";
+        inicial.textContent = disponibles.length ? "Selecciona una voz…" : "No hay voces instaladas para este idioma";
         selectorVoz.appendChild(inicial);
-        disponibles.forEach(({voz, indice}) => {
+
+        disponibles.forEach(({ voz, indice }) => {
             const opcion = document.createElement("option");
             opcion.value = String(indice);
             opcion.textContent = voz.name + " · " + voz.lang;
             selectorVoz.appendChild(opcion);
         });
-        if (anteriores && disponibles.some(item => String(item.indice) === anteriores)) {
-            selectorVoz.value = anteriores;
-        } else {
-            // Preferir una voz que habitualmente tenga nombre masculino, sin imponerla si no existe.
-            const preferida = disponibles.find(({voz}) =>
-                /\b(pablo|jorge|diego|alvaro|álvaro|raul|raúl|carlos|andres|andrés|enrique|miguel|male|masculin)\b/i.test(voz.name)
-            );
-            if (preferida) selectorVoz.value = String(preferida.indice);
-        }
-        vozSeleccionada = selectorVoz.value === "" ? null : voces[Number(selectorVoz.value)] || null;
-        if (estadoVoz && !vozSeleccionada) {
-            estadoVoz.textContent = disponibles.length
-                ? "Hay varias voces disponibles. Elige una y pulsa «Probar esta voz»."
-                : "No se encontraron voces instaladas. Revisa las voces de tu dispositivo.";
+
+        const conservada = disponibles.find(item => item.voz.voiceURI === anteriores);
+        if (conservada) selectorVoz.value = String(conservada.indice);
+        else if (disponibles.length) selectorVoz.value = String(disponibles[0].indice);
+
+        vozSeleccionada = selectorVoz.value === "" ? null : vocesSistema[Number(selectorVoz.value)] || null;
+        if (estadoVoz) {
+            estadoVoz.textContent = vozSeleccionada
+                ? "Voz lista: " + vozSeleccionada.name + ". Puedes escuchar una muestra."
+                : "No hay voces instaladas para este idioma. Prueba otro idioma o instala una voz en tu dispositivo.";
         }
     }
+
+    function obtenerVoces() {
+        if (!("speechSynthesis" in window) || !selectorVoz || !selectorIdiomaVoz) return;
+        const actuales = window.speechSynthesis.getVoices();
+        if (actuales.length) vocesSistema = actuales;
+
+        const idiomas = [...new Set(vocesSistema
+            .map(voz => (voz.lang || "").toLowerCase().split(/[-_]/)[0])
+            .filter(Boolean))].sort((a, b) => a.localeCompare(b));
+
+        const idiomaAnterior = selectorIdiomaVoz.value;
+        selectorIdiomaVoz.innerHTML = "";
+        idiomas.forEach(idioma => {
+            const opcion = document.createElement("option");
+            opcion.value = idioma;
+            opcion.textContent = nombreIdioma(idioma) + " · " + idioma.toUpperCase();
+            selectorIdiomaVoz.appendChild(opcion);
+        });
+
+        if (!idiomas.length) {
+            const opcion = document.createElement("option");
+            opcion.value = "es";
+            opcion.textContent = "Español (sin voces instaladas)";
+            selectorIdiomaVoz.appendChild(opcion);
+            selectorVoz.innerHTML = '<option value="">No se encontraron voces en este dispositivo</option>';
+            vozSeleccionada = null;
+            if (estadoVoz) estadoVoz.textContent = "No se encontraron voces instaladas. Revisa los ajustes de voz del dispositivo.";
+            return;
+        }
+
+        selectorIdiomaVoz.value = idiomas.includes(idiomaAnterior)
+            ? idiomaAnterior
+            : (idiomas.includes("es") ? "es" : idiomas[0]);
+        actualizarSelectorVoces();
+    }
+
+    if (selectorIdiomaVoz) selectorIdiomaVoz.addEventListener("change", () => {
+        vozSeleccionada = null;
+        actualizarSelectorVoces();
+    });
 
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
         if (estadoVoz) estadoVoz.textContent = "Este navegador no ofrece lectura en voz alta. Prueba con Chrome o Edge actualizado.";
@@ -3017,11 +3082,10 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     }
 
     if (selectorVoz) selectorVoz.addEventListener("change", () => {
-        const voces = window.speechSynthesis?.getVoices?.() || [];
-        vozSeleccionada = selectorVoz.value === "" ? null : voces[Number(selectorVoz.value)] || null;
+        vozSeleccionada = selectorVoz.value === "" ? null : vocesSistema[Number(selectorVoz.value)] || null;
         if (estadoVoz) estadoVoz.textContent = vozSeleccionada
             ? "Voz seleccionada: " + vozSeleccionada.name + ". Puedes escuchar una muestra."
-            : "Selecciona una voz para escuchar cómo narra.";
+            : "Selecciona una voz disponible para escuchar cómo narra.";
     });
 
     function actualizarControlesVoz() {
@@ -3082,7 +3146,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
         fragmento.lang = vozSeleccionada?.lang || "es-CO";
         if (vozSeleccionada) fragmento.voice = vozSeleccionada;
-        fragmento.rate = 0.86;
+        fragmento.rate = 0.82;
         fragmento.pitch = 0.98;
         fragmento.onstart = () => {
             leyendo = true;
