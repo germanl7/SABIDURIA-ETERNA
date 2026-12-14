@@ -25,10 +25,7 @@ const listaFavoritos = document.getElementById("listaFavoritos");
 const favoritoActual = document.getElementById("favoritoActual");
 const pantallaCompleta = document.getElementById("pantallaCompleta");
 const botonSorprendeme = document.getElementById("sorprendeme");
-const tituloReflexionDia = document.getElementById("tituloReflexionDia");
-const textoReflexionDia = document.getElementById("textoReflexionDia");
-const leerReflexionDia = document.getElementById("leerReflexionDia");
-let indiceReflexionDia = -1;
+const botonNotificaciones = document.getElementById("activarNotificaciones");
 let ultimaReflexionAleatoria = -1;
 
 
@@ -2456,31 +2453,42 @@ if (botonSorprendeme) {
 
 
 
-// La reflexión del día cambia automáticamente según la fecha local del lector.
-function prepararReflexionDelDia() {
-    const reflexiones = paginas
-        .map((contenido, indice) => contenido?.tipo === "reflexion" ? indice : -1)
-        .filter(indice => indice >= 0);
+/* =====================================================
+   NOTIFICACIONES DIARIAS · ONESIGNAL
+===================================================== */
+if (botonNotificaciones) {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async (OneSignal) => {
+        const actualizarBoton = () => {
+            const activadas = OneSignal.User?.PushSubscription?.optedIn === true;
+            botonNotificaciones.textContent = activadas ? "✓" : "♢";
+            botonNotificaciones.setAttribute("aria-pressed", String(activadas));
+            botonNotificaciones.title = activadas
+                ? "Notificaciones diarias activadas"
+                : "Activar reflexión diaria";
+            botonNotificaciones.setAttribute(
+                "aria-label",
+                activadas ? "Notificaciones diarias activadas" : "Activar notificaciones diarias"
+            );
+        };
 
-    if (!reflexiones.length || !tituloReflexionDia || !textoReflexionDia || !leerReflexionDia) return;
+        botonNotificaciones.addEventListener("click", async () => {
+            try {
+                if (OneSignal.User?.PushSubscription?.optedIn === true) {
+                    botonNotificaciones.title = "Ya recibes las notificaciones diarias";
+                    return;
+                }
+                await OneSignal.Slidedown.promptPush();
+                window.setTimeout(actualizarBoton, 700);
+            } catch (error) {
+                botonNotificaciones.title = "No se pudo abrir el permiso. Revisa los ajustes del navegador.";
+            }
+        });
 
-    const ahora = new Date();
-    const inicioDelDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
-    const dia = Math.floor(inicioDelDia / 86400000);
-    indiceReflexionDia = reflexiones[((dia % reflexiones.length) + reflexiones.length) % reflexiones.length];
-
-    const contenido = paginas[indiceReflexionDia];
-    const textoPlano = contenido.texto.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-    const resumen = textoPlano.length > 150 ? textoPlano.slice(0, 147).replace(/\s+\S*$/, "") + "…" : textoPlano;
-
-    tituloReflexionDia.textContent = contenido.titulo;
-    textoReflexionDia.textContent = resumen;
-    leerReflexionDia.addEventListener("click", () => {
-        cambiarPagina(indiceReflexionDia, indiceReflexionDia >= paginaActual ? "adelante" : "atras");
+        OneSignal.User?.PushSubscription?.addEventListener?.("change", actualizarBoton);
+        actualizarBoton();
     });
 }
-
-prepararReflexionDelDia();
 
 /* =====================================================
    ANTERIOR
