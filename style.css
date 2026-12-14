@@ -1763,3 +1763,49 @@ body,
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
+
+
+/* PORTADA MÓVIL: imagen completa, sin recorte y sin bandas vacías.
+   El fondo amplía suavemente la misma portada para rellenar la diferencia
+   de proporciones de la pantalla, mientras la imagen principal conserva
+   toda su composición. */
+@media (max-width: 700px) {
+  #inicio .inicio-marco,
+  #inicio .cover-inner,
+  #inicio .portada-clicable {
+    position: relative;
+    isolation: isolate;
+    background: #090806;
+  }
+
+  #inicio .portada-clicable {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  #inicio .portada-clicable::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -18px;
+    background: url("portada.jpg.png") center / cover no-repeat;
+    filter: blur(16px) brightness(.48);
+    transform: scale(1.04);
+  }
+
+  #inicio .cover-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+  }
+}
