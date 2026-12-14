@@ -1,4 +1,4 @@
-const CACHE_NAME = "sabiduria-eterna-v28";
+const CACHE_NAME = "sabiduria-eterna-v29";
 const BASE = self.registration.scope;
 const APP_FILES = [
   BASE,
@@ -38,7 +38,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  const audioExternoPermitido = url.hostname === "incompetech.com" && url.pathname.includes("/music/royalty-free/mp3-royaltyfree/");
+  if (url.origin !== self.location.origin && !audioExternoPermitido) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
@@ -58,9 +59,11 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (response.ok) {
+        // Las pistas externas se guardan al reproducirse por primera vez en línea.
+        // Las respuestas parciales (206) no se guardan porque Cache API no las admite.
+        if (response.ok && (response.status === 200 || response.type === "opaque")) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
         }
         return response;
       })
