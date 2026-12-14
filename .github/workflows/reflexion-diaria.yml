@@ -1,0 +1,40 @@
+name: Reflexión diaria de Sabiduría Eterna
+
+on:
+  schedule:
+    # 23:00 UTC equivale a las 18:00 en Colombia (UTC-5).
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  enviar-reflexion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar notificación diaria por OneSignal
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          if [ -z "$ONESIGNAL_REST_API_KEY" ]; then
+            echo "::error::Falta configurar el secreto ONESIGNAL_REST_API_KEY en GitHub."
+            exit 1
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            --request POST "https://api.onesignal.com/notifications" \
+            --header "Authorization: Key $ONESIGNAL_REST_API_KEY" \
+            --header "Content-Type: application/json" \
+            --data-binary @- <<'JSON'
+          {
+            "app_id": "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
+            "included_segments": ["Subscribed Users"],
+            "headings": {
+              "es": "Sabiduría Eterna"
+            },
+            "contents": {
+              "es": "Tu reflexión diaria te espera. Haz una pausa y encuentra un pensamiento para hoy."
+            },
+            "url": "https://germanl7.github.io/SABIDURIA-ETERNA/"
+          }
+          JSON
