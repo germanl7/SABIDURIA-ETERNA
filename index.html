@@ -76,12 +76,12 @@
           <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Melodías instrumentales para acompañar la lectura.</p></div></div>
           <label class="sr-only" for="seleccionMusica">Elegir melodía</label>
           <select id="seleccionMusica" class="control-audio-select">
-            <option value="0">Gymnopédie n.º 1 · Piano clásico</option>
-            <option value="1">Evening · Guitarra, cello y oboe</option>
-            <option value="2">When The Wind Blows · Guitarra y ambiente</option>
-            <option value="3">Inner Light · Dulcimer y ambiente</option>
-            <option value="4">Organic Meditations Three · Meditación</option>
-            <option value="5">Music for Manatees · Piano y cuerdas</option>
+            <option value="0">Morning · Guitarra clásica, arpa y flautas</option>
+            <option value="1">When The Wind Blows · Guitarra y ambiente sereno</option>
+            <option value="2">Ever Mindful · Cuerdas suaves y flautas</option>
+            <option value="3">Ethereal Relaxation · Percusión suave y cuerdas</option>
+            <option value="4">Organic Meditations Three · Piano y cuerdas ambientales</option>
+            <option value="5">Evening · Guitarra, cello y oboe</option>
           </select>
           <div class="controles-musica">
             <button id="musicaAnterior" type="button" class="control-redondo" aria-label="Canción anterior">‹</button>
@@ -90,7 +90,7 @@
           </div>
           <label class="volumen-musica" for="volumenMusica"><span>Volumen</span><input id="volumenMusica" type="range" min="0" max="1" step="0.05" value="0.35"><output id="valorVolumenMusica">35%</output></label>
           <p id="estadoMusica" class="estado-herramienta" aria-live="polite">La música está apagada. Tú decides cuándo escucharla.</p>
-          <p class="credito-musica">Música de Kevin MacLeod (incompetech.com). Licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons BY 4.0</a>. La primera reproducción de cada pista requiere conexión; después puede quedar guardada para escucharla sin conexión.</p>
+          <p class="credito-musica">Música de Kevin MacLeod (incompetech.com). Licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons BY 4.0</a>. La primera reproducción requiere conexión. El navegador puede guardar la pista en caché para futuras escuchas sin conexión, aunque esto depende del dispositivo.</p>
         </section>
 
         <section class="herramienta-bloque herramienta-voz" aria-labelledby="tituloLecturaVoz">
@@ -143,7 +143,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=audio-voz-17" defer></script>
+  <script src="script.js?v=audio-voz-18" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
