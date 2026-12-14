@@ -2873,14 +2873,14 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             autor: "Gymnopedie No. 1 — Kevin MacLeod"
         },
         {
-            titulo: "Eternal Hope · Piano y cuerdas",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eternal%20Hope.mp3",
-            autor: "Eternal Hope — Kevin MacLeod"
+            titulo: "Meditation Impromptu 01 · Piano sereno",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3",
+            autor: "Meditation Impromptu 01 — Kevin MacLeod"
         },
         {
-            titulo: "Night on the Docks · Piano suave",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks.mp3",
-            autor: "Night on the Docks — Kevin MacLeod"
+            titulo: "Peace of Mind · Piano ambiental",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Peace%20of%20Mind.mp3",
+            autor: "Peace of Mind — Kevin MacLeod"
         }
     ];
 
@@ -2971,18 +2971,36 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     function obtenerVoces() {
         if (!("speechSynthesis" in window) || !selectorVoz) return;
         const voces = window.speechSynthesis.getVoices();
-        const seleccionAnterior = selectorVoz.value;
-        selectorVoz.innerHTML = '<option value="">Voz predeterminada del dispositivo</option>';
-        voces.forEach((voz, indice) => {
+        const anteriores = selectorVoz.value;
+        const espanolas = voces
+            .map((voz, indice) => ({voz, indice}))
+            .filter(item => /^es([_-]|$)/i.test(item.voz.lang));
+        const disponibles = espanolas.length ? espanolas : voces.map((voz, indice) => ({voz, indice}));
+        selectorVoz.innerHTML = "";
+        const inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = "Selecciona una voz...";
+        selectorVoz.appendChild(inicial);
+        disponibles.forEach(({voz, indice}) => {
             const opcion = document.createElement("option");
             opcion.value = String(indice);
-            opcion.textContent = voz.name + " (" + voz.lang + ")";
+            opcion.textContent = voz.name + " · " + voz.lang;
             selectorVoz.appendChild(opcion);
         });
-        if (seleccionAnterior && Number(seleccionAnterior) < voces.length) selectorVoz.value = seleccionAnterior;
-        else {
-            const vozEspanol = voces.findIndex(voz => /^es(-|_)/i.test(voz.lang));
-            if (vozEspanol >= 0) selectorVoz.value = String(vozEspanol);
+        if (anteriores && disponibles.some(item => String(item.indice) === anteriores)) {
+            selectorVoz.value = anteriores;
+        } else {
+            // Preferir una voz que habitualmente tenga nombre masculino, sin imponerla si no existe.
+            const preferida = disponibles.find(({voz}) =>
+                /\b(pablo|jorge|diego|alvaro|álvaro|raul|raúl|carlos|andres|andrés|enrique|miguel|male|masculin)\b/i.test(voz.name)
+            );
+            if (preferida) selectorVoz.value = String(preferida.indice);
+        }
+        vozSeleccionada = selectorVoz.value === "" ? null : voces[Number(selectorVoz.value)] || null;
+        if (estadoVoz && !vozSeleccionada) {
+            estadoVoz.textContent = disponibles.length
+                ? "Hay varias voces disponibles. Elige una y pulsa «Probar esta voz»."
+                : "No se encontraron voces instaladas. Revisa las voces de tu dispositivo.";
         }
     }
 
@@ -2990,6 +3008,8 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (estadoVoz) estadoVoz.textContent = "Este navegador no ofrece lectura en voz alta. Prueba con Chrome o Edge actualizado.";
         if (iniciarVoz) iniciarVoz.disabled = true;
         if (selectorVoz) selectorVoz.disabled = true;
+        const probar = document.getElementById("probarVoz");
+        if (probar) probar.disabled = true;
     } else {
         obtenerVoces();
         window.speechSynthesis.addEventListener?.("voiceschanged", obtenerVoces);
@@ -2999,6 +3019,9 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     if (selectorVoz) selectorVoz.addEventListener("change", () => {
         const voces = window.speechSynthesis?.getVoices?.() || [];
         vozSeleccionada = selectorVoz.value === "" ? null : voces[Number(selectorVoz.value)] || null;
+        if (estadoVoz) estadoVoz.textContent = vozSeleccionada
+            ? "Voz seleccionada: " + vozSeleccionada.name + ". Puedes escuchar una muestra."
+            : "Selecciona una voz para escuchar cómo narra.";
     });
 
     function actualizarControlesVoz() {
@@ -3011,14 +3034,98 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (detenerVoz) detenerVoz.disabled = !leyendo;
     }
 
+    let colaVoz = [];
+    let indiceColaVoz = 0;
+    let modoMuestraVoz = false;
+
     function detenerLecturaVoz() {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        colaVoz = [];
+        indiceColaVoz = 0;
         leyendo = false;
         utteranceActual = null;
+        modoMuestraVoz = false;
         actualizarControlesVoz();
         if (estadoVoz) estadoVoz.textContent = "Lectura detenida.";
     }
     window.detenerLecturaVoz = detenerLecturaVoz;
+
+    function dividirTextoParaVoz(texto, limite = 1500) {
+        const frases = texto.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [texto];
+        const partes = [];
+        let actual = "";
+        frases.forEach(frase => {
+            const limpia = frase.trim();
+            if (!limpia) return;
+            if ((actual + " " + limpia).trim().length > limite && actual) {
+                partes.push(actual.trim());
+                actual = limpia;
+            } else {
+                actual = (actual + " " + limpia).trim();
+            }
+        });
+        if (actual) partes.push(actual);
+        return partes;
+    }
+
+    function reproducirSiguienteFragmento() {
+        if (indiceColaVoz >= colaVoz.length) {
+            leyendo = false;
+            utteranceActual = null;
+            actualizarControlesVoz();
+            if (estadoVoz) estadoVoz.textContent = modoMuestraVoz
+                ? "Muestra terminada. Puedes elegir otra voz."
+                : "La lectura de esta página ha terminado.";
+            modoMuestraVoz = false;
+            return;
+        }
+        const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
+        fragmento.lang = vozSeleccionada?.lang || "es-CO";
+        if (vozSeleccionada) fragmento.voice = vozSeleccionada;
+        fragmento.rate = 0.86;
+        fragmento.pitch = 0.98;
+        fragmento.onstart = () => {
+            leyendo = true;
+            utteranceActual = fragmento;
+            if (estadoVoz) estadoVoz.textContent = modoMuestraVoz
+                ? "Escuchando la muestra de voz…"
+                : "Leyendo la página actual…";
+            actualizarControlesVoz();
+        };
+        fragmento.onend = () => {
+            indiceColaVoz++;
+            reproducirSiguienteFragmento();
+        };
+        fragmento.onerror = (evento) => {
+            if (evento.error === "canceled" || evento.error === "interrupted") return;
+            leyendo = false;
+            utteranceActual = null;
+            actualizarControlesVoz();
+            if (estadoVoz) estadoVoz.textContent = "No fue posible reproducir esta voz. Prueba con otra disponible.";
+        };
+        utteranceActual = fragmento;
+        window.speechSynthesis.speak(fragmento);
+    }
+
+    function iniciarCola(texto, esMuestra = false) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        colaVoz = dividirTextoParaVoz(texto);
+        indiceColaVoz = 0;
+        modoMuestraVoz = esMuestra;
+        leyendo = true;
+        actualizarControlesVoz();
+        reproducirSiguienteFragmento();
+    }
+
+    const probarVoz = document.getElementById("probarVoz");
+    if (probarVoz) probarVoz.addEventListener("click", () => {
+        if (!vozSeleccionada) {
+            if (estadoVoz) estadoVoz.textContent = "Primero selecciona una voz de la lista.";
+            return;
+        }
+        iniciarCola("Bienvenido a Sabiduría Eterna. Lee con calma, sin prisa. Cada palabra es una invitación a reflexionar y encontrar tranquilidad.", true);
+    });
 
     if (iniciarVoz) iniciarVoz.addEventListener("click", () => {
         if (!("speechSynthesis" in window)) return;
@@ -3027,35 +3134,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             if (estadoVoz) estadoVoz.textContent = "No hay texto disponible en esta página.";
             return;
         }
-        window.speechSynthesis.cancel();
-        const fragmento = new SpeechSynthesisUtterance(texto);
-        fragmento.lang = vozSeleccionada?.lang || "es-CO";
-        if (vozSeleccionada) fragmento.voice = vozSeleccionada;
-        fragmento.rate = 0.94;
-        fragmento.pitch = 1;
-        fragmento.onstart = () => {
-            leyendo = true;
-            utteranceActual = fragmento;
-            if (estadoVoz) estadoVoz.textContent = "Leyendo la página actual…";
-            actualizarControlesVoz();
-        };
-        fragmento.onend = () => {
-            leyendo = false;
-            utteranceActual = null;
-            if (estadoVoz) estadoVoz.textContent = "La lectura de esta página ha terminado.";
-            actualizarControlesVoz();
-        };
-        fragmento.onerror = () => {
-            leyendo = false;
-            utteranceActual = null;
-            if (estadoVoz) estadoVoz.textContent = "No fue posible reproducir la voz seleccionada.";
-            actualizarControlesVoz();
-        };
-        utteranceActual = fragmento;
-        window.speechSynthesis.speak(fragmento);
-        leyendo = true;
-        actualizarControlesVoz();
-        if (estadoVoz) estadoVoz.textContent = "Preparando la lectura…";
+        iniciarCola(texto, false);
     });
 
     if (pausarVoz) pausarVoz.addEventListener("click", () => {
