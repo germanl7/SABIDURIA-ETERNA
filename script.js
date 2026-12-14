@@ -2868,34 +2868,34 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
     const pistas = [
         {
-            titulo: "Gymnopédie n.º 1 · Piano clásico",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
-            autor: "Gymnopédie No. 1 — Kevin MacLeod"
+            titulo: "Morning · Guitarra clásica, arpa y flautas",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3",
+            autor: "Morning — Kevin MacLeod"
+        },
+        {
+            titulo: "When The Wind Blows · Guitarra y ambiente sereno",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
+            autor: "When The Wind Blows — Kevin MacLeod"
+        },
+        {
+            titulo: "Ever Mindful · Cuerdas suaves y flautas",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ever%20Mindful.mp3",
+            autor: "Ever Mindful — Kevin MacLeod"
+        },
+        {
+            titulo: "Ethereal Relaxation · Percusión suave y cuerdas",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ethereal%20Relaxation.mp3",
+            autor: "Ethereal Relaxation — Kevin MacLeod"
+        },
+        {
+            titulo: "Organic Meditations Three · Piano y cuerdas ambientales",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3",
+            autor: "Organic Meditations Three — Kevin MacLeod"
         },
         {
             titulo: "Evening · Guitarra, cello y oboe",
             src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3",
             autor: "Evening — Kevin MacLeod"
-        },
-        {
-            titulo: "When The Wind Blows · Guitarra y ambiente",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
-            autor: "When The Wind Blows — Kevin MacLeod"
-        },
-        {
-            titulo: "Inner Light · Dulcimer y ambiente",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Inner%20Light.mp3",
-            autor: "Inner Light — Kevin MacLeod"
-        },
-        {
-            titulo: "Organic Meditations Three · Meditación",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3",
-            autor: "Organic Meditations Three — Kevin MacLeod"
-        },
-        {
-            titulo: "Music for Manatees · Piano y cuerdas",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Music%20for%20Manatees.mp3",
-            autor: "Music for Manatees — Kevin MacLeod"
         }
     ];
 
@@ -3001,7 +3001,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const disponibles = vocesSistema
             .map((voz, indice) => ({ voz, indice }))
             .filter(item => (item.voz.lang || "").toLowerCase().split(/[-_]/)[0] === idioma)
-            .sort((a, b) => a.voz.name.localeCompare(b.voz.name))
+            .sort((a, b) => Number(Boolean(b.voz.default)) - Number(Boolean(a.voz.default)) || a.voz.name.localeCompare(b.voz.name))
             .slice(0, 5);
 
         selectorVoz.innerHTML = "";
@@ -3032,7 +3032,14 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     function obtenerVoces() {
         if (!("speechSynthesis" in window) || !selectorVoz || !selectorIdiomaVoz) return;
         const actuales = window.speechSynthesis.getVoices();
-        if (actuales.length) vocesSistema = actuales;
+        if (actuales.length) {
+            const unicas = new Map();
+            actuales.forEach(voz => {
+                const clave = voz.voiceURI || (voz.name + "|" + voz.lang);
+                if (!unicas.has(clave)) unicas.set(clave, voz);
+            });
+            vocesSistema = [...unicas.values()];
+        }
 
         const idiomas = [...new Set(vocesSistema
             .map(voz => (voz.lang || "").toLowerCase().split(/[-_]/)[0])
@@ -3146,7 +3153,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
         fragmento.lang = vozSeleccionada?.lang || "es-CO";
         if (vozSeleccionada) fragmento.voice = vozSeleccionada;
-        fragmento.rate = 0.82;
+        fragmento.rate = 0.86;
         fragmento.pitch = 0.98;
         fragmento.onstart = () => {
             leyendo = true;
