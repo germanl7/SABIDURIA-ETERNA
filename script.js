@@ -2135,6 +2135,7 @@ function registrarCapituloVisitado() {
 
 function cambiarPagina(nuevaPagina, direccion) {
     if (nuevaPagina < 0 || nuevaPagina >= paginas.length || nuevaPagina === paginaActual) return;
+    detenerLecturaVoz();
     direccionAnimacion = direccion || (nuevaPagina > paginaActual ? "adelante" : "atras");
     paginaActual = nuevaPagina;
     mostrarPagina();
@@ -2364,6 +2365,9 @@ function salirPantallaCompleta() {
 
 cerrarLibro.addEventListener("click", () => {
 
+    detenerLecturaVoz();
+    pausarMusica();
+    cerrarPanelHerramientasAudio();
     salirPantallaCompleta();
     actualizarEstadoBiblioteca(false);
     libro.classList.add("oculto");
@@ -2384,6 +2388,9 @@ cerrarLibro.addEventListener("click", () => {
 
 volverInicio.addEventListener("click", () => {
 
+    detenerLecturaVoz();
+    pausarMusica();
+    cerrarPanelHerramientasAudio();
     salirPantallaCompleta();
     actualizarEstadoBiblioteca(false);
     libro.classList.add("oculto");
@@ -2833,4 +2840,230 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
   superficie.addEventListener("pointercancel", () => {
     gestoActivo = false;
   }, { passive: true });
+})();
+
+
+/* =====================================================
+   RINCÓN MUSICAL Y LECTURA EN VOZ ALTA
+===================================================== */
+(() => {
+    const botonPanel = document.getElementById("abrirHerramientasAudio");
+    const panel = document.getElementById("panelHerramientasAudio");
+    const cerrarPanel = document.getElementById("cerrarHerramientasAudio");
+    const audio = document.getElementById("musicaFondo");
+    const selectorMusica = document.getElementById("seleccionMusica");
+    const botonMusica = document.getElementById("reproducirMusica");
+    const anteriorMusica = document.getElementById("musicaAnterior");
+    const siguienteMusica = document.getElementById("musicaSiguiente");
+    const volumen = document.getElementById("volumenMusica");
+    const valorVolumen = document.getElementById("valorVolumenMusica");
+    const estadoMusica = document.getElementById("estadoMusica");
+    const selectorVoz = document.getElementById("seleccionVoz");
+    const iniciarVoz = document.getElementById("iniciarVoz");
+    const pausarVoz = document.getElementById("pausarVoz");
+    const detenerVoz = document.getElementById("detenerVoz");
+    const estadoVoz = document.getElementById("estadoVoz");
+
+    if (!botonPanel || !panel || !audio) return;
+
+    const pistas = [
+        {
+            titulo: "Gymnopédie n.º 1 · Piano",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3",
+            autor: "Gymnopedie No. 1 — Kevin MacLeod"
+        },
+        {
+            titulo: "Eternal Hope · Piano y cuerdas",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eternal%20Hope.mp3",
+            autor: "Eternal Hope — Kevin MacLeod"
+        },
+        {
+            titulo: "Night on the Docks · Piano suave",
+            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20on%20the%20Docks.mp3",
+            autor: "Night on the Docks — Kevin MacLeod"
+        }
+    ];
+
+    let pistaActual = 0;
+    let vozSeleccionada = null;
+    let utteranceActual = null;
+    let leyendo = false;
+
+    function actualizarEstadoMusica(mensaje) {
+        if (estadoMusica) estadoMusica.textContent = mensaje;
+        if (botonMusica) {
+            botonMusica.textContent = audio.paused ? "▶ Reproducir" : "Ⅱ Pausar";
+            botonMusica.setAttribute("aria-label", audio.paused ? "Reproducir música" : "Pausar música");
+        }
+    }
+
+    function cargarPista(indice, reproducirDespues = false) {
+        pistaActual = (indice + pistas.length) % pistas.length;
+        const pista = pistas[pistaActual];
+        audio.src = pista.src;
+        if (selectorMusica) selectorMusica.value = String(pistaActual);
+        actualizarEstadoMusica(pista.titulo);
+        if (reproducirDespues) reproducirMusica();
+    }
+
+    async function reproducirMusica() {
+        if (!audio.src) cargarPista(pistaActual);
+        try {
+            await audio.play();
+            actualizarEstadoMusica("Reproduciendo: " + pistas[pistaActual].titulo);
+        } catch (error) {
+            actualizarEstadoMusica("No se pudo cargar esta melodía. Comprueba tu conexión o prueba otra pista.");
+        }
+    }
+
+    function pausarMusica() {
+        audio.pause();
+        actualizarEstadoMusica("Música pausada.");
+    }
+
+    function cerrarPanelHerramientasAudio() {
+        panel.hidden = true;
+        botonPanel.setAttribute("aria-expanded", "false");
+    }
+
+    window.cerrarPanelHerramientasAudio = cerrarPanelHerramientasAudio;
+    window.pausarMusica = pausarMusica;
+
+    botonPanel.addEventListener("click", () => {
+        const abrir = panel.hidden;
+        panel.hidden = !abrir;
+        botonPanel.setAttribute("aria-expanded", String(abrir));
+    });
+    if (cerrarPanel) cerrarPanel.addEventListener("click", cerrarPanelHerramientasAudio);
+
+    if (selectorMusica) selectorMusica.addEventListener("change", () => {
+        const estabaSonando = !audio.paused;
+        cargarPista(Number(selectorMusica.value), estabaSonando);
+    });
+    if (botonMusica) botonMusica.addEventListener("click", () => {
+        if (audio.paused) reproducirMusica();
+        else pausarMusica();
+    });
+    if (anteriorMusica) anteriorMusica.addEventListener("click", () => cargarPista(pistaActual - 1, true));
+    if (siguienteMusica) siguienteMusica.addEventListener("click", () => cargarPista(pistaActual + 1, true));
+    if (volumen) {
+        let volumenGuardado = 0.35;
+        try {
+            const guardado = Number(localStorage.getItem("sabiduriaEterna_volumenMusica"));
+            if (Number.isFinite(guardado) && guardado >= 0 && guardado <= 1) volumenGuardado = guardado;
+        } catch (error) {}
+        volumen.value = String(volumenGuardado);
+        audio.volume = volumenGuardado;
+        if (valorVolumen) valorVolumen.textContent = Math.round(volumenGuardado * 100) + "%";
+        volumen.addEventListener("input", () => {
+            audio.volume = Number(volumen.value);
+            if (valorVolumen) valorVolumen.textContent = Math.round(audio.volume * 100) + "%";
+            try { localStorage.setItem("sabiduriaEterna_volumenMusica", String(audio.volume)); } catch (error) {}
+        });
+    }
+    audio.addEventListener("ended", () => cargarPista(pistaActual + 1, true));
+    audio.addEventListener("error", () => {
+        if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible en este momento. Puedes elegir otra.";
+    });
+    cargarPista(0, false);
+    actualizarEstadoMusica("La música está apagada. Tú decides cuándo escucharla.");
+
+    function obtenerVoces() {
+        if (!("speechSynthesis" in window) || !selectorVoz) return;
+        const voces = window.speechSynthesis.getVoices();
+        const seleccionAnterior = selectorVoz.value;
+        selectorVoz.innerHTML = '<option value="">Voz predeterminada del dispositivo</option>';
+        voces.forEach((voz, indice) => {
+            const opcion = document.createElement("option");
+            opcion.value = String(indice);
+            opcion.textContent = voz.name + " (" + voz.lang + ")";
+            selectorVoz.appendChild(opcion);
+        });
+        if (seleccionAnterior && Number(seleccionAnterior) < voces.length) selectorVoz.value = seleccionAnterior;
+        else {
+            const vozEspanol = voces.findIndex(voz => /^es(-|_)/i.test(voz.lang));
+            if (vozEspanol >= 0) selectorVoz.value = String(vozEspanol);
+        }
+    }
+
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        if (estadoVoz) estadoVoz.textContent = "Este navegador no ofrece lectura en voz alta. Prueba con Chrome o Edge actualizado.";
+        if (iniciarVoz) iniciarVoz.disabled = true;
+        if (selectorVoz) selectorVoz.disabled = true;
+    } else {
+        obtenerVoces();
+        window.speechSynthesis.addEventListener?.("voiceschanged", obtenerVoces);
+        window.speechSynthesis.onvoiceschanged = obtenerVoces;
+    }
+
+    if (selectorVoz) selectorVoz.addEventListener("change", () => {
+        const voces = window.speechSynthesis?.getVoices?.() || [];
+        vozSeleccionada = selectorVoz.value === "" ? null : voces[Number(selectorVoz.value)] || null;
+    });
+
+    function actualizarControlesVoz() {
+        const disponible = "speechSynthesis" in window;
+        const pausada = disponible && window.speechSynthesis.paused;
+        if (pausarVoz) {
+            pausarVoz.disabled = !leyendo;
+            pausarVoz.textContent = pausada ? "▶ Continuar" : "Ⅱ Pausar";
+        }
+        if (detenerVoz) detenerVoz.disabled = !leyendo;
+    }
+
+    function detenerLecturaVoz() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        leyendo = false;
+        utteranceActual = null;
+        actualizarControlesVoz();
+        if (estadoVoz) estadoVoz.textContent = "Lectura detenida.";
+    }
+    window.detenerLecturaVoz = detenerLecturaVoz;
+
+    if (iniciarVoz) iniciarVoz.addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) return;
+        const texto = (document.getElementById("pagina")?.innerText || "").replace(/\s+/g, " ").trim();
+        if (!texto) {
+            if (estadoVoz) estadoVoz.textContent = "No hay texto disponible en esta página.";
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const fragmento = new SpeechSynthesisUtterance(texto);
+        fragmento.lang = vozSeleccionada?.lang || "es-CO";
+        if (vozSeleccionada) fragmento.voice = vozSeleccionada;
+        fragmento.rate = 0.94;
+        fragmento.pitch = 1;
+        fragmento.onstart = () => {
+            leyendo = true;
+            utteranceActual = fragmento;
+            if (estadoVoz) estadoVoz.textContent = "Leyendo la página actual…";
+            actualizarControlesVoz();
+        };
+        fragmento.onend = () => {
+            leyendo = false;
+            utteranceActual = null;
+            if (estadoVoz) estadoVoz.textContent = "La lectura de esta página ha terminado.";
+            actualizarControlesVoz();
+        };
+        fragmento.onerror = () => {
+            leyendo = false;
+            utteranceActual = null;
+            if (estadoVoz) estadoVoz.textContent = "No fue posible reproducir la voz seleccionada.";
+            actualizarControlesVoz();
+        };
+        utteranceActual = fragmento;
+        window.speechSynthesis.speak(fragmento);
+        leyendo = true;
+        actualizarControlesVoz();
+        if (estadoVoz) estadoVoz.textContent = "Preparando la lectura…";
+    });
+
+    if (pausarVoz) pausarVoz.addEventListener("click", () => {
+        if (!("speechSynthesis" in window) || !leyendo) return;
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        else window.speechSynthesis.pause();
+        actualizarControlesVoz();
+        if (estadoVoz) estadoVoz.textContent = window.speechSynthesis.paused ? "Lectura en pausa." : "Continuando la lectura…";
+    });
+    if (detenerVoz) detenerVoz.addEventListener("click", detenerLecturaVoz);
 })();
