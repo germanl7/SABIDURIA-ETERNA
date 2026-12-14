@@ -2845,6 +2845,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
 /* =====================================================
    RINCÓN MUSICAL Y LECTURA EN VOZ ALTA
+   Ambiente sereno, volumen inteligente y narración pausada.
 ===================================================== */
 (() => {
     const botonPanel = document.getElementById("abrirHerramientasAudio");
@@ -2863,46 +2864,67 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     const pausarVoz = document.getElementById("pausarVoz");
     const detenerVoz = document.getElementById("detenerVoz");
     const estadoVoz = document.getElementById("estadoVoz");
-
+    const selectorIdiomaVoz = document.getElementById("seleccionIdiomaVoz");
+    const probarVoz = document.getElementById("probarVoz");
     if (!botonPanel || !panel || !audio) return;
 
     const pistas = [
-        {
-            titulo: "Morning · Guitarra clásica, arpa y flautas",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3",
-            autor: "Morning — Kevin MacLeod"
-        },
-        {
-            titulo: "When The Wind Blows · Guitarra y ambiente sereno",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3",
-            autor: "When The Wind Blows — Kevin MacLeod"
-        },
-        {
-            titulo: "Ever Mindful · Cuerdas suaves y flautas",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ever%20Mindful.mp3",
-            autor: "Ever Mindful — Kevin MacLeod"
-        },
-        {
-            titulo: "Ethereal Relaxation · Percusión suave y cuerdas",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ethereal%20Relaxation.mp3",
-            autor: "Ethereal Relaxation — Kevin MacLeod"
-        },
-        {
-            titulo: "Organic Meditations Three · Piano y cuerdas ambientales",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3",
-            autor: "Organic Meditations Three — Kevin MacLeod"
-        },
-        {
-            titulo: "Evening · Guitarra, cello y oboe",
-            src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3",
-            autor: "Evening — Kevin MacLeod"
-        }
+        { titulo: "Morning · Guitarra clásica, arpa y flautas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3", autor: "Morning — Kevin MacLeod" },
+        { titulo: "When The Wind Blows · Guitarra y ambiente sereno", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3", autor: "When The Wind Blows — Kevin MacLeod" },
+        { titulo: "Ever Mindful · Cuerdas suaves y flautas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ever%20Mindful.mp3", autor: "Ever Mindful — Kevin MacLeod" },
+        { titulo: "Ethereal Relaxation · Percusión suave y cuerdas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ethereal%20Relaxation.mp3", autor: "Ethereal Relaxation — Kevin MacLeod" },
+        { titulo: "Organic Meditations Three · Piano y cuerdas ambientales", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3", autor: "Organic Meditations Three — Kevin MacLeod" },
+        { titulo: "Evening · Guitarra, cello y oboe", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3", autor: "Evening — Kevin MacLeod" }
     ];
 
     let pistaActual = 0;
     let vozSeleccionada = null;
     let utteranceActual = null;
     let leyendo = false;
+    let narracionActiva = false;
+    let volumenBase = 0.24;
+    let temporizadorFade = null;
+    let temporizadorFragmento = null;
+    let idFade = 0;
+    let colaVoz = [];
+    let indiceColaVoz = 0;
+    let modoMuestraVoz = false;
+    let vocesSistema = [];
+
+    try {
+        const pistaGuardada = Number(localStorage.getItem("sabiduriaEterna_pistaMusica"));
+        if (Number.isInteger(pistaGuardada) && pistaGuardada >= 0 && pistaGuardada < pistas.length) pistaActual = pistaGuardada;
+        const volumenGuardado = Number(localStorage.getItem("sabiduriaEterna_volumenMusica"));
+        if (Number.isFinite(volumenGuardado) && volumenGuardado >= 0 && volumenGuardado <= 1) volumenBase = volumenGuardado;
+    } catch (error) {}
+
+    function volumenObjetivo() { return narracionActiva ? volumenBase * 0.2 : volumenBase; }
+
+    function atenuarMusica(destino = volumenObjetivo(), duracion = 650, alTerminar = null) {
+        const miFade = ++idFade;
+        if (temporizadorFade) clearInterval(temporizadorFade);
+        const inicio = audio.volume;
+        const diferencia = destino - inicio;
+        const pasos = Math.max(1, Math.round(duracion / 35));
+        let paso = 0;
+        if (duracion <= 0 || Math.abs(diferencia) < 0.005) {
+            audio.volume = destino;
+            if (alTerminar) alTerminar();
+            return;
+        }
+        temporizadorFade = setInterval(() => {
+            if (miFade !== idFade) return;
+            paso++;
+            const progreso = Math.min(1, paso / pasos);
+            const suave = progreso * progreso * (3 - 2 * progreso);
+            audio.volume = Math.max(0, Math.min(1, inicio + diferencia * suave));
+            if (progreso >= 1) {
+                clearInterval(temporizadorFade);
+                temporizadorFade = null;
+                if (alTerminar) alTerminar();
+            }
+        }, 35);
+    }
 
     function actualizarEstadoMusica(mensaje) {
         if (estadoMusica) estadoMusica.textContent = mensaje;
@@ -2912,35 +2934,49 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         }
     }
 
-    function cargarPista(indice, reproducirDespues = false) {
+    function establecerPista(indice) {
         pistaActual = (indice + pistas.length) % pistas.length;
-        const pista = pistas[pistaActual];
-        audio.src = pista.src;
+        audio.src = pistas[pistaActual].src;
+        audio.load();
         if (selectorMusica) selectorMusica.value = String(pistaActual);
-        actualizarEstadoMusica(pista.titulo);
-        if (reproducirDespues) reproducirMusica();
+        try { localStorage.setItem("sabiduriaEterna_pistaMusica", String(pistaActual)); } catch (error) {}
+        actualizarEstadoMusica("Seleccionada: " + pistas[pistaActual].titulo);
     }
 
     async function reproducirMusica() {
-        if (!audio.src) cargarPista(pistaActual);
+        if (!audio.src) establecerPista(pistaActual);
         try {
             await audio.play();
-            actualizarEstadoMusica("Reproduciendo: " + pistas[pistaActual].titulo);
+            atenuarMusica(volumenObjetivo(), 900);
+            actualizarEstadoMusica("Acompañando tu lectura: " + pistas[pistaActual].titulo);
         } catch (error) {
-            actualizarEstadoMusica("No se pudo cargar esta melodía. Comprueba tu conexión o prueba otra pista.");
+            actualizarEstadoMusica("No se pudo reproducir esta melodía. Comprueba tu conexión o elige otra.");
         }
     }
 
     function pausarMusica() {
-        audio.pause();
-        actualizarEstadoMusica("Música pausada.");
+        atenuarMusica(0, 420, () => audio.pause());
+        actualizarEstadoMusica("La música se está apagando suavemente…");
+    }
+
+    function cambiarPista(indice, continuar = !audio.paused) {
+        const nuevoIndice = (indice + pistas.length) % pistas.length;
+        if (nuevoIndice === pistaActual && audio.src) {
+            if (continuar && audio.paused) reproducirMusica();
+            return;
+        }
+        if (!continuar) { establecerPista(nuevoIndice); return; }
+        atenuarMusica(0, 380, () => {
+            audio.pause();
+            establecerPista(nuevoIndice);
+            reproducirMusica();
+        });
     }
 
     function cerrarPanelHerramientasAudio() {
         panel.hidden = true;
         botonPanel.setAttribute("aria-expanded", "false");
     }
-
     window.cerrarPanelHerramientasAudio = cerrarPanelHerramientasAudio;
     window.pausarMusica = pausarMusica;
 
@@ -2950,83 +2986,66 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         botonPanel.setAttribute("aria-expanded", String(abrir));
     });
     if (cerrarPanel) cerrarPanel.addEventListener("click", cerrarPanelHerramientasAudio);
+    if (selectorMusica) selectorMusica.addEventListener("change", () => cambiarPista(Number(selectorMusica.value)));
+    if (botonMusica) botonMusica.addEventListener("click", () => audio.paused ? reproducirMusica() : pausarMusica());
+    if (anteriorMusica) anteriorMusica.addEventListener("click", () => cambiarPista(pistaActual - 1));
+    if (siguienteMusica) siguienteMusica.addEventListener("click", () => cambiarPista(pistaActual + 1));
 
-    if (selectorMusica) selectorMusica.addEventListener("change", () => {
-        const estabaSonando = !audio.paused;
-        cargarPista(Number(selectorMusica.value), estabaSonando);
-    });
-    if (botonMusica) botonMusica.addEventListener("click", () => {
-        if (audio.paused) reproducirMusica();
-        else pausarMusica();
-    });
-    if (anteriorMusica) anteriorMusica.addEventListener("click", () => cargarPista(pistaActual - 1, true));
-    if (siguienteMusica) siguienteMusica.addEventListener("click", () => cargarPista(pistaActual + 1, true));
     if (volumen) {
-        let volumenGuardado = 0.35;
-        try {
-            const guardado = Number(localStorage.getItem("sabiduriaEterna_volumenMusica"));
-            if (Number.isFinite(guardado) && guardado >= 0 && guardado <= 1) volumenGuardado = guardado;
-        } catch (error) {}
-        volumen.value = String(volumenGuardado);
-        audio.volume = volumenGuardado;
-        if (valorVolumen) valorVolumen.textContent = Math.round(volumenGuardado * 100) + "%";
+        volumen.value = String(volumenBase);
+        audio.volume = 0;
+        if (valorVolumen) valorVolumen.textContent = Math.round(volumenBase * 100) + "%";
         volumen.addEventListener("input", () => {
-            audio.volume = Number(volumen.value);
-            if (valorVolumen) valorVolumen.textContent = Math.round(audio.volume * 100) + "%";
-            try { localStorage.setItem("sabiduriaEterna_volumenMusica", String(audio.volume)); } catch (error) {}
+            volumenBase = Number(volumen.value);
+            if (valorVolumen) valorVolumen.textContent = Math.round(volumenBase * 100) + "%";
+            if (!audio.paused) atenuarMusica(volumenObjetivo(), 180);
+            try { localStorage.setItem("sabiduriaEterna_volumenMusica", String(volumenBase)); } catch (error) {}
         });
     }
-    audio.addEventListener("ended", () => cargarPista(pistaActual + 1, true));
+    audio.addEventListener("ended", () => cambiarPista(pistaActual + 1, true));
     audio.addEventListener("error", () => {
-        if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible en este momento. Puedes elegir otra.";
+        if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible ahora. Puedes elegir otra de la colección.";
     });
-    cargarPista(0, false);
-    actualizarEstadoMusica("La música está apagada. Tú decides cuándo escucharla.");
+    establecerPista(pistaActual);
+    actualizarEstadoMusica("Seis melodías elegidas para acompañar la lectura, sin prisa.");
 
-    const selectorIdiomaVoz = document.getElementById("seleccionIdiomaVoz");
-    let vocesSistema = [];
+    function ajustarMusicaParaNarracion(activa) {
+        narracionActiva = activa;
+        if (!audio.paused) atenuarMusica(volumenObjetivo(), 550);
+    }
 
     function nombreIdioma(codigo) {
-        try {
-            return new Intl.DisplayNames(["es"], { type: "language" }).of(codigo) || codigo;
-        } catch (error) {
-            return codigo;
-        }
+        try { return new Intl.DisplayNames(["es"], { type: "language" }).of(codigo) || codigo; }
+        catch (error) { return codigo; }
     }
 
     function actualizarSelectorVoces() {
         if (!selectorVoz || !selectorIdiomaVoz) return;
         const idioma = selectorIdiomaVoz.value || "es";
-        const anteriores = vozSeleccionada ? vozSeleccionada.voiceURI : "";
+        const anterior = vozSeleccionada ? vozSeleccionada.voiceURI : "";
         const disponibles = vocesSistema
             .map((voz, indice) => ({ voz, indice }))
             .filter(item => (item.voz.lang || "").toLowerCase().split(/[-_]/)[0] === idioma)
             .sort((a, b) => Number(Boolean(b.voz.default)) - Number(Boolean(a.voz.default)) || a.voz.name.localeCompare(b.voz.name))
             .slice(0, 5);
-
         selectorVoz.innerHTML = "";
         const inicial = document.createElement("option");
         inicial.value = "";
-        inicial.textContent = disponibles.length ? "Selecciona una voz…" : "No hay voces instaladas para este idioma";
+        inicial.textContent = disponibles.length ? "Elige la voz que prefieras…" : "No hay voces instaladas para este idioma";
         selectorVoz.appendChild(inicial);
-
         disponibles.forEach(({ voz, indice }) => {
             const opcion = document.createElement("option");
             opcion.value = String(indice);
             opcion.textContent = voz.name + " · " + voz.lang;
             selectorVoz.appendChild(opcion);
         });
-
-        const conservada = disponibles.find(item => item.voz.voiceURI === anteriores);
+        const conservada = disponibles.find(item => item.voz.voiceURI === anterior);
         if (conservada) selectorVoz.value = String(conservada.indice);
         else if (disponibles.length) selectorVoz.value = String(disponibles[0].indice);
-
         vozSeleccionada = selectorVoz.value === "" ? null : vocesSistema[Number(selectorVoz.value)] || null;
-        if (estadoVoz) {
-            estadoVoz.textContent = vozSeleccionada
-                ? "Voz lista: " + vozSeleccionada.name + ". Puedes escuchar una muestra."
-                : "No hay voces instaladas para este idioma. Prueba otro idioma o instala una voz en tu dispositivo.";
-        }
+        if (estadoVoz) estadoVoz.textContent = vozSeleccionada
+            ? "Voz preparada: " + vozSeleccionada.name + ". Escucha una muestra cuando quieras."
+            : "No hay voces instaladas para este idioma. Prueba otro idioma o instala una voz en tu dispositivo.";
     }
 
     function obtenerVoces() {
@@ -3040,11 +3059,8 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             });
             vocesSistema = [...unicas.values()];
         }
-
-        const idiomas = [...new Set(vocesSistema
-            .map(voz => (voz.lang || "").toLowerCase().split(/[-_]/)[0])
-            .filter(Boolean))].sort((a, b) => a.localeCompare(b));
-
+        const idiomas = [...new Set(vocesSistema.map(voz => (voz.lang || "").toLowerCase().split(/[-_]/)[0]).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b));
         const idiomaAnterior = selectorIdiomaVoz.value;
         selectorIdiomaVoz.innerHTML = "";
         idiomas.forEach(idioma => {
@@ -3053,7 +3069,6 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             opcion.textContent = nombreIdioma(idioma) + " · " + idioma.toUpperCase();
             selectorIdiomaVoz.appendChild(opcion);
         });
-
         if (!idiomas.length) {
             const opcion = document.createElement("option");
             opcion.value = "es";
@@ -3064,30 +3079,25 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             if (estadoVoz) estadoVoz.textContent = "No se encontraron voces instaladas. Revisa los ajustes de voz del dispositivo.";
             return;
         }
-
-        selectorIdiomaVoz.value = idiomas.includes(idiomaAnterior)
-            ? idiomaAnterior
-            : (idiomas.includes("es") ? "es" : idiomas[0]);
+        selectorIdiomaVoz.value = idiomas.includes(idiomaAnterior) ? idiomaAnterior : (idiomas.includes("es") ? "es" : idiomas[0]);
         actualizarSelectorVoces();
     }
-
-    if (selectorIdiomaVoz) selectorIdiomaVoz.addEventListener("change", () => {
-        vozSeleccionada = null;
-        actualizarSelectorVoces();
-    });
 
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
         if (estadoVoz) estadoVoz.textContent = "Este navegador no ofrece lectura en voz alta. Prueba con Chrome o Edge actualizado.";
         if (iniciarVoz) iniciarVoz.disabled = true;
         if (selectorVoz) selectorVoz.disabled = true;
-        const probar = document.getElementById("probarVoz");
-        if (probar) probar.disabled = true;
+        if (probarVoz) probarVoz.disabled = true;
     } else {
         obtenerVoces();
         window.speechSynthesis.addEventListener?.("voiceschanged", obtenerVoces);
         window.speechSynthesis.onvoiceschanged = obtenerVoces;
     }
 
+    if (selectorIdiomaVoz) selectorIdiomaVoz.addEventListener("change", () => {
+        vozSeleccionada = null;
+        actualizarSelectorVoces();
+    });
     if (selectorVoz) selectorVoz.addEventListener("change", () => {
         vozSeleccionada = selectorVoz.value === "" ? null : vocesSistema[Number(selectorVoz.value)] || null;
         if (estadoVoz) estadoVoz.textContent = vozSeleccionada
@@ -3105,23 +3115,22 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (detenerVoz) detenerVoz.disabled = !leyendo;
     }
 
-    let colaVoz = [];
-    let indiceColaVoz = 0;
-    let modoMuestraVoz = false;
-
     function detenerLecturaVoz() {
+        if (temporizadorFragmento) clearTimeout(temporizadorFragmento);
+        temporizadorFragmento = null;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         colaVoz = [];
         indiceColaVoz = 0;
         leyendo = false;
         utteranceActual = null;
         modoMuestraVoz = false;
+        ajustarMusicaParaNarracion(false);
         actualizarControlesVoz();
-        if (estadoVoz) estadoVoz.textContent = "Lectura detenida.";
+        if (estadoVoz) estadoVoz.textContent = "Lectura detenida. La música vuelve a su volumen habitual.";
     }
     window.detenerLecturaVoz = detenerLecturaVoz;
 
-    function dividirTextoParaVoz(texto, limite = 1500) {
+    function dividirTextoParaVoz(texto, limite = 1050) {
         const frases = texto.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [texto];
         const partes = [];
         let actual = "";
@@ -3131,9 +3140,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             if ((actual + " " + limpia).trim().length > limite && actual) {
                 partes.push(actual.trim());
                 actual = limpia;
-            } else {
-                actual = (actual + " " + limpia).trim();
-            }
+            } else actual = (actual + " " + limpia).trim();
         });
         if (actual) partes.push(actual);
         return partes;
@@ -3143,9 +3150,10 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (indiceColaVoz >= colaVoz.length) {
             leyendo = false;
             utteranceActual = null;
+            ajustarMusicaParaNarracion(false);
             actualizarControlesVoz();
             if (estadoVoz) estadoVoz.textContent = modoMuestraVoz
-                ? "Muestra terminada. Puedes elegir otra voz."
+                ? "Muestra terminada. Puedes probar otra voz."
                 : "La lectura de esta página ha terminado.";
             modoMuestraVoz = false;
             return;
@@ -3153,26 +3161,28 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         const fragmento = new SpeechSynthesisUtterance(colaVoz[indiceColaVoz]);
         fragmento.lang = vozSeleccionada?.lang || "es-CO";
         if (vozSeleccionada) fragmento.voice = vozSeleccionada;
-        fragmento.rate = 0.86;
-        fragmento.pitch = 0.98;
+        fragmento.rate = 0.82;
+        fragmento.pitch = 0.96;
         fragmento.onstart = () => {
             leyendo = true;
             utteranceActual = fragmento;
+            ajustarMusicaParaNarracion(true);
             if (estadoVoz) estadoVoz.textContent = modoMuestraVoz
-                ? "Escuchando la muestra de voz…"
-                : "Leyendo la página actual…";
+                ? "Escuchando una muestra con ritmo tranquilo…"
+                : "Leyendo despacio. La música acompaña en segundo plano…";
             actualizarControlesVoz();
         };
         fragmento.onend = () => {
             indiceColaVoz++;
-            reproducirSiguienteFragmento();
+            temporizadorFragmento = setTimeout(reproducirSiguienteFragmento, 220);
         };
         fragmento.onerror = (evento) => {
             if (evento.error === "canceled" || evento.error === "interrupted") return;
             leyendo = false;
             utteranceActual = null;
+            ajustarMusicaParaNarracion(false);
             actualizarControlesVoz();
-            if (estadoVoz) estadoVoz.textContent = "No fue posible reproducir esta voz. Prueba con otra disponible.";
+            if (estadoVoz) estadoVoz.textContent = "No fue posible reproducir esta voz. Prueba otra disponible.";
         };
         utteranceActual = fragmento;
         window.speechSynthesis.speak(fragmento);
@@ -3180,6 +3190,9 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
     function iniciarCola(texto, esMuestra = false) {
         if (!("speechSynthesis" in window)) return;
+        if (temporizadorFragmento) clearTimeout(temporizadorFragmento);
+        temporizadorFragmento = null;
+        ajustarMusicaParaNarracion(false);
         window.speechSynthesis.cancel();
         colaVoz = dividirTextoParaVoz(texto);
         indiceColaVoz = 0;
@@ -3189,15 +3202,13 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         reproducirSiguienteFragmento();
     }
 
-    const probarVoz = document.getElementById("probarVoz");
     if (probarVoz) probarVoz.addEventListener("click", () => {
         if (!vozSeleccionada) {
             if (estadoVoz) estadoVoz.textContent = "Primero selecciona una voz de la lista.";
             return;
         }
-        iniciarCola("Bienvenido a Sabiduría Eterna. Lee con calma, sin prisa. Cada palabra es una invitación a reflexionar y encontrar tranquilidad.", true);
+        iniciarCola("Bienvenido a Sabiduría Eterna. Tómate tu tiempo. Estas páginas son una invitación a pensar, respirar con calma y descubrir nuevas ideas.", true);
     });
-
     if (iniciarVoz) iniciarVoz.addEventListener("click", () => {
         if (!("speechSynthesis" in window)) return;
         const texto = (document.getElementById("pagina")?.innerText || "").replace(/\s+/g, " ").trim();
@@ -3207,13 +3218,19 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         }
         iniciarCola(texto, false);
     });
-
     if (pausarVoz) pausarVoz.addEventListener("click", () => {
         if (!("speechSynthesis" in window) || !leyendo) return;
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        else window.speechSynthesis.pause();
+        if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+            ajustarMusicaParaNarracion(true);
+        } else {
+            window.speechSynthesis.pause();
+            ajustarMusicaParaNarracion(false);
+        }
         actualizarControlesVoz();
-        if (estadoVoz) estadoVoz.textContent = window.speechSynthesis.paused ? "Lectura en pausa." : "Continuando la lectura…";
+        if (estadoVoz) estadoVoz.textContent = window.speechSynthesis.paused
+            ? "Lectura en pausa. La música vuelve a escucharse suavemente."
+            : "Continuando la lectura…";
     });
     if (detenerVoz) detenerVoz.addEventListener("click", detenerLecturaVoz);
 })();
