@@ -94,7 +94,7 @@
         </section>
 
         <section class="herramienta-bloque herramienta-voz" aria-labelledby="tituloLecturaVoz">
-          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Una narración pausada para leer sin prisa. Las voces disponibles dependen de tu dispositivo.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Una narración pausada que pasa sola a la siguiente página hasta terminar el libro. Las voces disponibles dependen de tu dispositivo.</p></div></div>
           <label class="etiqueta-audio" for="seleccionIdiomaVoz">Idioma de narración</label>
           <select id="seleccionIdiomaVoz" class="control-audio-select" aria-label="Elegir idioma de narración"><option value="es">Español</option></select>
           <label class="etiqueta-audio" for="seleccionVoz">Voz disponible</label>
@@ -102,7 +102,7 @@
           <p class="nota-voces">El teléfono ofrece las voces que tiene instaladas. Algunas pueden sonar sintéticas; la página permite ajustar el ritmo, pero no cambiar por completo la voz del sistema.</p>
           <div class="controles-voz controles-prueba-voz">
             <button id="probarVoz" type="button" class="control-secundario">♫ Probar esta voz</button>
-            <button id="iniciarVoz" type="button" class="control-reproducir">▶ Escuchar página</button>
+            <button id="iniciarVoz" type="button" class="control-reproducir">▶ Leer libro seguido</button>
             <button id="pausarVoz" type="button" class="control-secundario" disabled>Ⅱ Pausar</button>
             <button id="detenerVoz" type="button" class="control-secundario" disabled>■ Detener</button>
           </div>
@@ -143,7 +143,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=audio-voz-20" defer></script>
+  <script src="script.js?v=audio-voz-21" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
