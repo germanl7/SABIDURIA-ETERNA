@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=dia-1">
+  <link rel="stylesheet" href="style.css?v=notificaciones-1">
 </head>
 <body>
   <main class="escenario">
@@ -58,6 +58,7 @@
         <div class="acciones-lector">
           <button id="abrirHerramientasAudio" class="boton-icono boton-audio" type="button" aria-label="Abrir música y lectura en voz alta" title="Música y lectura en voz alta" aria-expanded="false">♫</button>
           <button id="favoritoActual" class="boton-icono boton-favorito" type="button" aria-label="Guardar reflexión favorita" title="Guardar en favoritos" aria-pressed="false">☆</button>
+          <button id="activarNotificaciones" class="boton-icono boton-notificaciones" type="button" aria-label="Activar notificaciones diarias" title="Activar reflexión diaria" aria-pressed="false">♢</button>
           <button id="pantallaCompleta" class="boton-icono" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button>
           <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
         </div>
@@ -118,15 +119,6 @@
           <div class="pie-pagina"><span class="pie-ornamento">✦</span><span id="numeroPagina">1 / 1</span><span class="pie-ornamento">✦</span></div>
         </div>
       </div>
-      <section id="reflexionDelDia" class="reflexion-dia" aria-label="La reflexión del día">
-        <div class="reflexion-dia-sello" aria-hidden="true">✦</div>
-        <div class="reflexion-dia-contenido">
-          <span class="reflexion-dia-etiqueta">LA REFLEXIÓN DEL DÍA</span>
-          <h2 id="tituloReflexionDia">Una pausa para pensar</h2>
-          <p id="textoReflexionDia"></p>
-        </div>
-        <button id="leerReflexionDia" class="reflexion-dia-enlace" type="button">Leer completa <span aria-hidden="true">→</span></button>
-      </section>
       <nav class="controles-pagina" aria-label="Navegación del libro">
         <button id="anterior" class="boton-navegacion" type="button">← Anterior</button>
         <button id="volverInicio" class="boton-secundario" type="button">Portada</button>
@@ -157,7 +149,20 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=dia-1" defer></script>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async function (OneSignal) {
+      await OneSignal.init({
+        appId: "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
+        serviceWorkerPath: new URL("push/OneSignalSDKWorker.js", document.baseURI).pathname,
+        serviceWorkerParam: {
+          scope: new URL("push/", document.baseURI).pathname
+        }
+      });
+    });
+  </script>
+  <script src="script.js?v=notificaciones-1" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
