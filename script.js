@@ -24,6 +24,8 @@ const listaBiblioteca = document.getElementById("listaBiblioteca");
 const listaFavoritos = document.getElementById("listaFavoritos");
 const favoritoActual = document.getElementById("favoritoActual");
 const pantallaCompleta = document.getElementById("pantallaCompleta");
+const botonSorprendeme = document.getElementById("sorprendeme");
+let ultimaReflexionAleatoria = -1;
 
 
 /* =====================================================
@@ -2422,6 +2424,31 @@ siguiente.addEventListener("click", () => {
     }
 
 });
+
+// Elegir una reflexión al azar sin repetir la anterior de forma consecutiva.
+if (botonSorprendeme) {
+    botonSorprendeme.addEventListener("click", () => {
+        const reflexiones = paginas
+            .map((contenido, indice) => contenido?.tipo === "reflexion" ? indice : -1)
+            .filter(indice => indice >= 0);
+
+        if (!reflexiones.length) return;
+
+        let candidatas = reflexiones.filter(indice =>
+            indice !== paginaActual && indice !== ultimaReflexionAleatoria
+        );
+
+        if (!candidatas.length) {
+            candidatas = reflexiones.filter(indice => indice !== paginaActual);
+        }
+
+        if (!candidatas.length) candidatas = reflexiones;
+
+        const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
+        ultimaReflexionAleatoria = elegida;
+        cambiarPagina(elegida, elegida > paginaActual ? "adelante" : "atras");
+    });
+}
 
 
 /* =====================================================
