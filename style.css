@@ -1922,3 +1922,44 @@ body,
   .control-redondo,
   .panel-audio-cerrar { transition: none; }
 }
+
+
+/* BOTÓN SORPRÉNDEME: acceso directo a una reflexión aleatoria. */
+.sorpresa-wrap {
+  display: flex;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0 18px max(16px, env(safe-area-inset-bottom));
+}
+.boton-sorpresa {
+  width: min(100%, 360px);
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid rgba(214,177,109,.62);
+  border-radius: 3px;
+  color: #ead3a0;
+  background: linear-gradient(110deg, rgba(190,148,76,.13), rgba(255,255,255,.025), rgba(190,148,76,.13));
+  font: 600 10px/1.3 'Montserrat', sans-serif;
+  letter-spacing: .2em;
+  cursor: pointer;
+  transition: border-color .22s ease, background .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.boton-sorpresa span { color: #d6b16d; padding: 0 7px; }
+.boton-sorpresa:hover {
+  border-color: #e5c783;
+  background: linear-gradient(110deg, rgba(190,148,76,.24), rgba(255,255,255,.045), rgba(190,148,76,.24));
+  box-shadow: 0 0 22px rgba(190,148,76,.12);
+  transform: translateY(-1px);
+}
+.boton-sorpresa:focus-visible {
+  outline: 2px solid #e5c783;
+  outline-offset: 3px;
+}
+@media (max-width:700px) {
+  .sorpresa-wrap { padding: 0 12px max(12px, env(safe-area-inset-bottom)); }
+  .boton-sorpresa { min-height: 42px; font-size: 9px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .boton-sorpresa { transition: none; }
+  .boton-sorpresa:hover { transform: none; }
+}
