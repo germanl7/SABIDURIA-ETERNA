@@ -3327,4 +3327,32 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             : "Continuando la lectura…";
     });
     if (detenerVoz) detenerVoz.addEventListener("click", detenerLecturaVoz);
+
+    // Al abrir la notificación, llevar directamente a la reflexión correspondiente al día en Colombia.
+    const parametrosEnlace = new URLSearchParams(window.location.search);
+    if (parametrosEnlace.get("reflexion") === "diaria") {
+        const indicesReflexiones = paginas
+            .map((contenido, indice) => contenido?.tipo === "reflexion" ? indice : -1)
+            .filter(indice => indice >= 0);
+
+        if (indicesReflexiones.length) {
+            const fechaColombia = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "America/Bogota",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit"
+            }).format(new Date());
+            const diaColombia = Math.floor(Date.parse(fechaColombia + "T00:00:00Z") / 86400000);
+            const indiceDiario = indicesReflexiones[
+                ((diaColombia % indicesReflexiones.length) + indicesReflexiones.length) % indicesReflexiones.length
+            ];
+
+            abrirLibro.click();
+            if (indiceDiario !== paginaActual) {
+                cambiarPagina(indiceDiario, indiceDiario > paginaActual ? "adelante" : "atras");
+            }
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    }
+
 })();
