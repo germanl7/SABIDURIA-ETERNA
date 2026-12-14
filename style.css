@@ -1869,3 +1869,20 @@ body,
 .controles-prueba-voz .control-secundario { min-height:38px; color:#ead3a0; font-size:10px; }
 #seleccionVoz { margin-top:2px; min-height:42px; }
 #iniciarVoz { min-height:38px; }
+
+
+/* AUDIO: selector de idioma y notas de disponibilidad */
+.etiqueta-audio {
+  display: block;
+  margin: 10px 0 5px;
+  color: #c6b28e;
+  font: 600 9px/1.4 'Montserrat', sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.nota-voces {
+  margin: 8px 0 0;
+  color: #9e8c70;
+  font: 10px/1.5 'Montserrat', sans-serif;
+}
+#seleccionIdiomaVoz { margin-bottom: 8px; }
