@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=portada-completa-19">
+  <link rel="stylesheet" href="style.css?v=audio-voz-20">
 </head>
 <body>
   <main class="escenario">
@@ -56,6 +56,7 @@
         <button id="botonMenu" class="boton-icono boton-menu" type="button" aria-label="Abrir biblioteca" aria-controls="biblioteca">☰</button>
         <div class="marca-libro"><span>✦</span> SABIDURÍA ETERNA <span>✦</span></div>
         <div class="acciones-lector">
+          <button id="abrirHerramientasAudio" class="boton-icono boton-audio" type="button" aria-label="Abrir música y lectura en voz alta" title="Música y lectura en voz alta" aria-expanded="false">♫</button>
           <button id="favoritoActual" class="boton-icono boton-favorito" type="button" aria-label="Guardar reflexión favorita" title="Guardar en favoritos" aria-pressed="false">☆</button>
           <button id="pantallaCompleta" class="boton-icono" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button>
           <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
@@ -64,6 +65,45 @@
       <div class="progreso-lectura" role="progressbar" aria-label="Progreso de lectura del libro" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
         <span id="barraProgresoLectura"></span>
       </div>
+
+      <section id="panelHerramientasAudio" class="panel-herramientas-audio" aria-label="Música y lectura en voz alta" hidden>
+        <div class="panel-audio-cabecera">
+          <div><span class="panel-audio-kicker">SABIDURÍA ETERNA</span><h2>Ambiente de lectura</h2></div>
+          <button id="cerrarHerramientasAudio" class="panel-audio-cerrar" type="button" aria-label="Cerrar herramientas">×</button>
+        </div>
+
+        <section class="herramienta-bloque" aria-labelledby="tituloRinconMusical">
+          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Melodías instrumentales para acompañar la lectura.</p></div></div>
+          <label class="sr-only" for="seleccionMusica">Elegir melodía</label>
+          <select id="seleccionMusica" class="control-audio-select">
+            <option value="0">Gymnopédie n.º 1 · Piano</option>
+            <option value="1">Eternal Hope · Piano y cuerdas</option>
+            <option value="2">Night on the Docks · Piano suave</option>
+          </select>
+          <div class="controles-musica">
+            <button id="musicaAnterior" type="button" class="control-redondo" aria-label="Canción anterior">‹</button>
+            <button id="reproducirMusica" type="button" class="control-reproducir">▶ Reproducir</button>
+            <button id="musicaSiguiente" type="button" class="control-redondo" aria-label="Canción siguiente">›</button>
+          </div>
+          <label class="volumen-musica" for="volumenMusica"><span>Volumen</span><input id="volumenMusica" type="range" min="0" max="1" step="0.05" value="0.35"><output id="valorVolumenMusica">35%</output></label>
+          <p id="estadoMusica" class="estado-herramienta" aria-live="polite">La música está apagada. Tú decides cuándo escucharla.</p>
+          <p class="credito-musica">Pistas de Kevin MacLeod · Licencia <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons BY 3.0</a>. <a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">Créditos del autor</a>.</p>
+        </section>
+
+        <section class="herramienta-bloque herramienta-voz" aria-labelledby="tituloLecturaVoz">
+          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Escucha el contenido de esta página con la voz del dispositivo.</p></div></div>
+          <label class="sr-only" for="seleccionVoz">Elegir voz</label>
+          <select id="seleccionVoz" class="control-audio-select"><option value="">Voz predeterminada del dispositivo</option></select>
+          <div class="controles-voz">
+            <button id="iniciarVoz" type="button" class="control-reproducir">▶ Escuchar página</button>
+            <button id="pausarVoz" type="button" class="control-secundario" disabled>Ⅱ Pausar</button>
+            <button id="detenerVoz" type="button" class="control-secundario" disabled>■ Detener</button>
+          </div>
+          <p id="estadoVoz" class="estado-herramienta" aria-live="polite">Listo para leer la página actual.</p>
+        </section>
+        <audio id="musicaFondo" preload="none"></audio>
+      </section>
+
       <div class="zona-lectura">
         <div class="libro-hoja">
           <div class="borde-hoja" aria-hidden="true"></div>
@@ -96,7 +136,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="script.js?v=favoritos-elegantes-14" defer></script>
+  <script src="script.js?v=audio-voz-15" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
