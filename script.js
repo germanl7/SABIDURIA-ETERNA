@@ -3161,7 +3161,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         { titulo: "Organic Meditations Three · Piano y cuerdas ambientales", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3", autor: "Organic Meditations Three — Kevin MacLeod" },
         { titulo: "Evening · Guitarra, cello y oboe", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3", autor: "Evening — Kevin MacLeod" },
         { titulo: "Lectura serena · Música instrumental (1)", partes: ["Musica_1_Parte_01.m4a", "Musica_1_Parte_02.m4a", "Musica_1_Parte_03.m4a", "Musica_1_Parte_04.m4a"].map(nombre => baseMusica + nombre) },
-        { titulo: "Lectura serena · Música instrumental 2 (12 de 13 partes disponibles)", partes: ["Musica_2_Parte_01.m4a", "Musica_2_Parte_02.m4a", "Musica_2_Parte_03.m4a", "Musica_2_Parte_04.m4a", "Musica_2_Parte_05.m4a", "Musica_2_Parte_06.m4a", "Musica_2_Parte_07.m4a", "Musica_2_Parte_08.m4a", "Musica_2_Parte_09.m4a", "Musica_2_Parte_10.m4a", "Musica_2_Parte_11.m4a", "Musica_2_Parte_12.m4a"].map(nombre => baseMusica + nombre) }
+        { titulo: "Lectura serena · Música instrumental 2", partes: ["Musica_2_Parte_01.m4a", "Musica_2_Parte_02.m4a", "Musica_2_Parte_03.m4a", "Musica_2_Parte_04.m4a", "Musica_2_Parte_05.m4a", "Musica_2_Parte_06.m4a", "Musica_2_Parte_07.m4a", "Musica_2_Parte_08.m4a", "Musica_2_Parte_09.m4a", "Musica_2_Parte_10.m4a", "Musica_2_Parte_11.m4a", "Musica_2_Parte_12.m4a", "Musica_2_Parte_13.m4a"].map(nombre => baseMusica + nombre) }
     ];
 
     let pistaActual = 0;
@@ -3317,7 +3317,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible ahora. Puedes elegir otra de la colección.";
     });
     establecerPista(pistaActual);
-    actualizarEstadoMusica("Colección musical lista: seis melodías, una sesión completa y una segunda sesión pendiente de completar.");
+    actualizarEstadoMusica("Colección musical lista: seis melodías y dos sesiones instrumentales completas.");
 
     function ajustarMusicaParaNarracion(activa) {
         narracionActiva = activa;
