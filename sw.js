@@ -4,7 +4,7 @@ const APP_FILES = [
   BASE,
   BASE + "index.html",
   BASE + "style.css",
-  BASE + "style.css?v=edicion-radical-1",
+  BASE + "style.css?v=maquetacion-corregida-2",
   BASE + "script.js",
   BASE + "script.js?v=musica-4",
   BASE + "Sabidur%C3%ADa%20Eterna_%20Luz%20y%20Reflexi%C3%B3n.png",
