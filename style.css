@@ -2413,3 +2413,75 @@ body,
 @media(prefers-reduced-motion:reduce) {
   #libro .boton-sorpresa.azar-activado { animation:none!important; }
 }
+
+
+/* AJUSTE FINAL DE BOTONERA MÓVIL: una sola fila, sin superposición. */
+@media (max-width:700px) {
+  #libro.libro {
+    width:100%;
+    height:100vh;
+    height:100svh;
+    min-height:0;
+    max-height:100svh;
+    margin:0;
+  }
+  #libro .barra-superior {
+    display:grid;
+    grid-template-columns:32px minmax(0,1fr) auto;
+    align-items:center;
+    column-gap:4px;
+    padding-left:8px;
+    padding-right:8px;
+    overflow:visible;
+  }
+  #libro .marca-libro {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    text-align:center;
+    font-size:clamp(7px,2.25vw,9px);
+    letter-spacing:.08em;
+  }
+  #libro .acciones-lector {
+    position:static;
+    display:flex;
+    flex:0 0 auto;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:flex-end;
+    gap:4px;
+    min-width:0;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    transform:none;
+  }
+  #libro .acciones-lector .boton-icono {
+    display:grid;
+    place-items:center;
+    flex:0 0 28px;
+    width:28px;
+    min-width:28px;
+    height:28px;
+    padding:0;
+    margin:0;
+    font-size:16px;
+    line-height:1;
+  }
+}
+@media (max-width:380px) {
+  #libro .barra-superior { grid-template-columns:29px minmax(0,1fr) auto;column-gap:3px;padding-left:6px;padding-right:6px; }
+  #libro .acciones-lector { gap:3px; }
+  #libro .acciones-lector .boton-icono {
+    flex-basis:25px;width:25px;min-width:25px;height:25px;font-size:14px;
+  }
+  #libro .marca-libro { font-size:7px;letter-spacing:.035em; }
+}
+@media (max-height:620px) and (max-width:700px) {
+  #libro .barra-superior { flex-basis:46px;height:46px; }
+  #libro .zona-lectura { padding-top:5px;padding-bottom:4px; }
+  #libro .libro-hoja { padding-top:20px;padding-bottom:38px; }
+}
