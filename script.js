@@ -2420,7 +2420,7 @@ function mostrarPagina() {
         const secciones = apartados.map((apartado, indice) => {
             const textoApartado = apartado.texto
                 .trim()
-                .split("\\n\\n")
+                .split("\n\n")
                 .map(parrafo => `<p>${parrafo.trim()}</p>`)
                 .join("");
             return `
