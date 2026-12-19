@@ -202,10 +202,26 @@ const paginas = [
 
     {
         tipo: "reflexion",
-        titulo: "Salmo 71: una roca de refugio",
-        referencia: "Salmo 71:1-5.",
+        titulo: "Salmo 71:1-8",
+        referencia: "Salmo 71:1-8.",
         texto: `
-            En ti, SEÑOR, me he refugiado; jamás me dejes quedar en vergüenza. Por tu justicia, rescátame y líbrame; dígnate escucharme, y sálvame. Sé tú mi roca de refugio adonde pueda yo siempre acudir; porque tú eres mi roca, mi fortaleza, del poder de los malvados y violentos. Líbrame, Dios mío, de manos de los impíos, del poder de los malvados y violentos. Tú, SEÑOR, has sido mi esperanza; en ti he confiado desde mi juventud.
+            En ti, oh Señor, me he refugiado; no sea yo avergonzado jamás.
+
+            Socórreme y líbrame en tu justicia; inclina tu oído y sálvame.
+
+            Sé para mí una roca de refugio, adonde recurra yo continuamente.
+
+            Tú has dado mandamiento para salvarme, porque tú eres mi roca y mi fortaleza.
+
+            Dios mío, líbrame de la mano del impío, de la mano del perverso y violento.
+
+            Porque tú, oh Señor mi Dios, eres mi esperanza, seguridad mía desde mi juventud.
+
+            En ti he sido sustentado desde el vientre; de las entrañas de mi madre tú fuiste el que me sacó.
+
+            De ti será siempre mi alabanza. Y tú mi refugio fuerte.
+
+            Sea llena mi boca de tu alabanza, de tu gloria todo el día.
         `
     },
 
@@ -1332,6 +1348,40 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
 
 ];
 
+// Agrupa reflexiones breves y consecutivas del mismo tema en una página.
+const gruposDeLectura = [
+    ["Una oración por los tiempos que vienen", "El Padre nuestro"],
+    ["La alegría del arrepentimiento", "Dios transforma nuestro corazón"],
+    ["Vivir para agradar a Dios", "Salmo 71:1-8"],
+    ["La constancia del bien", "El regalo más valioso"],
+    ["La riqueza de poder ayudar", "La verdadera clase"],
+    ["Qué hermoso fue enamorarme de ti", "Siempre serás mi persona favorita"],
+    ["Una historia que elijo creer", "Si no eres el amor de mi vida"],
+    ["Bonita", "Amarte fue mi castigo"],
+    ["Como un atardecer y un amanecer", "Hermosa ante los ojos de Dios"],
+    ["Mi madre, mi luz y mi orgullo", "Gracias por tus oraciones, mamita"]
+];
+
+for (const [tituloPrincipal, tituloSecundario] of gruposDeLectura) {
+    const indicePrincipal = paginas.findIndex(item => item.titulo === tituloPrincipal);
+    const indiceSecundario = paginas.findIndex(item => item.titulo === tituloSecundario);
+    if (indicePrincipal < 0 || indiceSecundario !== indicePrincipal + 1) continue;
+
+    const principal = paginas[indicePrincipal];
+    const secundario = paginas[indiceSecundario];
+    principal.apartados = [
+        ...(principal.apartados || [{ titulo: principal.titulo, texto: principal.texto }]),
+        { titulo: secundario.titulo, texto: secundario.texto }
+    ];
+    if (secundario.referencia) {
+        principal.referenciasAgrupadas = [
+            ...(principal.referenciasAgrupadas || []),
+            secundario.referencia
+        ];
+    }
+    paginas.splice(indiceSecundario, 1);
+}
+
 
 /* =====================================================
    PÁGINA ACTUAL
@@ -1344,7 +1394,7 @@ const CLAVE_LECTURA_TITULO = "sabiduriaEterna_ultimaPaginaTitulo";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "8";
+const VERSION_CONTENIDO = "9";
 const TITULOS_PAGINAS_VERSION_7 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -2235,22 +2285,34 @@ function mostrarPagina() {
 
     else if (contenido.tipo === "reflexion") {
 
-        const texto = contenido.texto
-            .trim()
-            .split("\n\n")
-            .map(parrafo => `<p>${parrafo.trim()}</p>`)
-            .join("");
+        const apartados = contenido.apartados || [
+            { titulo: contenido.titulo, texto: contenido.texto }
+        ];
+
+        const secciones = apartados.map((apartado, indice) => {
+            const textoApartado = apartado.texto
+                .trim()
+                .split("\\n\\n")
+                .map(parrafo => `<p>${parrafo.trim()}</p>`)
+                .join("");
+            return `
+                ${indice === 0 ? "" : `<h3 class="subtitulo-reflexion">${apartado.titulo}</h3>`}
+                ${textoApartado}
+            `;
+        }).join("");
+
+        const referencias = [
+            contenido.referencia,
+            ...(contenido.referenciasAgrupadas || [])
+        ].filter(Boolean).map(referencia =>
+            `<div class="referencia-literaria">${referencia}</div>`
+        ).join("");
 
         pagina.innerHTML = `
             <article class="reflexion">
-
-                <h2>
-                    ${contenido.titulo}
-                </h2>
-
-                ${texto}
-                ${contenido.referencia ? `<div class="referencia-literaria">${contenido.referencia}</div>` : ""}
-
+                <h2>${contenido.titulo}</h2>
+                ${secciones}
+                ${referencias}
             </article>
         `;
     }
