@@ -2638,14 +2638,11 @@ if (botonSorprendeme) {
 
         const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
         ultimaReflexionAleatoria = elegida;
-        botonSorprendeme.classList.add("activo");
+        botonSorprendeme.classList.remove("azar-activado");
+        void botonSorprendeme.offsetWidth;
+        botonSorprendeme.classList.add("azar-activado");
         cambiarPagina(elegida, elegida > paginaActual ? "adelante" : "atras");
-        window.setTimeout(() => {
-            const paginaVisual = document.getElementById("pagina");
-            if (paginaVisual) paginaVisual.classList.add("revelacion-azar");
-            botonSorprendeme.classList.remove("activo");
-            window.setTimeout(() => paginaVisual?.classList.remove("revelacion-azar"), 1050);
-        }, 80);
+        window.setTimeout(() => botonSorprendeme.classList.remove("azar-activado"), 900);
     });
 }
 
