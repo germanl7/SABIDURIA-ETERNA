@@ -2258,3 +2258,158 @@ body,
   }
   #libro .boton-icono { width:31px;height:31px;font-size:17px; }
 }
+
+
+/* CORRECCIÓN DE MAQUETACIÓN · composición estable en PC y móvil */
+#libro.libro {
+  position:relative;
+  width:min(1260px,calc(100vw - 64px));
+  height:min(920px,calc(100svh - 44px));
+  min-height:560px;
+  margin:22px auto;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid rgba(170,130,69,.55);
+  border-radius:4px;
+  background:linear-gradient(135deg,#0b0906,#21180e 52%,#0b0906);
+  box-shadow:0 22px 70px rgba(0,0,0,.55);
+}
+#libro .barra-superior {
+  position:relative;
+  flex:0 0 58px;
+  height:58px;
+  display:grid;
+  grid-template-columns:52px 1fr auto;
+  align-items:center;
+  gap:12px;
+  padding:0 22px;
+  background:rgba(7,6,4,.96);
+  border-bottom:1px solid rgba(179,139,77,.3);
+}
+#libro .marca-libro { justify-self:center; margin:0; font-size:12px; letter-spacing:.2em; }
+#libro .acciones-lector { position:static; display:flex; align-items:center; gap:7px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; transform:none; }
+#libro .boton-icono { width:35px;height:35px;font-size:19px; }
+#libro .progreso-lectura { flex:0 0 2px;height:2px; }
+#libro .zona-lectura {
+  flex:1 1 auto;
+  min-height:0;
+  display:grid;
+  place-items:center;
+  padding:22px clamp(18px,4vw,54px) 14px;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(154,116,59,.12),transparent 66%);
+}
+#libro .libro-hoja {
+  width:min(930px,100%);
+  height:100%;
+  min-height:0;
+  max-height:none;
+  padding:clamp(34px,5vh,62px) clamp(42px,7vw,92px) 52px;
+  border:1px solid rgba(150,112,59,.45);
+  border-radius:2px;
+  color:#3f2e1d;
+  background:
+    repeating-linear-gradient(0deg,rgba(100,73,38,.018) 0 1px,transparent 1px 5px),
+    linear-gradient(100deg,#e5d9c0 0%,#f1e8d5 10%,#f3ead8 50%,#e8dcc4 100%);
+  box-shadow:0 15px 38px rgba(0,0,0,.3),inset 0 0 0 7px rgba(255,255,255,.17),inset 0 0 40px rgba(93,66,30,.09);
+}
+#libro .libro-hoja::before {
+  left:25px;top:18px;bottom:18px;width:1px;
+  background:linear-gradient(transparent,rgba(148,109,53,.38) 12%,rgba(148,109,53,.38) 88%,transparent);
+}
+#libro .borde-hoja {
+  inset:13px;
+  border:1px solid rgba(145,105,49,.26);
+}
+#libro .borde-hoja::before,#libro .borde-hoja::after {
+  content:"❧";position:absolute;color:rgba(132,96,46,.58);
+  font:27px/1 'Cormorant Garamond',serif;
+}
+#libro .borde-hoja::before { left:8px;top:6px;transform:rotate(-35deg); }
+#libro .borde-hoja::after { right:8px;bottom:6px;transform:rotate(145deg); }
+#libro .pagina {
+  height:calc(100% - 26px);
+  padding:clamp(12px,2.6vh,28px) clamp(10px,2vw,24px) 36px;
+  scrollbar-color:#a88a5b transparent;
+}
+#libro .reflexion { max-width:730px; padding:8px 0 30px; }
+#libro .reflexion h2 {
+  margin:0 auto 26px;padding:0 0 18px;max-width:720px;
+  color:#3c2a19;border-bottom:1px solid rgba(140,102,51,.4);
+  font:600 clamp(34px,4vw,52px)/1.08 'Cormorant Garamond',serif;
+  text-align:center;text-shadow:none;
+}
+#libro .reflexion p {
+  max-width:710px;margin:0 auto 22px;color:#51402d;
+  font:400 clamp(19px,1.8vw,24px)/1.72 'Cormorant Garamond',serif;
+  text-align:center;
+}
+#libro .portada-capitulo h1 { color:#3c2a19;text-shadow:none; }
+#libro .portada-capitulo p { color:#604a31; }
+#libro .numero-capitulo { color:#92703e; }
+#libro .decoracion { background:#9c7946; }
+#libro .decoracion::after { background:#eee4ce;color:#9c7946; }
+#libro .pie-pagina { bottom:15px;color:#80633a; }
+#libro .pie-ornamento { color:#9c7946; }
+#libro .controles-pagina {
+  flex:0 0 auto;display:flex;justify-content:center;gap:10px;
+  padding:0 18px 8px;
+}
+#libro .boton-navegacion,#libro .boton-secundario {
+  min-width:112px;padding:9px 15px;border:1px solid rgba(186,146,83,.46);
+  border-radius:3px;color:#ddc99f;background:rgba(8,7,5,.72);
+  font-size:9px;letter-spacing:.1em;
+}
+#libro .sorpresa-wrap { flex:0 0 auto;padding:0 12px 12px; }
+#libro .boton-sorpresa {
+  position:relative;display:inline-flex;align-items:center;gap:11px;
+  padding:8px 18px;border:1px solid rgba(186,146,83,.5);
+  border-radius:24px;color:#ddc99f;
+  background:linear-gradient(110deg,rgba(153,112,53,.15),rgba(10,8,5,.82),rgba(153,112,53,.15));
+  box-shadow:0 4px 14px rgba(0,0,0,.2);
+  font:500 9px/1.4 'Montserrat',sans-serif;letter-spacing:.16em;
+  opacity:1;transition:background .3s,border-color .3s,transform .3s;
+}
+#libro .boton-sorpresa span { color:#c4a36a;font-size:12px; }
+#libro .boton-sorpresa:hover { transform:translateY(-1px);border-color:#c8a66c;background:rgba(153,112,53,.24); }
+#libro .boton-sorpresa.azar-activado { animation:destelloSello .85s ease both; }
+@keyframes destelloSello {
+  0%{box-shadow:0 0 0 rgba(196,163,106,0);background:rgba(153,112,53,.08)}
+  45%{box-shadow:0 0 0 5px rgba(196,163,106,.13),0 0 24px rgba(196,163,106,.24);background:rgba(153,112,53,.3)}
+  100%{box-shadow:0 4px 14px rgba(0,0,0,.2);background:linear-gradient(110deg,rgba(153,112,53,.15),rgba(10,8,5,.82),rgba(153,112,53,.15))}
+}
+@media(max-width:700px) {
+  #libro.libro {
+    position:fixed;inset:0;width:100%;height:100svh;min-height:0;
+    margin:0;border:0;border-radius:0;
+  }
+  #libro .barra-superior {
+    flex:0 0 52px;height:52px;
+    grid-template-columns:34px minmax(0,1fr) auto;
+    gap:5px;padding:0 8px;
+  }
+  #libro .marca-libro { font-size:8px;letter-spacing:.1em;white-space:nowrap; }
+  #libro .marca-libro span { display:none; }
+  #libro .acciones-lector { gap:4px; }
+  #libro .boton-icono { width:29px;height:29px;flex:0 0 29px;font-size:16px; }
+  #libro .zona-lectura { padding:8px 7px 6px; }
+  #libro .libro-hoja {
+    width:100%;height:100%;min-height:0;padding:28px 22px 46px;
+  }
+  #libro .libro-hoja::before { left:15px; }
+  #libro .borde-hoja { inset:8px; }
+  #libro .borde-hoja::before,#libro .borde-hoja::after { font-size:21px; }
+  #libro .pagina { height:calc(100% - 22px);padding:14px 7px 30px; }
+  #libro .reflexion { padding:6px 0 20px; }
+  #libro .reflexion h2 { margin-bottom:20px;padding-bottom:14px;font-size:clamp(30px,8vw,40px); }
+  #libro .reflexion p { margin-bottom:17px;font-size:clamp(17px,4.7vw,20px);line-height:1.62; }
+  #libro .pie-pagina { bottom:10px;font-size:11px; }
+  #libro .controles-pagina { gap:6px;padding:0 7px 6px; }
+  #libro .boton-navegacion,#libro .boton-secundario { min-width:0;flex:1;padding:8px 5px;font-size:8px; }
+  #libro .sorpresa-wrap { padding:0 8px max(7px,env(safe-area-inset-bottom)); }
+  #libro .boton-sorpresa { padding:7px 13px;font-size:8px;letter-spacing:.12em; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #libro .boton-sorpresa.azar-activado { animation:none!important; }
+}
