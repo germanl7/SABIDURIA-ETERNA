@@ -1395,6 +1395,127 @@ const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
 const VERSION_CONTENIDO = "9";
+const TITULOS_PAGINAS_VERSION_8 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Dios, fe y oración",
+    "Una nueva oportunidad",
+    "La fe también exige acción",
+    "Oración de agradecimiento",
+    "Confía y deja que Dios actúe",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "Vivir para agradar a Dios",
+    "Salmo 71: una roca de refugio",
+    "No tengas miedo: Dios está contigo",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Una mujer maravillosa",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Una persona con quien hablar sin máscaras",
+    "El poder del silencio",
+    "Aléjate de quien te resta",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "La verdadera clase",
+    "Bondad con límites",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Leer de derecha a izquierda",
+    "Amor y emociones",
+    "Qué hermoso fue enamorarme de ti",
+    "Siempre serás mi persona favorita",
+    "Una historia que elijo creer",
+    "Si no eres el amor de mi vida",
+    "Bonita",
+    "Amarte fue mi castigo",
+    "Como un atardecer y un amanecer",
+    "Las almas que se reconocen",
+    "El amor es paciente y verdadero",
+    "Hermosa ante los ojos de Dios",
+    "El miedo a perder",
+    "El amor que permanece",
+    "La tristeza también tiene su momento",
+    "Cuando el silencio habla",
+    "Un mundo sin tu risa",
+    "Encontrarte antes",
+    "Lo que nunca llegamos a ser",
+    "Decir que me gustas se queda pequeño",
+    "Cómo dejar de pensarte",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "No entregues tu paz",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Agradecer haberlo atravesado",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Crecimiento personal",
+    "Quejarse sin cambiar también es aceptar",
+    "Confía en tu propio proceso",
+    "Habla con tus demonios",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "El amor y el valor de la familia",
+    "Mi mujer fuerte",
+    "Mi madre, mi luz y mi orgullo",
+    "Gracias por tus oraciones, mamita",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "La fuerza que aprendí de mi madre",
+    "Una obra para seguir creciendo",
+    "El camino continúa"
+];
 const TITULOS_PAGINAS_VERSION_7 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -2075,7 +2196,9 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "7"
+        const titulosAnteriores = versionAnterior === "8"
+            ? TITULOS_PAGINAS_VERSION_8
+            : versionAnterior === "7"
             ? TITULOS_PAGINAS_VERSION_7
             : versionAnterior === "6"
             ? TITULOS_PAGINAS_VERSION_6
@@ -2089,9 +2212,14 @@ function migrarDatosGuardados() {
                 ? TITULOS_PAGINAS_VERSION_2
                 : TITULOS_PAGINAS_ANTIGUAS;
 
-        const indicePorTitulo = new Map(
-            paginas.map((item, indice) => [item.titulo, indice])
-        );
+        const indicePorTitulo = new Map();
+        paginas.forEach((item, indice) => {
+            if (item.titulo) indicePorTitulo.set(item.titulo, indice);
+            (item.apartados || []).forEach(apartado => {
+                if (apartado.titulo) indicePorTitulo.set(apartado.titulo, indice);
+            });
+        });
+        indicePorTitulo.set("Salmo 71: una roca de refugio", paginas.findIndex(item => item.titulo === "Salmo 71:1-8"));
 
         const favoritosAntiguos = JSON.parse(localStorage.getItem(CLAVE_FAVORITOS) || "[]");
         if (Array.isArray(favoritosAntiguos)) {
