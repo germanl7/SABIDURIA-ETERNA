@@ -35,10 +35,6 @@ let ultimaReflexionAleatoria = -1;
 
 const paginas = [
 
-    /* ============================
-       APERTURA EDITORIAL
-    ============================= */
-
     {
         tipo: "editorial",
         seccion: "PRESENTACIÓN DE LA OBRA",
@@ -90,19 +86,13 @@ const paginas = [
         `
     },
 
-
-
-    /* ============================
-       PORTADA DEL CAPÍTULO 1
-    ============================= */
-
     {
         tipo: "capitulo",
         numero: "Capítulo I",
-        titulo: "Fe y esperanza",
+        titulo: "Dios, fe y oración",
         descripcion:
-            "Reflexiones sobre los nuevos comienzos, la esperanza y la fuerza para continuar.",
-        frase: "La esperanza no elimina las dificultades; nos recuerda que siempre puede comenzar algo nuevo."
+            "Oraciones, gratitud y reflexiones sobre la fe, la esperanza y la confianza en Dios.",
+        frase: "La fe se fortalece cuando la esperanza se convierte en oración y nuestras acciones reflejan lo que creemos."
     },
 
     {
@@ -117,10 +107,128 @@ const paginas = [
         `
     },
 
+    {
+        tipo: "reflexion",
+        titulo: "La fe también exige acción",
+        texto: "“Reza como si todo dependiera de Dios... Pero actúa como si todo dependiera de ti.” —Anónimo\n\nConfiar no es cruzarse de brazos. Pedir ayuda al cielo no significa abandonar tu tarea en la tierra. Esta frase nos recuerda que fe y acción no son opuestas, sino aliadas.\n\nLa fe te da dirección. La acción, el camino.\n\nEsperar sin moverte es miedo disfrazado de espiritualidad. Moverte sin confiar es ego disfrazado de valentía.\n\nHoy, haz ambas cosas: eleva tu mirada, pero también tus pasos.\n\nDios abrirá las puertas, pero tú debes llamar."
+    },
 
-    /* ============================
-       CAPÍTULO 2
-    ============================= */
+    {
+        tipo: "reflexion",
+        titulo: "Oración de agradecimiento",
+        texto: "Dios mío, gracias por darme más de lo que necesito y protegerme mucho más de lo que merezco. Donde hay fe, hay amor; donde hay amor, hay paz; donde hay paz, está Dios. Y donde está Dios, nada falta.\n\nSeñor, te amo. Amén."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Confía y deja que Dios actúe",
+        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tu único no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una oración por los tiempos que vienen",
+        destacada: true,
+        texto: `
+            Solo le pido a Dios que los tiempos que vengan sean mejores, que me dé la fuerza para cambiar todo lo que me afecte, y que con su magia y amor llene todos mis vacíos.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El Padre nuestro",
+        texto: `
+            Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a tu reino; hágase tu voluntad en la tierra así como en el cielo. Danos el pan de cada día; perdona nuestros pecados, así como nosotros perdonamos a los que nos ofenden; no nos dejes caer en tentación, y líbranos del mal. Amén.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Las puertas que Dios abre",
+        texto: `
+            La puerta que te abriré es mucho más grande que la que se cerró. No te lamentes, no mires atrás con tristeza ni insistas en retener lo que ya terminó. Si la cerré fue porque no sostenía tu propósito ni te llevaría al destino que tengo preparado para ti. Si permití que se terminara fue porque algo infinitamente mayor, más valioso y lleno de bendición viene en camino.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La alegría del arrepentimiento",
+        texto: `
+            Del mismo modo les digo que habrá más alegría en los cielos por un pecador que se arrepiente, que por 99 personas justas que no deben arrepentirse.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Dios transforma nuestro corazón",
+        texto: `
+            Un humano no puede cambiar verdaderamente por sí solo; necesita reconocer que hay alguien más grande que él: Dios, nuestro Creador. Porque podemos tener dinero, inteligencia, fuerza y muchas capacidades, pero si no tenemos a Dios en nuestro corazón, siempre habrá algo que nos hará falta. Dios no nos creó para vivir haciendo daño, guardando rencor, envidiando al prójimo o creyéndonos superiores a los demás. Nos creó para amar, perdonar, ayudar, ser humildes y hacer el bien incluso cuando nadie nos está mirando. Recuerda algo: no se trata de ser perfectos, se trata de reconocer nuestros errores, arrepentirnos y permitir que Dios transforme nuestro corazón. Porque el verdadero cambio no comienza cuando cambia el mundo que nos rodea, sino cuando dejamos que Dios cambie lo que llevamos dentro.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Nunca olvides agradecer a Dios",
+        texto: `
+            Nunca te olvides de Dios en los buenos momentos, porque él estuvo contigo cuando todo parecía caer en pedazos. Recuerda siempre agradecer por lo bueno y también por lo malo. Gracias, Dios.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Oración para comenzar el día",
+        texto: `
+            Gracias, Señor, por permitirme despertar esta mañana y regalarme un nuevo día de vida. Hoy pongo mi vida en tus manos, mis pensamientos, mis pasos y todo lo que hay en mi corazón. Bendíceme, Señor, guíame por tu camino y no permitas que me aparte de ti. Dame fuerzas para enfrentar este día con fe, sabiduría para tomar buenas decisiones, y paz para confiar en que todo lo que venga estará bajo tu cuidado y tu perfecta voluntad.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El Señor es mi pastor",
+        texto: `
+            El Señor es mi pastor, nada me faltará. Él me hace descansar en verdes praderas, me guía hacia arroyos de aguas tranquilas, recobra mis fuerzas y me lleva por el camino de la rectitud, haciendo honor a su nombre. Aunque pase por el valle más oscuro, no temeré peligro alguno, porque él está conmigo.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Vivir para agradar a Dios",
+        texto: `
+            Gálatas 1:10
+            
+            No vivas para agradar al mundo; vive para agradar a Dios.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Salmo 71: una roca de refugio",
+        referencia: "Salmo 71:1-5.",
+        texto: `
+            En ti, SEÑOR, me he refugiado; jamás me dejes quedar en vergüenza. Por tu justicia, rescátame y líbrame; dígnate escucharme, y sálvame. Sé tú mi roca de refugio adonde pueda yo siempre acudir; porque tú eres mi roca, mi fortaleza, del poder de los malvados y violentos. Líbrame, Dios mío, de manos de los impíos, del poder de los malvados y violentos. Tú, SEÑOR, has sido mi esperanza; en ti he confiado desde mi juventud.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "No tengas miedo: Dios está contigo",
+        referencia: "Reflexión inspirada en Isaías 41:10-13.",
+        texto: `
+            No tengas miedo, porque yo estoy contigo.
+            
+            No te desalientes, porque Yo soy tu Dios.
+            
+            Yo te daré fuerzas, te ayudaré y te sostendré con mi mano victoriosa.
+            
+            No importa cuán difícil sea la batalla que estés enfrentando, no estás solo.
+            
+            Yo, prometo estar a tu lado, fortalecerte y sostenerte.
+            
+            Cuando sientas que ya no puedes más, recuerda que mi poder es mayor que cualquier dificultad.
+            
+            Confía en el Señor tu Dios y no tengas miedo.
+        `
+    },
 
     {
         tipo: "capitulo",
@@ -143,8 +251,6 @@ const paginas = [
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "No te destruyas por los demás",
@@ -152,10 +258,6 @@ const paginas = [
             No te destruyas para mantener a los demás enteros. No tengas miedo de perder a alguien que no se siente afortunado de tenerte. Deja de estar siempre disponible para las personas que ni siquiera te dan prioridad. Aprende a dar la misma importancia que recibes. Nunca permitas que las opiniones de otros dominen tu vida. A veces es mejor olvidar lo que sientes y recordar lo que vales.
         `
     },
-
-    /* ============================
-       CAPÍTULO 3
-    ============================= */
 
     {
         tipo: "reflexion",
@@ -206,8 +308,6 @@ const paginas = [
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "No se puede volar junto a quienes te despluman",
@@ -224,9 +324,41 @@ const paginas = [
         `
     },
 
-    /* ============================
-       CAPÍTULO 4
-    ============================= */
+    {
+        tipo: "reflexion",
+        titulo: "Una persona con quien hablar sin máscaras",
+        referencia: "Fiódor Dostoyevski, El idiota, parte III, capítulo VIII; palabras del personaje Aglaya.",
+        texto: `
+            "Quiero hablar de todo con al menos una persona, como hablo conmigo mismo."
+
+            Con esa frase, Dostoievski resumió la conexión que todos buscamos. Queremos al menos una persona con quien hablar sin máscaras: de lo incómodo y lo torpe, de los miedos que nos dan vergüenza nombrar, de las contradicciones que nos atraviesan. No buscamos que nos resuelva nada, solo sentir que nuestros pensamientos no rebotan siempre contra las paredes de nuestra cabeza. Cuando alguien escucha de verdad, con paciencia y sin juicio, la carga se vuelve más ligera y, por un momento, sientes que por fin ya no estás solo dentro de ti.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El poder del silencio",
+        texto: `
+            La persona más peligrosa en una sala no es la que grita,
+            ni la que amenaza. Es la que calla, observa y calcula.
+
+            Quien grita pierde el control. Quien calla lo tiene todo planeado.
+            No temas al que levanta la voz, teme al que observa sin decir
+            una palabra.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Aléjate de quien te resta",
+        texto: `
+            No te acerques a un tonto por ningún lado, porque donde menos
+            lo esperes, te arrastra hacia abajo. La necedad es contagiosa.
+
+            Quien no piensa, no reflexiona y no aprende, no puede ayudarte
+            a crecer. Aléjate de quien no aporta, porque te resta.
+        `
+    },
 
     {
         tipo: "capitulo",
@@ -261,8 +393,6 @@ const paginas = [
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "La riqueza de poder ayudar",
@@ -279,16 +409,17 @@ const paginas = [
         `
     },
 
-
-
-    /* ============================
-       CAPÍTULO 5
-    ============================= */
-
     {
         tipo: "reflexion",
-        titulo: "Quejarse sin cambiar también es aceptar",
-        texto: "“Cuando uno se queja de una situación y no la cambia, la está aceptando.” —Anónimo\n\nQuejarse sin actuar es otra forma de rendirse, pero sin asumirlo.\n\nEs permanecer en un lugar que no te gusta, esperando que algo externo lo transforme por ti. Pero la vida no funciona así.\n\nCada vez que te quejas sin hacer nada, estás diciendo: “esto me duele, pero no tanto como para moverme”.\n\nCambiar duele, pero quedarte también. Solo tú decides cuál es el dolor que quieres cargar.\n\nHoy, pregúntate: ¿Estás dispuesto a seguir aceptando lo que te roba la paz?"
+        titulo: "Bondad con límites",
+        texto: `
+            ¿Eres demasiado bueno? Cuidado. La bondad sin límites se convierte
+            en debilidad, y la debilidad invita a que te aprovechen.
+
+            No seas malo, pero tampoco seas ingenuo. Sé bueno, pero pon límites.
+            Quien todo lo permite, al final pierde todo. La nobleza no significa
+            dejar que te pasen por encima.
+        `
     },
 
     {
@@ -327,8 +458,6 @@ const paginas = [
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "El tiempo es la verdadera riqueza",
@@ -345,10 +474,6 @@ const paginas = [
             A veces el miedo al cambio nos ata a lugares donde ya no somos felices. Creemos que irnos dolerá demasiado, pero nos olvidamos de cuánto nos duele quedarnos. Sí, irte costará: llorarás, dudarás, sentirás el vacío de lo desconocido. Pero creo que hay algo peor que llorar por unos días: llorar todos los días en el mismo sitio, por las mismas razones. Elige el dolor que te mueve, no el que te estanca, porque al final quedarse donde no eres feliz también tiene un precio, y suele ser mucho más alto.
         `
     },
-
-    /* ============================
-       CAPÍTULO 6
-    ============================= */
 
     {
         tipo: "capitulo",
@@ -383,12 +508,14 @@ const paginas = [
         `
     },
 
-
-
-
-    /* ============================
-       CAPÍTULO 7
-    ============================= */
+    {
+        tipo: "capitulo",
+        numero: "Capítulo VII",
+        titulo: "Amor y emociones",
+        descripcion:
+            "Reflexiones sobre el amor, el miedo a perder y la verdadera compañía.",
+        frase: "El amor se comprende mejor en la presencia, el respeto y la compañía sincera."
+    },
 
     {
         tipo: "reflexion",
@@ -399,7 +526,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Siempre serás mi persona favorita",
-        texto: "Siempre serás mi persona favorita, no importa el tiempo, la distancia ni nada, siempre serás tú ✨💖"
+        texto: "Siempre serás mi persona favorita, no importa el tiempo, la distancia ni nada, siempre serás tú "
     },
 
     {
@@ -417,7 +544,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Bonita",
-        texto: "Ella es bonita, no bonita de aquellas que roban portadas, ella es bonita de aquellas que con una sola sonrisa te roban el alma 😍💖🥰"
+        texto: "Ella es bonita, no bonita de aquellas que roban portadas, ella es bonita de aquellas que con una sola sonrisa te roban el alma "
     },
 
     {
@@ -445,20 +572,10 @@ const paginas = [
         texto: "1 Corintios 13, 4-7\n\n4 El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; 5 no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; 6 no se goza de la injusticia, mas se goza de la verdad. 7 Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta."
     },
 
-
     {
         tipo: "reflexion",
         titulo: "Hermosa ante los ojos de Dios",
         texto: "Eres hermosa y pura ante los ojos de Dios, y serás igual de hermosa y pura ante los ojos de aquel joven que Dios preparó para ti, desde antes de la fundación del mundo."
-    },
-
-    {
-        tipo: "capitulo",
-        numero: "Capítulo VII",
-        titulo: "Amor y emociones",
-        descripcion:
-            "Reflexiones sobre el amor, el miedo a perder y la verdadera compañía.",
-        frase: "El amor se comprende mejor en la presencia, el respeto y la compañía sincera."
     },
 
     {
@@ -489,19 +606,6 @@ const paginas = [
         `
     },
 
-
-
-    {
-        tipo: "reflexion",
-        titulo: "Una persona con quien hablar sin máscaras",
-        referencia: "Fiódor Dostoyevski, El idiota, parte III, capítulo VIII; palabras del personaje Aglaya.",
-        texto: `
-            "Quiero hablar de todo con al menos una persona, como hablo conmigo mismo."
-
-            Con esa frase, Dostoievski resumió la conexión que todos buscamos. Queremos al menos una persona con quien hablar sin máscaras: de lo incómodo y lo torpe, de los miedos que nos dan vergüenza nombrar, de las contradicciones que nos atraviesan. No buscamos que nos resuelva nada, solo sentir que nuestros pensamientos no rebotan siempre contra las paredes de nuestra cabeza. Cuando alguien escucha de verdad, con paciencia y sin juicio, la carga se vuelve más ligera y, por un momento, sientes que por fin ya no estás solo dentro de ti.
-        `
-    },
-
     {
         tipo: "reflexion",
         titulo: "La tristeza también tiene su momento",
@@ -514,7 +618,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Cuando el silencio habla",
         texto: `
-            Mi silencio es la peor versión de mi. Porque a mi me encanta habar, Reír, Bromear. Hacer ruido de mil formas y cuando llega el silencio,Es porque algo se rompió dentro de mi. 😔😔
+            Mi silencio es la peor versión de mi. Porque a mi me encanta habar, Reír, Bromear. Hacer ruido de mil formas y cuando llega el silencio,Es porque algo se rompió dentro de mi. 
         `
     },
 
@@ -582,14 +686,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
-
-
-    /* ============================
-       CAPÍTULO 8
-    ============================= */
-
     {
         tipo: "capitulo",
         numero: "Capítulo VIII",
@@ -614,19 +710,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
 
     {
         tipo: "reflexion",
-        titulo: "El poder del silencio",
-        texto: `
-            La persona más peligrosa en una sala no es la que grita,
-            ni la que amenaza. Es la que calla, observa y calcula.
-
-            Quien grita pierde el control. Quien calla lo tiene todo planeado.
-            No temas al que levanta la voz, teme al que observa sin decir
-            una palabra.
-        `
-    },
-
-    {
-        tipo: "reflexion",
         titulo: "No entregues tu paz",
         texto: `
             Si alguien te provoca, recuerda: no te puede ofender quien no te importa.
@@ -635,31 +718,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
             Nadie puede hacerte sentir mal sin tu permiso. Si te enojas,
             es porque le diste poder sobre ti. Mantén la calma:
             la indiferencia es la mejor respuesta.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Bondad con límites",
-        texto: `
-            ¿Eres demasiado bueno? Cuidado. La bondad sin límites se convierte
-            en debilidad, y la debilidad invita a que te aprovechen.
-
-            No seas malo, pero tampoco seas ingenuo. Sé bueno, pero pon límites.
-            Quien todo lo permite, al final pierde todo. La nobleza no significa
-            dejar que te pasen por encima.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Aléjate de quien te resta",
-        texto: `
-            No te acerques a un tonto por ningún lado, porque donde menos
-            lo esperes, te arrastra hacia abajo. La necedad es contagiosa.
-
-            Quien no piensa, no reflexiona y no aprende, no puede ayudarte
-            a crecer. Aléjate de quien no aporta, porque te resta.
         `
     },
 
@@ -692,8 +750,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "Jamás te des por vencido",
@@ -718,8 +774,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "Sigue de pie y actúa",
@@ -727,10 +781,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
             Aunque no vea resultados, siga de pie y actúe. No se rinda y actúe. Nadie le aplaude, siga de pie. Estás cansado: levántese y actúe. Resista y siga de pie, aunque duela, aunque nadie crea en usted. Y si te comienzan a llamar loco, siga solo, sin voltear atrás, porque el que se mueve al final llega más lejos que el que espera señales.
         `
     },
-
-    /* ============================
-       CAPÍTULO 9
-    ============================= */
 
     {
         tipo: "capitulo",
@@ -907,8 +957,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "Sócrates y el valor de pedir ayuda",
@@ -927,14 +975,36 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-    /* ============================
-       CAPÍTULO 10
-    ============================= */
+    {
+        tipo: "reflexion",
+        titulo: "La sabiduría se vive",
+        destacada: true,
+        texto: `
+            No busques fuera lo que solo puedes encontrar dentro.
+
+            La sabiduría no está en acumular frases, sino en vivirlas.
+            Todo lo que necesitas saber ya está en ti.
+
+            Los maestros, los libros, las frases solo te ayudan a recordarlo.
+            Pero la transformación no ocurre al escuchar,
+            ocurre al ponerlo en práctica cada día.
+        `
+    },
 
     {
         tipo: "reflexion",
-        titulo: "Confía en tu propio proceso",
-        texto: "No te compares con nadie. Tu proceso es único, tu momento llegará y todo aquello por lo que estás luchando tendrá sentido. Confía en ti y sigue adelante."
+        titulo: "Nunca dejes de aprender",
+        texto: `
+            La verdadera sabiduría no está en saberlo todo,
+            sino en saber que siempre puedes aprender.
+
+            Cada día es una nueva oportunidad para entender un poco más la vida.
+            Nadie lo sabe todo.
+
+            Quien cree saberlo todo, dejó de aprender.
+            Mantén la humildad: el universo es inmenso,
+            y siempre hay algo nuevo que descubrir.
+        `
     },
 
     {
@@ -992,8 +1062,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
     {
         tipo: "reflexion",
         titulo: "La persistencia y la confianza en uno mismo",
@@ -1027,10 +1095,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
             La obsesión vence absolutamente todo. La gente te dirá que vayas con calma, que todo llega a su tiempo... mentira. Nada llega solo; nada. Las cosas grandes solo le llegan al que las persigue sin descanso. La obsesión no es locura, es enfoque total.
         `
     },
-
-    /* ============================
-       CAPÍTULO 11
-    ============================= */
 
     {
         tipo: "capitulo",
@@ -1071,17 +1135,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-    /* ============================
-       CAPÍTULO 12
-    ============================= */
-
-    {
-        tipo: "reflexion",
-        titulo: "Habla con tus demonios",
-        texto: "“No luches con tus demonios, habla con ellos.” —Anónimo\n\nLos demonios que más temes no vienen a destruirte, vienen a enseñarte.\n\nCada miedo, cada herida, cada sombra interna guarda un mensaje esperando ser escuchado.\n\nSi los ignoras, gritan. Si los atacas, se defienden. Pero si los miras con calma y les preguntas por qué están ahí, algo cambia.\n\nA veces, lo que más te atormenta solo quiere tu atención.\n\nHoy, en vez de huir de eso que te inquieta, siéntate con ello.\n\nEscucha.\n\nPuede que ahí esté tu mayor crecimiento."
-    },
-
     {
         tipo: "capitulo",
         numero: "Capítulo XII",
@@ -1089,6 +1142,24 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         descripcion:
             "Cambiar nuestra mirada, aprender de las caídas y construir carácter.",
         frase: "Crecer es revisar nuestras ideas y permitir que la experiencia nos enseñe."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Quejarse sin cambiar también es aceptar",
+        texto: "“Cuando uno se queja de una situación y no la cambia, la está aceptando.” —Anónimo\n\nQuejarse sin actuar es otra forma de rendirse, pero sin asumirlo.\n\nEs permanecer en un lugar que no te gusta, esperando que algo externo lo transforme por ti. Pero la vida no funciona así.\n\nCada vez que te quejas sin hacer nada, estás diciendo: “esto me duele, pero no tanto como para moverme”.\n\nCambiar duele, pero quedarte también. Solo tú decides cuál es el dolor que quieres cargar.\n\nHoy, pregúntate: ¿Estás dispuesto a seguir aceptando lo que te roba la paz?"
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Confía en tu propio proceso",
+        texto: "No te compares con nadie. Tu proceso es único, tu momento llegará y todo aquello por lo que estás luchando tendrá sentido. Confía en ti y sigue adelante."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Habla con tus demonios",
+        texto: "“No luches con tus demonios, habla con ellos.” —Anónimo\n\nLos demonios que más temes no vienen a destruirte, vienen a enseñarte.\n\nCada miedo, cada herida, cada sombra interna guarda un mensaje esperando ser escuchado.\n\nSi los ignoras, gritan. Si los atacas, se defienden. Pero si los miras con calma y les preguntas por qué están ahí, algo cambia.\n\nA veces, lo que más te atormenta solo quiere tu atención.\n\nHoy, en vez de huir de eso que te inquieta, siéntate con ello.\n\nEscucha.\n\nPuede que ahí esté tu mayor crecimiento."
     },
 
     {
@@ -1136,197 +1207,14 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-    /* ============================
-       CAPÍTULO FINAL
-    ============================= */
-
     {
         tipo: "capitulo",
         numero: "Capítulo XIII",
-        titulo: "Reflexiones finales",
+        titulo: "El amor y el valor de la familia",
         descripcion:
-            "La sabiduría comienza cuando dejamos de escuchar solamente y empezamos a vivir.",
-        frase: "La sabiduría se vuelve real cuando transforma nuestra manera de vivir."
+            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos.",
+        frase: "La familia es una historia compartida que merece cuidado, amor y reconocimiento."
     },
-
-    {
-        tipo: "reflexion",
-        titulo: "La sabiduría se vive",
-        destacada: true,
-        texto: `
-            No busques fuera lo que solo puedes encontrar dentro.
-
-            La sabiduría no está en acumular frases, sino en vivirlas.
-            Todo lo que necesitas saber ya está en ti.
-
-            Los maestros, los libros, las frases solo te ayudan a recordarlo.
-            Pero la transformación no ocurre al escuchar,
-            ocurre al ponerlo en práctica cada día.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Nunca dejes de aprender",
-        texto: `
-            La verdadera sabiduría no está en saberlo todo,
-            sino en saber que siempre puedes aprender.
-
-            Cada día es una nueva oportunidad para entender un poco más la vida.
-            Nadie lo sabe todo.
-
-            Quien cree saberlo todo, dejó de aprender.
-            Mantén la humildad: el universo es inmenso,
-            y siempre hay algo nuevo que descubrir.
-        `
-    },
-
-
-
-    /* ============================
-       CAPÍTULO XIV
-    ============================= */
-
-    {
-        tipo: "reflexion",
-        titulo: "La fe también exige acción",
-        texto: "“Reza como si todo dependiera de Dios... Pero actúa como si todo dependiera de ti.” —Anónimo\n\nConfiar no es cruzarse de brazos. Pedir ayuda al cielo no significa abandonar tu tarea en la tierra. Esta frase nos recuerda que fe y acción no son opuestas, sino aliadas.\n\nLa fe te da dirección. La acción, el camino.\n\nEsperar sin moverte es miedo disfrazado de espiritualidad. Moverte sin confiar es ego disfrazado de valentía.\n\nHoy, haz ambas cosas: eleva tu mirada, pero también tus pasos.\n\nDios abrirá las puertas, pero tú debes llamar."
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Oración de agradecimiento",
-        texto: "Dios mío, gracias por darme más de lo que necesito y protegerme mucho más de lo que merezco. Donde hay fe, hay amor; donde hay amor, hay paz; donde hay paz, está Dios. Y donde está Dios, nada falta.\n\nSeñor, te amo. Amén."
-    },
-
-
-    {
-        tipo: "reflexion",
-        titulo: "Confía y deja que Dios actúe",
-        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tu único no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
-    },
-
-    {
-        tipo: "capitulo",
-        numero: "Capítulo XIV",
-        titulo: "Dios, la fe y el poder de la oración",
-        descripcion:
-            "Oraciones, gratitud y reflexiones sobre la fe, el amor y la transformación del corazón.",
-        frase: "La fe también se expresa en la gratitud, la esperanza y la oración."
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Una oración por los tiempos que vienen",
-        destacada: true,
-        texto: `
-            Solo le pido a Dios que los tiempos que vengan sean mejores, que me dé la fuerza para cambiar todo lo que me afecte, y que con su magia y amor llene todos mis vacíos.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "El Padre nuestro",
-        texto: `
-            Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a tu reino; hágase tu voluntad en la tierra así como en el cielo. Danos el pan de cada día; perdona nuestros pecados, así como nosotros perdonamos a los que nos ofenden; no nos dejes caer en tentación, y líbranos del mal. Amén.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Las puertas que Dios abre",
-        texto: `
-            La puerta que te abriré es mucho más grande que la que se cerró. No te lamentes, no mires atrás con tristeza ni insistas en retener lo que ya terminó. Si la cerré fue porque no sostenía tu propósito ni te llevaría al destino que tengo preparado para ti. Si permití que se terminara fue porque algo infinitamente mayor, más valioso y lleno de bendición viene en camino.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "La alegría del arrepentimiento",
-        texto: `
-            Del mismo modo les digo que habrá más alegría en los cielos por un pecador que se arrepiente, que por 99 personas justas que no deben arrepentirse.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Dios transforma nuestro corazón",
-        texto: `
-            Un humano no puede cambiar verdaderamente por sí solo; necesita reconocer que hay alguien más grande que él: Dios, nuestro Creador. Porque podemos tener dinero, inteligencia, fuerza y muchas capacidades, pero si no tenemos a Dios en nuestro corazón, siempre habrá algo que nos hará falta. Dios no nos creó para vivir haciendo daño, guardando rencor, envidiando al prójimo o creyéndonos superiores a los demás. Nos creó para amar, perdonar, ayudar, ser humildes y hacer el bien incluso cuando nadie nos está mirando. Recuerda algo: no se trata de ser perfectos, se trata de reconocer nuestros errores, arrepentirnos y permitir que Dios transforme nuestro corazón. Porque el verdadero cambio no comienza cuando cambia el mundo que nos rodea, sino cuando dejamos que Dios cambie lo que llevamos dentro.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Nunca olvides agradecer a Dios",
-        texto: `
-            Nunca te olvides de Dios en los buenos momentos, porque él estuvo contigo cuando todo parecía caer en pedazos. Recuerda siempre agradecer por lo bueno y también por lo malo. Gracias, Dios.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Oración para comenzar el día",
-        texto: `
-            Gracias, Señor, por permitirme despertar esta mañana y regalarme un nuevo día de vida. Hoy pongo mi vida en tus manos, mis pensamientos, mis pasos y todo lo que hay en mi corazón. Bendíceme, Señor, guíame por tu camino y no permitas que me aparte de ti. Dame fuerzas para enfrentar este día con fe, sabiduría para tomar buenas decisiones, y paz para confiar en que todo lo que venga estará bajo tu cuidado y tu perfecta voluntad.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "El Señor es mi pastor",
-        texto: `
-            El Señor es mi pastor, nada me faltará. Él me hace descansar en verdes praderas, me guía hacia arroyos de aguas tranquilas, recobra mis fuerzas y me lleva por el camino de la rectitud, haciendo honor a su nombre. Aunque pase por el valle más oscuro, no temeré peligro alguno, porque él está conmigo.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Vivir para agradar a Dios",
-        texto: `
-            Gálatas 1:10
-            
-            No vivas para agradar al mundo; vive para agradar a Dios.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Salmo 71: una roca de refugio",
-        referencia: "Salmo 71:1-5.",
-        texto: `
-            En ti, SEÑOR, me he refugiado; jamás me dejes quedar en vergüenza. Por tu justicia, rescátame y líbrame; dígnate escucharme, y sálvame. Sé tú mi roca de refugio adonde pueda yo siempre acudir; porque tú eres mi roca, mi fortaleza, del poder de los malvados y violentos. Líbrame, Dios mío, de manos de los impíos, del poder de los malvados y violentos. Tú, SEÑOR, has sido mi esperanza; en ti he confiado desde mi juventud.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "No tengas miedo: Dios está contigo",
-        referencia: "Reflexión inspirada en Isaías 41:10-13.",
-        texto: `
-            No tengas miedo, porque yo estoy contigo.
-            
-            No te desalientes, porque Yo soy tu Dios.
-            
-            Yo te daré fuerzas, te ayudaré y te sostendré con mi mano victoriosa.
-            
-            No importa cuán difícil sea la batalla que estés enfrentando, no estás solo.
-            
-            Yo, prometo estar a tu lado, fortalecerte y sostenerte.
-            
-            Cuando sientas que ya no puedes más, recuerda que mi poder es mayor que cualquier dificultad.
-            
-            Confía en el Señor tu Dios y no tengas miedo.
-        `
-    },
-
-
-
-
-    /* ============================
-       CAPÍTULO XV
-    ============================= */
 
     {
         tipo: "reflexion",
@@ -1337,22 +1225,13 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     {
         tipo: "reflexion",
         titulo: "Mi madre, mi luz y mi orgullo",
-        texto: "Mamita, tú eres mi luz en la oscuridad, mi orgullo, mi todo. Te amo más que a mi vida, mamá. ❤️🥺🌷"
+        texto: "Mamita, tú eres mi luz en la oscuridad, mi orgullo, mi todo. Te amo más que a mi vida, mamá. "
     },
 
     {
         tipo: "reflexion",
         titulo: "Gracias por tus oraciones, mamita",
         texto: "Gracias, mamita, por tus oraciones, por tu amor y por siempre pedirle a Dios por mí. Tenerte en mi vida es mi mayor bendición. Te amo mucho."
-    },
-
-    {
-        tipo: "capitulo",
-        numero: "Capítulo XV",
-        titulo: "El amor y el valor de la familia",
-        descripcion:
-            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos.",
-        frase: "La familia es una historia compartida que merece cuidado, amor y reconocimiento."
     },
 
     {
@@ -1396,9 +1275,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-
-
-
     {
         tipo: "editorial",
         seccion: "SOBRE ESTA OBRA",
@@ -1411,10 +1287,6 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
             Gracias por dedicar parte de tu tiempo a recorrer estas páginas. La lectura termina, pero la reflexión continúa en cada decisión, en cada acto de bondad y en cada paso que damos.
         `
     },
-
-    /* ============================
-       FIN
-    ============================= */
 
     {
         tipo: "final",
@@ -1456,7 +1328,7 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
 
             Esta obra permanece abierta al aprendizaje y al crecimiento. Cada nueva lectura puede abrir una nueva manera de comprender.
         `
-    },
+    }
 
 ];
 
@@ -1472,7 +1344,131 @@ const CLAVE_LECTURA_TITULO = "sabiduriaEterna_ultimaPaginaTitulo";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "7";
+const VERSION_CONTENIDO = "8";
+const TITULOS_PAGINAS_VERSION_7 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Fe y esperanza",
+    "Una nueva oportunidad",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Una mujer maravillosa",
+    "Relaciones y entorno",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "La verdadera clase",
+    "Quejarse sin cambiar también es aceptar",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Leer de derecha a izquierda",
+    "Qué hermoso fue enamorarme de ti",
+    "Siempre serás mi persona favorita",
+    "Una historia que elijo creer",
+    "Si no eres el amor de mi vida",
+    "Bonita",
+    "Amarte fue mi castigo",
+    "Como un atardecer y un amanecer",
+    "Las almas que se reconocen",
+    "El amor es paciente y verdadero",
+    "Hermosa ante los ojos de Dios",
+    "Amor y emociones",
+    "El miedo a perder",
+    "El amor que permanece",
+    "Una persona con quien hablar sin máscaras",
+    "La tristeza también tiene su momento",
+    "Cuando el silencio habla",
+    "Un mundo sin tu risa",
+    "Encontrarte antes",
+    "Lo que nunca llegamos a ser",
+    "Decir que me gustas se queda pequeño",
+    "Cómo dejar de pensarte",
+    "Fortaleza y resiliencia",
+    "Cuida lo que tendrás mañana",
+    "El poder del silencio",
+    "No entregues tu paz",
+    "Bondad con límites",
+    "Aléjate de quien te resta",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Agradecer haberlo atravesado",
+    "Sigue de pie y actúa",
+    "Sabiduría de los filósofos",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "Confía en tu propio proceso",
+    "Disciplina y éxito",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "Habla con tus demonios",
+    "Crecimiento personal",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "Reflexiones finales",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "La fe también exige acción",
+    "Oración de agradecimiento",
+    "Confía y deja que Dios actúe",
+    "Dios, la fe y el poder de la oración",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "Vivir para agradar a Dios",
+    "Salmo 71: una roca de refugio",
+    "No tengas miedo: Dios está contigo",
+    "Mi mujer fuerte",
+    "Mi madre, mi luz y mi orgullo",
+    "Gracias por tus oraciones, mamita",
+    "El amor y el valor de la familia",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "La fuerza que aprendí de mi madre",
+    "Una obra para seguir creciendo",
+    "El camino continúa",
+    "Créditos de la obra"
+];
 const TITULOS_PAGINAS_VERSION_6 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -2029,7 +2025,9 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "6"
+        const titulosAnteriores = versionAnterior === "7"
+            ? TITULOS_PAGINAS_VERSION_7
+            : versionAnterior === "6"
             ? TITULOS_PAGINAS_VERSION_6
             : versionAnterior === "5"
             ? TITULOS_PAGINAS_VERSION_5
