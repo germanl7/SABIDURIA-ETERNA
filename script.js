@@ -3313,7 +3313,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible ahora. Puedes elegir otra de la colección.";
     });
     establecerPista(pistaActual);
-    actualizarEstadoMusica("Colección musical lista: seis melodías y dos sesiones instrumentales completas.");
+    actualizarEstadoMusica("Colección musical lista: cuatro selecciones, incluidas tus dos sesiones instrumentales completas.");
 
     function ajustarMusicaParaNarracion(activa) {
         narracionActiva = activa;
