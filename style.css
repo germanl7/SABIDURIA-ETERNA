@@ -2234,3 +2234,27 @@ body,
   #libro .pagina.revelacion-azar,#libro .boton-sorpresa.activo { animation:none!important; }
   #libro .boton-sorpresa::before { transition:none; }
 }
+
+
+/* Los accesos quedan fuera del área de lectura, en un pequeño dock flotante. */
+@media (min-width:701px) {
+  #libro .acciones-lector {
+    position:fixed;
+    top:auto;right:24px;bottom:22px;
+    z-index:40;
+    padding:8px 11px;
+    border:1px solid rgba(174,133,69,.34);
+    border-radius:40px;
+    background:rgba(10,8,5,.94);
+    box-shadow:0 8px 26px rgba(0,0,0,.38);
+  }
+}
+@media (max-width:700px) {
+  #libro .acciones-lector {
+    left:auto;right:10px;bottom:max(10px,env(safe-area-inset-bottom));
+    transform:none;
+    padding:6px 8px;
+    gap:5px;
+  }
+  #libro .boton-icono { width:31px;height:31px;font-size:17px; }
+}
