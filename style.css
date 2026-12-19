@@ -1977,3 +1977,260 @@ body,
 .boton-notificaciones[aria-pressed="true"] {
   color: #e3c98f;
 }
+
+
+/* =========================================================
+   NUEVA EDICIÓN EDITORIAL · SABIDURÍA ETERNA
+   Lectura cálida, ornamentación lateral y controles discretos.
+========================================================= */
+#libro.libro {
+  --paper:#eee4ce;
+  --paper-shadow:#d9c9a8;
+  --ink-deep:#392817;
+  --ink-soft:#654d34;
+  --gold-muted:#a17a3d;
+  position:relative;
+  width:min(1440px,100%);
+  height:min(1040px,calc(100svh - 28px));
+  min-height:600px;
+  border:1px solid rgba(174,133,69,.62);
+  border-radius:5px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(178,132,61,.16),transparent 45%),
+    linear-gradient(135deg,#100d08 0%,#21180e 48%,#0c0906 100%);
+  box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 0 0 5px rgba(181,139,72,.07);
+}
+#libro .barra-superior {
+  height:58px;
+  flex-basis:58px;
+  padding:0 clamp(14px,3vw,42px);
+  border-bottom:1px solid rgba(192,151,83,.27);
+  background:linear-gradient(90deg,rgba(7,6,4,.96),rgba(28,20,11,.96),rgba(7,6,4,.96));
+}
+#libro .marca-libro {
+  font-size:12px;
+  letter-spacing:.25em;
+  text-align:center;
+}
+#libro .marca-libro span { color:#b28a4e; }
+#libro .acciones-lector { gap:8px; }
+#libro .boton-icono {
+  width:36px;height:36px;
+  border-color:rgba(191,151,87,.42);
+  color:#d9bd85;
+  background:rgba(181,139,72,.07);
+  font-size:20px;
+}
+#libro .boton-icono:hover {
+  color:#171008;background:#c5a66b;border-color:#d8bd89;
+}
+#libro .progreso-lectura { height:2px; background:rgba(188,148,83,.12); }
+#libro .progreso-lectura span { background:linear-gradient(90deg,#80602f,#d2b277); }
+#libro .zona-lectura {
+  padding:clamp(12px,2.4vh,26px) clamp(12px,3.2vw,48px);
+}
+#libro .libro-hoja {
+  position:relative;
+  width:min(1040px,100%);
+  max-width:1040px;
+  height:100%;
+  max-height:900px;
+  min-height:0;
+  padding:clamp(38px,6vh,76px) clamp(42px,8vw,112px) 54px;
+  color:var(--ink-deep);
+  border:1px solid rgba(145,107,53,.45);
+  border-radius:2px;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(255,252,239,.56),transparent 72%),
+    repeating-linear-gradient(0deg,rgba(109,82,43,.018) 0 1px,transparent 1px 4px),
+    linear-gradient(105deg,#e4d7bb 0%,#f3ead7 9%,#f1e8d5 50%,#e7dbc1 100%);
+  box-shadow:0 20px 50px rgba(0,0,0,.38),inset 0 0 0 7px rgba(255,255,255,.18),inset 0 0 45px rgba(104,75,34,.10);
+}
+#libro .libro-hoja::before {
+  left:24px;top:20px;bottom:20px;width:1px;
+  background:linear-gradient(transparent,rgba(153,112,53,.38) 12%,rgba(153,112,53,.38) 88%,transparent);
+}
+#libro .borde-hoja {
+  inset:14px;
+  border:1px solid rgba(154,116,60,.25);
+  pointer-events:none;
+}
+#libro .borde-hoja::before,
+#libro .borde-hoja::after {
+  content:"❧";
+  position:absolute;
+  color:rgba(139,101,48,.62);
+  font:30px/1 'Cormorant Garamond',serif;
+}
+#libro .borde-hoja::before { left:8px;top:5px;transform:rotate(-35deg); }
+#libro .borde-hoja::after { right:8px;bottom:5px;transform:rotate(145deg); }
+#libro .pagina {
+  height:calc(100% - 28px);
+  padding:clamp(14px,3vh,34px) clamp(12px,2vw,26px) 38px;
+  scrollbar-color:#a98a59 transparent;
+}
+#libro .reflexion { max-width:760px;padding:12px 0 34px; }
+#libro .reflexion h2 {
+  max-width:720px;
+  margin:0 auto 30px;
+  padding:0 0 22px;
+  color:#3e2c1b;
+  border-bottom:1px solid rgba(139,102,53,.42);
+  font:600 clamp(34px,4.2vw,56px)/1.08 'Cormorant Garamond',serif;
+  letter-spacing:.005em;
+  text-shadow:0 1px rgba(255,255,255,.45);
+}
+#libro .reflexion p {
+  max-width:720px;
+  margin:0 auto 24px;
+  color:#51402d;
+  font:400 clamp(19px,1.85vw,25px)/1.78 'Cormorant Garamond',serif;
+  text-align:center;
+}
+#libro .portada-capitulo h1 { color:#3b2a19;text-shadow:none; }
+#libro .portada-capitulo p { color:#604a31; }
+#libro .numero-capitulo { color:#96713c; }
+#libro .decoracion { background:#a17a43; }
+#libro .decoracion::after { background:#eee4ce;color:#a17a43; }
+#libro .pie-pagina {
+  bottom:17px;
+  color:#80633a;
+  font:14px 'Cormorant Garamond',serif;
+}
+#libro .pie-ornamento { color:#a17a43; }
+#libro .controles-pagina {
+  gap:10px;
+  padding:0 18px 10px;
+}
+#libro .boton-navegacion,
+#libro .boton-secundario {
+  min-width:116px;
+  padding:10px 15px;
+  border:1px solid rgba(190,151,88,.46);
+  border-radius:3px;
+  color:#d9c49a;
+  background:rgba(10,8,5,.48);
+  font-size:9px;
+  letter-spacing:.12em;
+}
+#libro .boton-navegacion:hover:not(:disabled),
+#libro .boton-secundario:hover {
+  color:#171008;background:#c5a66b;border-color:#d8bd89;
+}
+#libro .sorpresa-wrap { padding:0 12px max(10px,env(safe-area-inset-bottom)); }
+#libro .boton-sorpresa {
+  position:relative;
+  overflow:hidden;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:9px 18px 10px;
+  border:1px solid rgba(184,143,77,.52);
+  border-radius:30px;
+  color:#d9bd85;
+  background:linear-gradient(120deg,rgba(160,119,57,.10),rgba(15,11,7,.82),rgba(160,119,57,.10));
+  box-shadow:0 5px 22px rgba(0,0,0,.22),inset 0 0 16px rgba(184,143,77,.08);
+  font:500 9px/1.4 'Montserrat',sans-serif;
+  letter-spacing:.19em;
+  opacity:1;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+#libro .boton-sorpresa::before {
+  content:"";
+  position:absolute;top:-50%;left:-70%;width:42%;height:200%;
+  transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(237,213,160,.22),transparent);
+  transition:left .75s ease;
+}
+#libro .boton-sorpresa:hover::before { left:130%; }
+#libro .boton-sorpresa:hover {
+  transform:translateY(-2px);
+  border-color:rgba(219,185,122,.9);
+  box-shadow:0 8px 26px rgba(0,0,0,.3),0 0 18px rgba(184,143,77,.12);
+}
+#libro .boton-sorpresa span { color:#c5a66b;font-size:12px; }
+#libro .boton-sorpresa.activo { animation:azarPulso .75s ease; }
+#libro .pagina.revelacion-azar { animation:revelarPensamiento .95s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes azarPulso {
+  0%{transform:scale(1);filter:brightness(1)}
+  35%{transform:scale(1.055);filter:brightness(1.25)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+@keyframes revelarPensamiento {
+  0%{opacity:.12;filter:blur(5px);transform:translateY(16px) scale(.99)}
+  55%{opacity:1;filter:blur(0);transform:translateY(-3px) scale(1.005)}
+  100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+@media (min-width:701px) {
+  #libro .acciones-lector {
+    position:absolute;
+    right:clamp(18px,3vw,42px);
+    top:calc(100% + 14px);
+    z-index:8;
+    display:flex;
+    padding:8px 11px;
+    border:1px solid rgba(174,133,69,.28);
+    border-radius:40px;
+    background:rgba(10,8,5,.94);
+    box-shadow:0 8px 26px rgba(0,0,0,.34);
+  }
+  #libro .marca-libro { margin:auto; }
+  #libro .zona-lectura { padding-top:20px; }
+}
+@media (max-width:700px) {
+  #libro.libro {
+    width:100%;height:100svh;min-height:0;
+    border:0;border-radius:0;
+  }
+  #libro .barra-superior {
+    height:54px;flex-basis:54px;
+    padding:0 10px;
+  }
+  #libro .marca-libro { font-size:9px;letter-spacing:.12em; }
+  #libro .marca-libro span { display:none; }
+  #libro .boton-menu { width:34px;height:34px; }
+  #libro .acciones-lector {
+    position:fixed;
+    z-index:12;
+    left:50%;right:auto;top:auto;bottom:max(12px,env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    display:flex;gap:7px;
+    padding:7px 10px;
+    border:1px solid rgba(174,133,69,.34);
+    border-radius:30px;
+    background:rgba(12,9,6,.94);
+    box-shadow:0 7px 24px rgba(0,0,0,.36);
+  }
+  #libro .boton-icono { width:34px;height:34px;font-size:18px; }
+  #libro .zona-lectura { padding:9px 8px 5px; }
+  #libro .libro-hoja {
+    width:100%;height:100%;min-height:0;
+    padding:34px 24px 48px;
+  }
+  #libro .libro-hoja::before { left:16px; }
+  #libro .borde-hoja { inset:9px; }
+  #libro .pagina { padding:clamp(16px,4vh,38px) 8px 24px;height:calc(100% - 25px); }
+  #libro .reflexion { padding:8px 0 24px; }
+  #libro .reflexion h2 {
+    margin-bottom:22px;padding-bottom:16px;
+    font-size:clamp(31px,8.5vw,43px);
+    line-height:1.05;
+  }
+  #libro .reflexion p {
+    margin-bottom:19px;
+    font-size:clamp(18px,5vw,21px);
+    line-height:1.68;
+  }
+  #libro .pie-pagina { bottom:12px;font-size:12px; }
+  #libro .controles-pagina { padding:0 8px 7px;gap:7px; }
+  #libro .boton-navegacion,#libro .boton-secundario {
+    min-width:0;flex:1;padding:9px 7px;font-size:8px;
+  }
+  #libro .sorpresa-wrap { padding:0 8px 8px; }
+  #libro .boton-sorpresa { padding:7px 13px;font-size:8px;letter-spacing:.13em; }
+  #libro .acciones-lector { bottom:max(12px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #libro .pagina.revelacion-azar,#libro .boton-sorpresa.activo { animation:none!important; }
+  #libro .boton-sorpresa::before { transition:none; }
+}
