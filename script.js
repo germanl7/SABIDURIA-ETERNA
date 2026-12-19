@@ -2638,7 +2638,14 @@ if (botonSorprendeme) {
 
         const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
         ultimaReflexionAleatoria = elegida;
+        botonSorprendeme.classList.add("activo");
         cambiarPagina(elegida, elegida > paginaActual ? "adelante" : "atras");
+        window.setTimeout(() => {
+            const paginaVisual = document.getElementById("pagina");
+            if (paginaVisual) paginaVisual.classList.add("revelacion-azar");
+            botonSorprendeme.classList.remove("activo");
+            window.setTimeout(() => paginaVisual?.classList.remove("revelacion-azar"), 1050);
+        }, 80);
     });
 }
 
