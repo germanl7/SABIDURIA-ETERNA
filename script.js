@@ -3152,16 +3152,20 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
     const probarVoz = document.getElementById("probarVoz");
     if (!botonPanel || !panel || !audio) return;
 
+    const baseMusica = "https://germanl7.github.io/SABIDURIA-ETERNA/";
     const pistas = [
         { titulo: "Morning · Guitarra clásica, arpa y flautas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3", autor: "Morning — Kevin MacLeod" },
         { titulo: "When The Wind Blows · Guitarra y ambiente sereno", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/When%20The%20Wind%20Blows.mp3", autor: "When The Wind Blows — Kevin MacLeod" },
         { titulo: "Ever Mindful · Cuerdas suaves y flautas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ever%20Mindful.mp3", autor: "Ever Mindful — Kevin MacLeod" },
         { titulo: "Ethereal Relaxation · Percusión suave y cuerdas", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ethereal%20Relaxation.mp3", autor: "Ethereal Relaxation — Kevin MacLeod" },
         { titulo: "Organic Meditations Three · Piano y cuerdas ambientales", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Organic%20Meditations%20Three.mp3", autor: "Organic Meditations Three — Kevin MacLeod" },
-        { titulo: "Evening · Guitarra, cello y oboe", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3", autor: "Evening — Kevin MacLeod" }
+        { titulo: "Evening · Guitarra, cello y oboe", src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Evening.mp3", autor: "Evening — Kevin MacLeod" },
+        { titulo: "Lectura serena · Música instrumental (1)", partes: ["Musica_1_Parte_01.m4a", "Musica_1_Parte_02.m4a", "Musica_1_Parte_03.m4a", "Musica_1_Parte_04.m4a"].map(nombre => baseMusica + nombre) },
+        { titulo: "Lectura serena · Música instrumental (2)", partes: ["Musica_2_Parte_01.m4a", "Musica_2_Parte_02.m4a", "Musica_2_Parte_03.m4a", "Musica_2_Parte_04.m4a", "Musica_2_Parte_05.m4a", "Musica_2_Parte_06.m4a", "Musica_2_Parte_07.m4a", "Musica_2_Parte_08.m4a", "Musica_2_Parte_09.m4a", "Musica_2_Parte_10.m4a", "Musica_2_Parte_11.m4a", "Musica_2_Parte_12.m4a"].map(nombre => baseMusica + nombre) }
     ];
 
     let pistaActual = 0;
+    let partePistaActual = 0;
     let vozSeleccionada = null;
     let lecturaContinua = false;
     let utteranceActual = null;
@@ -3221,7 +3225,9 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
 
     function establecerPista(indice) {
         pistaActual = (indice + pistas.length) % pistas.length;
-        audio.src = pistas[pistaActual].src;
+        partePistaActual = 0;
+        const pista = pistas[pistaActual];
+        audio.src = pista.partes ? pista.partes[0] : pista.src;
         audio.load();
         if (selectorMusica) selectorMusica.value = String(pistaActual);
         try { localStorage.setItem("sabiduriaEterna_pistaMusica", String(pistaActual)); } catch (error) {}
@@ -3295,12 +3301,23 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
             try { localStorage.setItem("sabiduriaEterna_volumenMusica", String(volumenBase)); } catch (error) {}
         });
     }
-    audio.addEventListener("ended", () => cambiarPista(pistaActual + 1, true));
+    audio.addEventListener("ended", () => {
+        const pista = pistas[pistaActual];
+        if (pista.partes && partePistaActual + 1 < pista.partes.length) {
+            partePistaActual++;
+            audio.src = pista.partes[partePistaActual];
+            audio.load();
+            audio.play().then(() => atenuarMusica(volumenObjetivo(), 500)).catch(() => actualizarEstadoMusica("Toca reproducir para continuar esta música."));
+            actualizarEstadoMusica("Continuando: " + pista.titulo + " · parte " + (partePistaActual + 1));
+        } else {
+            cambiarPista(pistaActual + 1, true);
+        }
+    });
     audio.addEventListener("error", () => {
         if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible ahora. Puedes elegir otra de la colección.";
     });
     establecerPista(pistaActual);
-    actualizarEstadoMusica("Seis melodías elegidas para acompañar la lectura, sin prisa.");
+    actualizarEstadoMusica("Colección musical lista: seis melodías y dos sesiones instrumentales largas.");
 
     function ajustarMusicaParaNarracion(activa) {
         narracionActiva = activa;
