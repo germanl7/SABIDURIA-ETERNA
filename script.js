@@ -2279,7 +2279,10 @@ function recuperarUltimaLectura() {
         const referencia = JSON.parse(localStorage.getItem(CLAVE_LECTURA_TITULO) || "null");
         if (referencia && typeof referencia.titulo === "string") {
             const indice = paginas.findIndex(item =>
-                item.tipo === referencia.tipo && item.titulo === referencia.titulo
+                item.tipo === referencia.tipo && (
+                    item.titulo === referencia.titulo ||
+                    (item.apartados || []).some(apartado => apartado.titulo === referencia.titulo)
+                )
             );
             if (indice >= 0) return indice;
         }
