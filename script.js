@@ -122,7 +122,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Confía y deja que Dios actúe",
-        texto: "Éxodo 14:14\n\nNo te desesperes ni cargues con un peso que tu único no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
+        texto: "ÉXODO 14:14\n\n“Jehová peleará por vosotros, y vosotros estaréis tranquilos.”\n\nNo te desesperes, no cargues con un peso que tú solo no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
     },
 
     {
