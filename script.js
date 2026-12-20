@@ -2672,105 +2672,69 @@ if (botonSorprendeme) {
 
 
 /* =====================================================
-   NOTIFICACIONES DIARIAS · ONESIGNAL
+   NOTIFICACIONES DIARIAS · SUPABASE WEB PUSH
 ===================================================== */
 if (botonNotificaciones) {
-    let instanciaOneSignal = null;
-
-    const suscripcionPush = () => instanciaOneSignal?.User?.PushSubscription;
-
-    // Solo se considera activa cuando OneSignal confirma opt-in, ID y token Web Push.
-    const pushConfirmado = (suscripcion) =>
-        suscripcion?.optedIn === true &&
-        Boolean(suscripcion?.id) &&
-        Boolean(suscripcion?.token);
-
-    const actualizarBotonNotificaciones = () => {
-        const suscripcion = suscripcionPush();
-        const activadas = pushConfirmado(suscripcion);
-        botonNotificaciones.textContent = activadas ? "✓" : "♢";
-        botonNotificaciones.setAttribute("aria-pressed", String(activadas));
-        botonNotificaciones.title = activadas
-            ? "Notificaciones diarias activadas"
-            : "Activar reflexión diaria";
-        botonNotificaciones.setAttribute(
-            "aria-label",
-            activadas ? "Notificaciones diarias activadas" : "Activar notificaciones diarias"
-        );
+    const PUSH_API = "https://wrajswxpgfqogwzqbhra.supabase.co/functions/v1/sabiduria-push";
+    const convertirClaveVapid = (clave) => {
+        const normalizada = clave.replace(/-/g, "+").replace(/_/g, "/");
+        const binaria = atob(normalizada + "=".repeat((4 - normalizada.length % 4) % 4));
+        return Uint8Array.from(binaria, caracter => caracter.charCodeAt(0));
+    };
+    const actualizarEstadoPush = (activa, titulo) => {
+        botonNotificaciones.textContent = activa ? "✓" : "♢";
+        botonNotificaciones.setAttribute("aria-pressed", String(activa));
+        botonNotificaciones.title = titulo || (activa ? "Notificaciones diarias activadas" : "Activar reflexión diaria");
+        botonNotificaciones.setAttribute("aria-label", activa ? "Notificaciones diarias activadas" : "Activar notificaciones diarias");
     };
 
-    // Espera a que OneSignal confirme la suscripción y entregue su identificador.
-    const esperarSuscripcionRegistrada = async (limiteMs = 12000) => {
-        const inicio = Date.now();
-        while (Date.now() - inicio < limiteMs) {
-            const suscripcion = suscripcionPush();
-            if (pushConfirmado(suscripcion)) return suscripcion;
-            await new Promise(resolve => setTimeout(resolve, 300));
+    const comprobarPush = async () => {
+        try {
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return actualizarEstadoPush(false, "Este navegador no admite notificaciones push.");
+            const registro = await navigator.serviceWorker.getRegistration("./");
+            const suscripcion = registro ? await registro.pushManager.getSubscription() : null;
+            if (suscripcion) {
+                const respuesta = await fetch(PUSH_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "subscribe", subscription: suscripcion.toJSON() }) });
+                if (respuesta.ok) return actualizarEstadoPush(true, "Notificaciones diarias activadas");
+            }
+            actualizarEstadoPush(false);
+        } catch (error) {
+            actualizarEstadoPush(false, "No se pudo comprobar la suscripción push.");
+            console.warn("[Sabiduría Eterna] Estado Web Push:", error);
         }
-        return null;
     };
 
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push((OneSignal) => {
-        instanciaOneSignal = OneSignal;
-        OneSignal.User?.PushSubscription?.addEventListener?.(
-            "change",
-            actualizarBotonNotificaciones
-        );
-        actualizarBotonNotificaciones();
-    });
+    comprobarPush();
 
     botonNotificaciones.addEventListener("click", async () => {
         const textoOriginal = botonNotificaciones.textContent;
         botonNotificaciones.disabled = true;
         botonNotificaciones.textContent = "…";
-
         try {
-            if (!instanciaOneSignal) {
-                throw new Error("OneSignal todavía no termina de cargar. Recarga la página e inténtalo otra vez.");
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) throw new Error("Este navegador no admite notificaciones web push.");
+            if (!("Notification" in window)) throw new Error("Las notificaciones no están disponibles en este navegador.");
+            if (Notification.permission === "denied") throw new Error("Las notificaciones están bloqueadas en los ajustes del navegador.");
+            const permiso = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+            if (permiso !== "granted") throw new Error("No se concedió el permiso para las notificaciones.");
+            const registro = await navigator.serviceWorker.ready;
+            let suscripcion = await registro.pushManager.getSubscription();
+            if (!suscripcion) {
+                const claveRespuesta = await fetch(PUSH_API + "?action=public-key", { cache: "no-store" });
+                if (!claveRespuesta.ok) throw new Error("No se pudo preparar el servicio de notificaciones.");
+                const { publicKey } = await claveRespuesta.json();
+                if (!publicKey) throw new Error("El servidor no entregó la clave pública de notificaciones.");
+                suscripcion = await registro.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: convertirClaveVapid(publicKey) });
             }
-
-            const suscripcion = suscripcionPush();
-            if (pushConfirmado(suscripcion)) {
-                actualizarBotonNotificaciones();
-                botonNotificaciones.title = "Ya recibes las notificaciones diarias";
-                return;
-            }
-
-            const permiso = instanciaOneSignal.Notifications?.permissionNative;
-            if (permiso === "denied") {
-                throw new Error("El navegador tiene bloqueados los avisos de este sitio. Permítelos desde los ajustes del sitio.");
-            }
-
-            // Si el navegador aún no dio permiso, muestra primero el aviso de OneSignal.
-            if (permiso !== "granted") {
-                await instanciaOneSignal.Slidedown.promptPush();
-            }
-
-            // Con permiso concedido, solicita explícitamente a OneSignal crear/activar
-            // la suscripción de este navegador (incluye los casos de permiso ya concedido).
-            if (instanciaOneSignal.Notifications?.permissionNative !== "granted") {
-                throw new Error("No se concedió el permiso de notificaciones. Puedes intentarlo de nuevo cuando quieras.");
-            }
-
-            await suscripcionPush().optIn();
-            const registrada = await esperarSuscripcionRegistrada();
-            if (!registrada) {
-                throw new Error("El permiso está concedido, pero OneSignal todavía no registró este dispositivo. Revisa la conexión y vuelve a intentarlo.");
-            }
-
-            actualizarBotonNotificaciones();
-            botonNotificaciones.title = "Notificaciones diarias activadas";
+            const respuesta = await fetch(PUSH_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "subscribe", subscription: suscripcion.toJSON() }) });
+            const resultado = await respuesta.json().catch(() => ({}));
+            if (!respuesta.ok || !resultado.subscribed) throw new Error(resultado.error || "No se pudo registrar este dispositivo.");
+            actualizarEstadoPush(true, "Notificaciones diarias activadas");
         } catch (error) {
-            actualizarBotonNotificaciones();
-            botonNotificaciones.textContent = "!";
-            botonNotificaciones.title = error?.message || "No se pudo registrar este dispositivo.";
-            console.error("[Sabiduría Eterna] Error al activar notificaciones:", error);
+            actualizarEstadoPush(false, error?.message || "No se pudo activar la reflexión diaria.");
+            console.error("[Sabiduría Eterna] Error al activar Web Push:", error);
         } finally {
             botonNotificaciones.disabled = false;
-            if (botonNotificaciones.textContent === "…") {
-                botonNotificaciones.textContent = textoOriginal;
-            }
+            if (botonNotificaciones.textContent === "…") botonNotificaciones.textContent = textoOriginal;
         }
     });
 }
