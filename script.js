@@ -3269,7 +3269,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         try {
             await audio.play();
             atenuarMusica(volumenObjetivo(), 900);
-            actualizarEstadoMusica("Acompañando tu lectura: " + pistas[pistaActual].titulo);
+            actualizarEstadoMusica("Reproduciendo: " + pistas[pistaActual].titulo);
         } catch (error) {
             actualizarEstadoMusica("No se pudo reproducir esta melodía. Comprueba tu conexión o elige otra.");
         }
@@ -3347,7 +3347,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         if (estadoMusica) estadoMusica.textContent = "Esta pista no está disponible ahora. Puedes elegir otra de la colección.";
     });
     establecerPista(pistaActual);
-    actualizarEstadoMusica("Colección musical lista: cuatro selecciones, incluidas tus dos sesiones instrumentales completas.");
+    actualizarEstadoMusica("Cuatro melodías disponibles.");
 
     function ajustarMusicaParaNarracion(activa) {
         narracionActiva = activa;
@@ -3383,7 +3383,7 @@ if (buscarContenido) buscarContenido.addEventListener("input", filtrarBiblioteca
         else if (disponibles.length) selectorVoz.value = String(disponibles[0].indice);
         vozSeleccionada = selectorVoz.value === "" ? null : vocesSistema[Number(selectorVoz.value)] || null;
         if (estadoVoz) estadoVoz.textContent = vozSeleccionada
-            ? "Voz preparada: " + vozSeleccionada.name + ". Escucha una muestra cuando quieras."
+            ? "Voz lista: " + vozSeleccionada.name + "."
             : "No hay voces instaladas para este idioma. Prueba otro idioma o instala una voz en tu dispositivo.";
     }
 
