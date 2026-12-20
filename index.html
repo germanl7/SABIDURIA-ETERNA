@@ -72,7 +72,7 @@
         </div>
 
         <section class="herramienta-bloque" aria-labelledby="tituloRinconMusical">
-          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Una colección tranquila para acompañar la lectura; la música baja cuando comienza la narración. Cuatro melodías organizadas en dos colecciones: audios del libro e instrumental ambiental.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Música suave para acompañar la lectura.</p></div></div>
           <label class="sr-only" for="seleccionMusica">Elegir melodía</label>
           <select id="seleccionMusica" class="control-audio-select" aria-label="Elegir música">
             <optgroup label="Colección privada · Audios del libro">
@@ -80,8 +80,8 @@
               <option value="1">Lectura serena · Música instrumental 2</option>
             </optgroup>
             <optgroup label="Instrumental ambiental · Selección externa">
-              <option value="2">Evening · Guitarra, cello y oboe</option>
-              <option value="3">Ethereal Relaxation · Percusión suave y cuerdas</option>
+              <option value="2">Evening · Guitarra y cuerdas</option>
+              <option value="3">Ethereal Relaxation · Cuerdas suaves</option>
             </optgroup>
           </select>
           <div class="controles-musica">
@@ -91,16 +91,16 @@
           </div>
           <label class="volumen-musica" for="volumenMusica"><span>Volumen</span><input id="volumenMusica" type="range" min="0" max="1" step="0.05" value="0.24"><output id="valorVolumenMusica">35%</output></label>
           <p id="estadoMusica" class="estado-herramienta" aria-live="polite">La música está apagada. Elige una melodía cuando quieras crear tu ambiente.</p>
-          <p class="credito-musica">Música de Kevin MacLeod (incompetech.com). Licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons BY 4.0</a>. La primera reproducción requiere conexión. El navegador puede guardar la pista en caché para futuras escuchas sin conexión, aunque esto depende del dispositivo.</p>
+          <p class="credito-musica">Música de Kevin MacLeod · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Licencia CC BY 4.0</a>.</p>
         </section>
 
         <section class="herramienta-bloque herramienta-voz" aria-labelledby="tituloLecturaVoz">
-          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Una narración pausada que pasa sola a la siguiente página hasta terminar el libro. Las voces disponibles dependen de tu dispositivo.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">◖</span><div><h3 id="tituloLecturaVoz">Lectura en voz alta</h3><p>Escucha el libro en voz alta, página por página.</p></div></div>
           <label class="etiqueta-audio" for="seleccionIdiomaVoz">Idioma de narración</label>
           <select id="seleccionIdiomaVoz" class="control-audio-select" aria-label="Elegir idioma de narración"><option value="es">Español</option></select>
           <label class="etiqueta-audio" for="seleccionVoz">Voz disponible</label>
           <select id="seleccionVoz" class="control-audio-select"><option value="">Cargando voces del dispositivo…</option></select>
-          <p class="nota-voces">El teléfono ofrece las voces que tiene instaladas. Algunas pueden sonar sintéticas; la página permite ajustar el ritmo, pero no cambiar por completo la voz del sistema.</p>
+          <p class="nota-voces">Las voces disponibles dependen de tu dispositivo.</p>
           <div class="controles-voz controles-prueba-voz">
             <button id="probarVoz" type="button" class="control-secundario">♫ Probar esta voz</button>
             <button id="iniciarVoz" type="button" class="control-reproducir">▶ Leer libro seguido</button>
