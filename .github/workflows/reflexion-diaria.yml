@@ -21,14 +21,14 @@ jobs:
             exit 1
           fi
 
-          curl --fail-with-body --silent --show-error \
+          respuesta=$(curl --fail-with-body --silent --show-error \
             --request POST "https://api.onesignal.com/notifications" \
             --header "Authorization: Key $ONESIGNAL_REST_API_KEY" \
             --header "Content-Type: application/json" \
             --data-binary @- <<'JSON'
           {
             "app_id": "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
-            "included_segments": ["Subscribed Users"],
+            "included_segments": ["Usuarios totales"],
             "headings": {
               "es": "Sabiduría Eterna"
             },
@@ -38,3 +38,12 @@ jobs:
             "url": "https://germanl7.github.io/SABIDURIA-ETERNA/?reflexion=diaria"
           }
           JSON
+          )
+
+          echo "$respuesta"
+          id_notificacion=$(echo "$respuesta" | jq -r '.id // empty')
+          if [ -z "$id_notificacion" ]; then
+            echo "::error::OneSignal no confirmó la creación de la notificación. Revisa la respuesta anterior."
+            exit 1
+          fi
+          echo "Notificación aceptada por OneSignal. ID: $id_notificacion"
