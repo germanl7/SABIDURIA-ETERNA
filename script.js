@@ -2934,10 +2934,17 @@ function crearBiblioteca() {
             const descripcion = document.createElement("p");
             descripcion.className = "descripcion-capitulo";
             descripcion.textContent = item.descripcion;
+            const siguienteCapitulo = paginas.findIndex((pagina, posicion) => posicion > indice && pagina.tipo === "capitulo");
+            const finCapitulo = siguienteCapitulo === -1 ? paginas.length : siguienteCapitulo;
+            const totalReflexiones = paginas.slice(indice + 1, finCapitulo).filter(pagina => pagina.tipo === "reflexion").length;
+            const conteo = document.createElement("div");
+            conteo.className = "conteo-reflexiones";
+            conteo.textContent = totalReflexiones + (totalReflexiones === 1 ? " reflexión" : " reflexiones");
             const lecturas = document.createElement("div");
             lecturas.className = "lecturas-capitulo";
             grupoActual.appendChild(boton);
             grupoActual.appendChild(descripcion);
+            grupoActual.appendChild(conteo);
             grupoActual.appendChild(lecturas);
             listaBiblioteca.appendChild(grupoActual);
             return;
