@@ -1332,9 +1332,8 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
     {
         tipo: "creditos",
         seccion: "EDICIÓN DIGITAL",
-        titulo: "Créditos de la obra",
+        titulo: "SABIDURÍA ETERNA",
         texto: `
-            SABIDURÍA ETERNA
             Filosofía · Conocimiento · Reflexiones
 
             Una obra dedicada a explorar la vida, el carácter, el pensamiento, la fe, el amor y el valor de la familia.
