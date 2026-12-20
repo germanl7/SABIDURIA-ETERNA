@@ -2717,13 +2717,28 @@ if (botonNotificaciones) {
             const permiso = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
             if (permiso !== "granted") throw new Error("No se concedió el permiso para las notificaciones.");
             const registro = await navigator.serviceWorker.ready;
+            const claveRespuesta = await fetch(PUSH_API + "?action=public-key", { cache: "no-store" });
+            if (!claveRespuesta.ok) throw new Error("No se pudo preparar el servicio de notificaciones.");
+            const { publicKey } = await claveRespuesta.json();
+            if (!publicKey) throw new Error("El servidor no entregó la clave pública de notificaciones.");
+            const claveServidor = convertirClaveVapid(publicKey);
             let suscripcion = await registro.pushManager.getSubscription();
+            if (suscripcion) {
+                const claveAnterior = suscripcion.options?.applicationServerKey;
+                const coincide = claveAnterior && claveAnterior.byteLength === claveServidor.byteLength &&
+                    claveAnterior.every((byte, indice) => byte === claveServidor[indice]);
+                if (!coincide) {
+                    await fetch(PUSH_API, { method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ action: "unsubscribe", endpoint: suscripcion.endpoint }) });
+                    await suscripcion.unsubscribe();
+                    suscripcion = null;
+                }
+            }
             if (!suscripcion) {
-                const claveRespuesta = await fetch(PUSH_API + "?action=public-key", { cache: "no-store" });
-                if (!claveRespuesta.ok) throw new Error("No se pudo preparar el servicio de notificaciones.");
-                const { publicKey } = await claveRespuesta.json();
-                if (!publicKey) throw new Error("El servidor no entregó la clave pública de notificaciones.");
-                suscripcion = await registro.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: convertirClaveVapid(publicKey) });
+                suscripcion = await registro.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey: claveServidor
+                });
             }
             const respuesta = await fetch(PUSH_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "subscribe", subscription: suscripcion.toJSON() }) });
             const resultado = await respuesta.json().catch(() => ({}));
