@@ -2677,8 +2677,12 @@ if (botonSorprendeme) {
 if (botonNotificaciones) {
     let instanciaOneSignal = null;
 
+    const suscripcionPush = () => instanciaOneSignal?.User?.PushSubscription;
+
+    // El indicador solo confirma la activación cuando OneSignal ya asignó un ID real.
     const actualizarBotonNotificaciones = () => {
-        const activadas = instanciaOneSignal?.User?.PushSubscription?.optedIn === true;
+        const suscripcion = suscripcionPush();
+        const activadas = suscripcion?.optedIn === true && Boolean(suscripcion?.id);
         botonNotificaciones.textContent = activadas ? "✓" : "♢";
         botonNotificaciones.setAttribute("aria-pressed", String(activadas));
         botonNotificaciones.title = activadas
@@ -2690,7 +2694,17 @@ if (botonNotificaciones) {
         );
     };
 
-    // El botón queda conectado incluso si OneSignal tarda en inicializarse.
+    // Espera a que OneSignal confirme la suscripción y entregue su identificador.
+    const esperarSuscripcionRegistrada = async (limiteMs = 12000) => {
+        const inicio = Date.now();
+        while (Date.now() - inicio < limiteMs) {
+            const suscripcion = suscripcionPush();
+            if (suscripcion?.optedIn === true && suscripcion?.id) return suscripcion;
+            await new Promise(resolve => setTimeout(resolve, 300));
+        }
+        return null;
+    };
+
     window.OneSignalDeferred = window.OneSignalDeferred || [];
     window.OneSignalDeferred.push((OneSignal) => {
         instanciaOneSignal = OneSignal;
@@ -2711,20 +2725,41 @@ if (botonNotificaciones) {
                 throw new Error("OneSignal todavía no termina de cargar. Recarga la página e inténtalo otra vez.");
             }
 
-            if (instanciaOneSignal.User?.PushSubscription?.optedIn === true) {
+            const suscripcion = suscripcionPush();
+            if (suscripcion?.optedIn === true && suscripcion?.id) {
+                actualizarBotonNotificaciones();
                 botonNotificaciones.title = "Ya recibes las notificaciones diarias";
                 return;
             }
 
-            if (instanciaOneSignal.Notifications?.permissionNative === "denied") {
+            const permiso = instanciaOneSignal.Notifications?.permissionNative;
+            if (permiso === "denied") {
                 throw new Error("El navegador tiene bloqueados los avisos de este sitio. Permítelos desde los ajustes del sitio.");
             }
 
-            await instanciaOneSignal.Slidedown.promptPush();
+            // Si el navegador aún no dio permiso, muestra primero el aviso de OneSignal.
+            if (permiso !== "granted") {
+                await instanciaOneSignal.Slidedown.promptPush();
+            }
+
+            // Con permiso concedido, solicita explícitamente a OneSignal crear/activar
+            // la suscripción de este navegador (incluye los casos de permiso ya concedido).
+            if (instanciaOneSignal.Notifications?.permissionNative !== "granted") {
+                throw new Error("No se concedió el permiso de notificaciones. Puedes intentarlo de nuevo cuando quieras.");
+            }
+
+            await suscripcionPush().optIn();
+            const registrada = await esperarSuscripcionRegistrada();
+            if (!registrada) {
+                throw new Error("El permiso está concedido, pero OneSignal todavía no registró este dispositivo. Revisa la conexión y vuelve a intentarlo.");
+            }
+
             actualizarBotonNotificaciones();
+            botonNotificaciones.title = "Notificaciones diarias activadas";
         } catch (error) {
+            actualizarBotonNotificaciones();
             botonNotificaciones.textContent = "!";
-            botonNotificaciones.title = error?.message || "No se pudo abrir el permiso de notificaciones.";
+            botonNotificaciones.title = error?.message || "No se pudo registrar este dispositivo.";
             console.error("[Sabiduría Eterna] Error al activar notificaciones:", error);
         } finally {
             botonNotificaciones.disabled = false;
