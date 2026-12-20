@@ -2558,23 +2558,7 @@ function salirPantallaCompleta() {
    CERRAR LIBRO
 ===================================================== */
 
-cerrarLibro.addEventListener("click", () => {
-
-    detenerLecturaVoz();
-    pausarMusica();
-    cerrarPanelHerramientasAudio();
-    salirPantallaCompleta();
-    actualizarEstadoBiblioteca(false);
-    libro.classList.add("oculto");
-
-    inicio.classList.remove("oculto");
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-});
+// El botón superior de cerrar libro se retiró para simplificar la barra.
 
 
 /* =====================================================
