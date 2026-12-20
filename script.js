@@ -27,6 +27,7 @@ const pantallaCompleta = document.getElementById("pantallaCompleta");
 const botonSorprendeme = document.getElementById("sorprendeme");
 const botonNotificaciones = document.getElementById("activarNotificaciones");
 let ultimaReflexionAleatoria = -1;
+let animacionAzarEnCurso = false;
 
 
 /* =====================================================
@@ -2617,32 +2618,71 @@ siguiente.addEventListener("click", () => {
 
 });
 
-// Elegir una reflexión al azar sin repetir la anterior de forma consecutiva.
+// Paseo de páginas: avanza durante varios segundos, retrocede dos hojas
+// y termina en una reflexión elegida al azar dentro de la zona central del libro.
 if (botonSorprendeme) {
-    botonSorprendeme.addEventListener("click", () => {
+    botonSorprendeme.addEventListener("click", async () => {
+        if (animacionAzarEnCurso) return;
+
         const reflexiones = paginas
             .map((contenido, indice) => contenido?.tipo === "reflexion" ? indice : -1)
             .filter(indice => indice >= 0);
 
         if (!reflexiones.length) return;
 
-        let candidatas = reflexiones.filter(indice =>
-            indice !== paginaActual && indice !== ultimaReflexionAleatoria
-        );
+        animacionAzarEnCurso = true;
+        botonSorprendeme.disabled = true;
+        botonSorprendeme.setAttribute("aria-busy", "true");
+        botonSorprendeme.classList.add("sorteo-en-curso");
 
-        if (!candidatas.length) {
-            candidatas = reflexiones.filter(indice => indice !== paginaActual);
+        const pausa = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+        const pasarHoja = (direccion) => {
+            let siguienteIndice;
+            if (direccion === "adelante") {
+                siguienteIndice = (paginaActual + 1) % paginas.length;
+            } else {
+                siguienteIndice = (paginaActual - 1 + paginas.length) % paginas.length;
+            }
+            cambiarPagina(siguienteIndice, direccion);
+        };
+
+        try {
+            // 20 hojas seguidas mantienen el efecto visible durante varios segundos.
+            for (let i = 0; i < 20; i++) {
+                pasarHoja("adelante");
+                await pausa(360);
+            }
+
+            // Dos retrocesos claros antes de revelar la página final.
+            for (let i = 0; i < 2; i++) {
+                pasarHoja("atras");
+                await pausa(520);
+            }
+
+            const mitadInicial = Math.floor(paginas.length * 0.25);
+            const mitadFinal = Math.ceil(paginas.length * 0.75);
+            let candidatas = reflexiones.filter(indice =>
+                indice >= mitadInicial &&
+                indice <= mitadFinal &&
+                indice !== ultimaReflexionAleatoria
+            );
+
+            if (!candidatas.length) {
+                candidatas = reflexiones.filter(indice => indice !== ultimaReflexionAleatoria);
+            }
+            if (!candidatas.length) candidatas = reflexiones;
+
+            const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
+            await pausa(450);
+            cambiarPagina(elegida, elegida >= paginaActual ? "adelante" : "atras");
+            ultimaReflexionAleatoria = elegida;
+        } finally {
+            await pausa(350);
+            botonSorprendeme.disabled = false;
+            botonSorprendeme.removeAttribute("aria-busy");
+            botonSorprendeme.classList.remove("sorteo-en-curso");
+            animacionAzarEnCurso = false;
         }
-
-        if (!candidatas.length) candidatas = reflexiones;
-
-        const elegida = candidatas[Math.floor(Math.random() * candidatas.length)];
-        ultimaReflexionAleatoria = elegida;
-        botonSorprendeme.classList.remove("azar-activado");
-        void botonSorprendeme.offsetWidth;
-        botonSorprendeme.classList.add("azar-activado");
-        cambiarPagina(elegida, elegida > paginaActual ? "adelante" : "atras");
-        window.setTimeout(() => botonSorprendeme.classList.remove("azar-activado"), 900);
     });
 }
 
