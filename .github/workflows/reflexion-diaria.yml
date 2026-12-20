@@ -21,7 +21,7 @@ jobs:
             exit 1
           fi
 
-          respuesta=$(curl --fail-with-body --silent --show-error \
+          respuesta=$(curl --silent --show-error --write-out '\nHTTP_STATUS:%{http_code}' \
             --request POST "https://api.onesignal.com/notifications" \
             --header "Authorization: Key $ONESIGNAL_REST_API_KEY" \
             --header "Content-Type: application/json" \
@@ -41,10 +41,17 @@ jobs:
             "url": "https://germanl7.github.io/SABIDURIA-ETERNA/?reflexion=diaria"
           }
           JSON
-          )
+          ) || true
 
           echo "$respuesta"
-          id_notificacion=$(echo "$respuesta" | jq -r '.id // empty')
+          codigo_http=$(echo "$respuesta" | sed -n 's/^HTTP_STATUS://p' | tail -n 1)
+          cuerpo=$(echo "$respuesta" | sed '/^HTTP_STATUS:/d')
+          if [ -z "$codigo_http" ] || [ "$codigo_http" -ge 400 ]; then
+            echo "::error::OneSignal rechazó la solicitud (HTTP ${codigo_http:-sin respuesta}). Detalle:"
+            echo "$cuerpo"
+            exit 1
+          fi
+          id_notificacion=$(echo "$cuerpo" | jq -r '.id // empty')
           if [ -z "$id_notificacion" ]; then
             echo "::error::OneSignal no confirmó la creación de la notificación. Revisa la respuesta anterior."
             exit 1
