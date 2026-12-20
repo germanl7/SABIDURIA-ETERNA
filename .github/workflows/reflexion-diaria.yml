@@ -1,59 +1,13 @@
 name: Reflexión diaria de Sabiduría Eterna
 
 on:
-  schedule:
-    # 23:00 UTC equivale a las 18:00 en Colombia (UTC-5).
-    - cron: "0 23 * * *"
   workflow_dispatch:
 
 permissions: {}
 
 jobs:
-  enviar-reflexion:
+  aviso:
     runs-on: ubuntu-latest
     steps:
-      - name: Enviar notificación diaria por OneSignal
-        env:
-          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
-        run: |
-          if [ -z "$ONESIGNAL_REST_API_KEY" ]; then
-            echo "::error::Falta configurar el secreto ONESIGNAL_REST_API_KEY en GitHub."
-            exit 1
-          fi
-
-          respuesta=$(curl --silent --show-error --write-out '\nHTTP_STATUS:%{http_code}' \
-            --request POST "https://api.onesignal.com/notifications" \
-            --header "Authorization: Key $ONESIGNAL_REST_API_KEY" \
-            --header "Content-Type: application/json" \
-            --data-binary @- <<'JSON'
-          {
-            "app_id": "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
-            "target_channel": "push",
-            "included_segments": ["Subscribed Users"],
-            "headings": {
-              "en": "Sabiduría Eterna",
-              "es": "Sabiduría Eterna"
-            },
-            "contents": {
-              "en": "Your daily reflection is waiting. Take a pause and find a thought for today.",
-              "es": "Tu reflexión diaria te espera. Haz una pausa y encuentra un pensamiento para hoy."
-            },
-            "url": "https://germanl7.github.io/SABIDURIA-ETERNA/?reflexion=diaria"
-          }
-          JSON
-          ) || true
-
-          echo "$respuesta"
-          codigo_http=$(echo "$respuesta" | sed -n 's/^HTTP_STATUS://p' | tail -n 1)
-          cuerpo=$(echo "$respuesta" | sed '/^HTTP_STATUS:/d')
-          if [ -z "$codigo_http" ] || [ "$codigo_http" -ge 400 ]; then
-            echo "::error::OneSignal rechazó la solicitud (HTTP ${codigo_http:-sin respuesta}). Detalle:"
-            echo "$cuerpo"
-            exit 1
-          fi
-          id_notificacion=$(echo "$cuerpo" | jq -r '.id // empty')
-          if [ -z "$id_notificacion" ]; then
-            echo "::error::OneSignal no confirmó la creación de la notificación. Revisa la respuesta anterior."
-            exit 1
-          fi
-          echo "Notificación aceptada por OneSignal. ID: $id_notificacion"
+      - name: Confirmar migración del envío diario
+        run: echo "El envío diario ahora está programado en Supabase Cron a las 23:00 UTC (18:00 en Colombia)."
