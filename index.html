@@ -154,33 +154,7 @@
       <button id="fondoBiblioteca" class="fondo-biblioteca" type="button" aria-label="Cerrar biblioteca"></button>
     </section>
   </main>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async function (OneSignal) {
-      await OneSignal.init({
-        appId: "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
-        promptOptions: {
-          slidedown: {
-            prompts: [{
-              type: "push",
-              autoPrompt: false,
-              text: {
-                actionMessage: "¿Quieres recibir una reflexión diaria de Sabiduría Eterna?",
-                acceptButton: "Activar",
-                cancelButton: "Ahora no"
-              }
-            }]
-          }
-        },
-        serviceWorkerPath: "/SABIDURIA-ETERNA/push/OneSignalSDKWorker.js",
-        serviceWorkerParam: {
-          scope: "/SABIDURIA-ETERNA/push/"
-        }
-      });
-    });
-  </script>
-  <script src="script.js?v=onesignal-registro-real-4" defer></script>
+  <script src="script.js?v=supabase-webpush-1" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
