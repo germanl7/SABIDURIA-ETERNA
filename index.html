@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=notificaciones-en-menu-1">
+  <link rel="stylesheet" href="style.css?v=indice-musica-lectura-2">
 </head>
 <body>
   <main class="escenario">
@@ -72,13 +72,17 @@
         </div>
 
         <section class="herramienta-bloque" aria-labelledby="tituloRinconMusical">
-          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Una colección tranquila para acompañar la lectura; la música baja cuando comienza la narración. Cuatro melodías seleccionadas para acompañar la lectura.</p></div></div>
+          <div class="herramienta-titulo"><span class="herramienta-icono">♫</span><div><h3 id="tituloRinconMusical">Rincón musical</h3><p>Una colección tranquila para acompañar la lectura; la música baja cuando comienza la narración. Cuatro melodías organizadas en dos colecciones: audios del libro e instrumental ambiental.</p></div></div>
           <label class="sr-only" for="seleccionMusica">Elegir melodía</label>
           <select id="seleccionMusica" class="control-audio-select" aria-label="Elegir música">
-            <option value="0">Lectura serena · Música instrumental (1)</option>
-            <option value="1">Lectura serena · Música instrumental 2</option>
-            <option value="2">Evening · Guitarra, cello y oboe</option>
-            <option value="3">Ethereal Relaxation · Percusión suave y cuerdas</option>
+            <optgroup label="Colección privada · Audios del libro">
+              <option value="0">Lectura serena · Música instrumental (1)</option>
+              <option value="1">Lectura serena · Música instrumental 2</option>
+            </optgroup>
+            <optgroup label="Instrumental ambiental · Selección externa">
+              <option value="2">Evening · Guitarra, cello y oboe</option>
+              <option value="3">Ethereal Relaxation · Percusión suave y cuerdas</option>
+            </optgroup>
           </select>
           <div class="controles-musica">
             <button id="musicaAnterior" type="button" class="control-redondo" aria-label="Canción anterior">‹</button>
@@ -176,7 +180,7 @@
       });
     });
   </script>
-  <script src="script.js?v=creditos-titulo-1" defer></script>
+  <script src="script.js?v=indice-musica-lectura-2" defer></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
