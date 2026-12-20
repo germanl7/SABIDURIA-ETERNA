@@ -2485,3 +2485,64 @@ body,
   #libro .zona-lectura { padding-top:5px;padding-bottom:4px; }
   #libro .libro-hoja { padding-top:20px;padding-bottom:38px; }
 }
+
+
+/* BOTÓN PÁGINA SORPRESA · integrado en la edición de papel y oro mate */
+#libro .sorpresa-wrap {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:7px 12px 13px;
+}
+#libro .boton-sorpresa {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+  min-height:40px;
+  padding:7px 19px;
+  border:1px solid rgba(157,119,61,.58);
+  border-radius:3px;
+  color:#624a2b;
+  background:linear-gradient(180deg,rgba(255,250,235,.96),rgba(226,211,181,.94));
+  box-shadow:0 2px 7px rgba(74,52,24,.12),inset 0 1px rgba(255,255,255,.7);
+  font:600 10px/1.2 'Montserrat',sans-serif;
+  letter-spacing:.12em;
+  opacity:1;
+  cursor:pointer;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+#libro .icono-pagina-sorpresa {
+  display:inline-grid;
+  place-items:center;
+  width:23px;height:23px;
+  border:1px solid rgba(151,112,54,.48);
+  border-radius:50%;
+  color:#8a6837;
+  font-size:17px;
+  line-height:1;
+}
+#libro .boton-sorpresa:hover:not(:disabled) {
+  transform:translateY(-2px);
+  border-color:#9b753e;
+  box-shadow:0 5px 13px rgba(74,52,24,.17),inset 0 1px rgba(255,255,255,.8);
+}
+#libro .boton-sorpresa:disabled {
+  cursor:wait;
+  opacity:.82;
+}
+#libro .boton-sorpresa.sorteo-en-curso .icono-pagina-sorpresa {
+  animation:dadoEnMarcha .65s ease-in-out infinite alternate;
+}
+@keyframes dadoEnMarcha {
+  from { transform:rotate(-18deg) scale(.94); }
+  to { transform:rotate(18deg) scale(1.08); }
+}
+@media(max-width:700px) {
+  #libro .sorpresa-wrap { padding:5px 8px max(8px,env(safe-area-inset-bottom)); }
+  #libro .boton-sorpresa { min-height:36px;padding:6px 15px;font-size:9px; }
+  #libro .icono-pagina-sorpresa { width:21px;height:21px;font-size:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #libro .boton-sorpresa,#libro .icono-pagina-sorpresa { transition:none;animation:none!important; }
+}
