@@ -1,4 +1,4 @@
-const CACHE_NAME = "sabiduria-eterna-v63";
+const CACHE_NAME = "sabiduria-eterna-v64";
 const BASE = self.registration.scope;
 const APP_FILES = [
   BASE,
@@ -8,7 +8,7 @@ const APP_FILES = [
   BASE + "style.css?v=dorado-original-restaurado-1",
   BASE + "script.js",
   BASE + "script.js?v=panel-texto-corto-1",
-  BASE + "script.js?v=onesignal-registro-real-4",
+  BASE + "script.js?v=supabase-webpush-1",
   BASE + "Sabidur%C3%ADa%20Eterna_%20Luz%20y%20Reflexi%C3%B3n.png",
   BASE + "favicon.svg",
   BASE + "icon-192.png",
@@ -33,6 +33,37 @@ self.addEventListener("activate", (event) => {
       ))
       .then(() => self.clients.claim())
   );
+});
+
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) {}
+  const title = data.title || "Sabiduría Eterna";
+  const options = {
+    body: data.body || "Tu reflexión diaria está lista.",
+    icon: BASE + "icon-192.png",
+    badge: BASE + "icon-192.png",
+    data: { url: data.data?.url || BASE + "?reflexion=diaria" },
+    tag: "sabiduria-eterna-reflexion-diaria",
+    renotify: false
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const destino = new URL(event.notification.data?.url || (BASE + "?reflexion=diaria"), self.location.origin).href;
+  event.waitUntil((async () => {
+    const ventanas = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const ventana of ventanas) {
+      if (ventana.url.startsWith(BASE) && "focus" in ventana) {
+        await ventana.navigate(destino);
+        return ventana.focus();
+      }
+    }
+    return self.clients.openWindow(destino);
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
