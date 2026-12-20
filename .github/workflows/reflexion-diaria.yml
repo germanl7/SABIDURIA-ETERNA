@@ -28,10 +28,7 @@ jobs:
             --data-binary @- <<'JSON'
           {
             "app_id": "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
-            "include_subscription_ids": [
-              "95abe312-e4b5-42a3-838f-17461692f5c0",
-              "a93f7687-fef4-41fd-bd39-b324160a43b5"
-            ],
+            "included_segments": ["Subscribed Users"],
             "headings": {
               "en": "Sabiduría Eterna",
               "es": "Sabiduría Eterna"
