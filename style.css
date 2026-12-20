@@ -2633,3 +2633,33 @@ body,
   #libro .barra-superior { grid-template-columns:30px minmax(0,1fr) !important; }
   #libro .barra-superior > .acciones-lector { grid-column:2 !important; }
 }
+
+
+/* Preferencias de notificaciones dentro del menú ☰ */
+.opcion-notificaciones-menu {
+  display:flex;align-items:center;gap:12px;
+  margin:4px 20px 18px;padding:13px 14px;
+  border:1px solid rgba(174,135,75,.35);border-radius:5px;
+  background:linear-gradient(110deg,rgba(181,145,91,.12),rgba(255,250,237,.035));
+}
+.opcion-notificaciones-icono {
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;
+  border:1px solid rgba(174,135,75,.45);border-radius:50%;
+  color:#c4a36a;font-size:21px;
+}
+.opcion-notificaciones-texto { display:flex;flex:1;min-width:0;flex-direction:column;gap:3px; }
+.opcion-notificaciones-texto strong { color:#e5d3b2;font:500 15px 'Cormorant Garamond',serif; }
+.opcion-notificaciones-texto small { color:#b8a486;font:11px/1.35 'Montserrat',sans-serif; }
+.boton-notificaciones-menu {
+  flex:0 0 auto;min-width:74px;padding:8px 10px;
+  border:1px solid rgba(194,148,69,.55);border-radius:3px;
+  background:rgba(194,148,69,.12);color:#e7d2a7;
+  font:500 10px 'Montserrat',sans-serif;cursor:pointer;
+}
+.boton-notificaciones-menu[aria-pressed="true"] {
+  background:rgba(119,145,94,.18);border-color:rgba(151,174,124,.65);color:#d8e2c7;
+}
+@media(max-width:700px) {
+  .opcion-notificaciones-menu { margin:3px 12px 14px;padding:11px 12px; }
+  .opcion-notificaciones-texto strong { font-size:14px; }
+}
