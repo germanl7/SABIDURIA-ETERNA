@@ -28,6 +28,7 @@ jobs:
             --data-binary @- <<'JSON'
           {
             "app_id": "feb760ea-1f2b-44ca-976e-f43a7041f2f0",
+            "target_channel": "push",
             "included_segments": ["Subscribed Users"],
             "headings": {
               "en": "Sabiduría Eterna",
