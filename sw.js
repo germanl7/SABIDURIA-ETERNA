@@ -1,4 +1,4 @@
-const CACHE_NAME = "sabiduria-eterna-v57";
+const CACHE_NAME = "sabiduria-eterna-v58";
 const BASE = self.registration.scope;
 const APP_FILES = [
   BASE,
