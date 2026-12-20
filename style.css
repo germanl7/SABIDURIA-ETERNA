@@ -2546,3 +2546,90 @@ body,
 @media(prefers-reduced-motion:reduce) {
   #libro .boton-sorpresa,#libro .icono-pagina-sorpresa { transition:none;animation:none!important; }
 }
+
+
+/* FIX DEFINITIVO DE CABECERA: todos los controles permanecen arriba.
+   Anula las reglas antiguas que enviaban la botonera a la parte inferior. */
+#libro .barra-superior {
+  position:relative !important;
+  display:grid !important;
+  grid-template-columns:36px minmax(0,1fr) auto !important;
+  align-items:center !important;
+  gap:clamp(5px,1vw,12px) !important;
+  padding-inline:clamp(8px,2vw,24px) !important;
+  overflow:visible !important;
+}
+#libro .barra-superior > .boton-menu {
+  position:relative !important;
+  inset:auto !important;
+  grid-column:1 !important;
+  justify-self:start !important;
+}
+#libro .barra-superior > .marca-libro {
+  grid-column:2 !important;
+  min-width:0 !important;
+  margin:0 !important;
+  justify-self:center !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+#libro .barra-superior > .acciones-lector {
+  position:static !important;
+  inset:auto !important;
+  grid-column:3 !important;
+  display:flex !important;
+  flex-flow:row nowrap !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:clamp(3px,.7vw,8px) !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:none !important;
+}
+#libro .barra-superior > .acciones-lector .boton-icono {
+  position:static !important;
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 clamp(27px,4vw,36px) !important;
+  width:clamp(27px,4vw,36px) !important;
+  min-width:clamp(27px,4vw,36px) !important;
+  height:clamp(27px,4vw,36px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  line-height:1 !important;
+}
+@media(max-width:700px) {
+  #libro .barra-superior {
+    grid-template-columns:30px minmax(45px,1fr) auto !important;
+    gap:3px !important;
+    padding-inline:6px !important;
+  }
+  #libro .barra-superior > .boton-menu {
+    width:29px !important;min-width:29px !important;height:29px !important;
+  }
+  #libro .barra-superior > .marca-libro {
+    font-size:clamp(7px,2.2vw,9px) !important;
+    letter-spacing:.045em !important;
+  }
+  #libro .barra-superior > .acciones-lector { gap:3px !important; }
+  #libro .barra-superior > .acciones-lector .boton-icono {
+    flex-basis:clamp(24px,7.5vw,30px) !important;
+    width:clamp(24px,7.5vw,30px) !important;
+    min-width:clamp(24px,7.5vw,30px) !important;
+    height:clamp(24px,7.5vw,30px) !important;
+    font-size:clamp(13px,4vw,16px) !important;
+  }
+}
+@media(max-width:350px) {
+  #libro .barra-superior > .marca-libro { display:none !important; }
+  #libro .barra-superior { grid-template-columns:30px minmax(0,1fr) !important; }
+  #libro .barra-superior > .acciones-lector { grid-column:2 !important; }
+}
