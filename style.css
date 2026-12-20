@@ -2669,31 +2669,24 @@ body,
 #libro .grupo-capitulo {
   margin:12px 8px 18px;
   padding:10px 12px 12px;
-  border:1px solid rgba(151,112,57,.22);
   border-radius:4px;
-  background:linear-gradient(135deg,rgba(189,145,67,.075),rgba(255,255,255,.012) 68%);
 }
 #libro .item-capitulo {
   padding:13px 8px 11px;
-  border-bottom:1px solid rgba(199,154,82,.28);
 }
 #libro .item-capitulo .indice-numero {
-  color:#b18a50;
   font-size:9px;
   letter-spacing:.12em;
 }
 #libro .item-capitulo .indice-titulo {
-  color:#ead9b8;
   font:600 18px/1.2 'Cormorant Garamond',serif;
 }
 #libro .descripcion-capitulo {
   margin:8px 8px 2px;
-  color:#b6a486;
   font:italic 15px/1.45 'Cormorant Garamond',serif;
 }
 #libro .conteo-reflexiones {
   margin:3px 8px 10px;
-  color:#9f8966;
   font:500 8px/1.4 'Montserrat',sans-serif;
   letter-spacing:.1em;
   text-transform:uppercase;
@@ -2702,26 +2695,19 @@ body,
 #libro .item-reflexion {
   min-height:38px;
   padding:9px 8px;
-  color:#d7c6a6;
   font:500 16px/1.25 'Cormorant Garamond',serif;
 }
 #libro .item-reflexion:hover {
   padding-left:13px;
-  background:rgba(177,128,55,.09);
 }
 #libro .indice-parte {
   margin:24px 10px 9px;
   padding:10px 9px 8px;
-  color:#c09a5c;
   letter-spacing:.17em;
 }
 #libro .control-audio-select {
-  border-color:rgba(157,119,61,.42);
-  background-color:#f1e7d5;
-  color:#49351f;
 }
 #libro .control-audio-select optgroup {
-  color:#765a32;
   font-weight:700;
 }
 #libro .reflexion p {
