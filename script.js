@@ -2725,8 +2725,9 @@ if (botonNotificaciones) {
             let suscripcion = await registro.pushManager.getSubscription();
             if (suscripcion) {
                 const claveAnterior = suscripcion.options?.applicationServerKey;
-                const coincide = claveAnterior && claveAnterior.byteLength === claveServidor.byteLength &&
-                    claveAnterior.every((byte, indice) => byte === claveServidor[indice]);
+                const claveAnteriorBytes = claveAnterior ? new Uint8Array(claveAnterior) : null;
+                const coincide = claveAnteriorBytes && claveAnteriorBytes.byteLength === claveServidor.byteLength &&
+                    claveAnteriorBytes.every((byte, indice) => byte === claveServidor[indice]);
                 if (!coincide) {
                     await fetch(PUSH_API, { method: "POST", headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ action: "unsubscribe", endpoint: suscripcion.endpoint }) });
