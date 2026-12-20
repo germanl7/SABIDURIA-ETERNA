@@ -33,9 +33,11 @@ jobs:
               "a93f7687-fef4-41fd-bd39-b324160a43b5"
             ],
             "headings": {
+              "en": "Sabiduría Eterna",
               "es": "Sabiduría Eterna"
             },
             "contents": {
+              "en": "Your daily reflection is waiting. Take a pause and find a thought for today.",
               "es": "Tu reflexión diaria te espera. Haz una pausa y encuentra un pensamiento para hoy."
             },
             "url": "https://germanl7.github.io/SABIDURIA-ETERNA/?reflexion=diaria"
