@@ -2679,10 +2679,15 @@ if (botonNotificaciones) {
 
     const suscripcionPush = () => instanciaOneSignal?.User?.PushSubscription;
 
-    // El indicador solo confirma la activación cuando OneSignal ya asignó un ID real.
+    // Solo se considera activa cuando OneSignal confirma opt-in, ID y token Web Push.
+    const pushConfirmado = (suscripcion) =>
+        suscripcion?.optedIn === true &&
+        Boolean(suscripcion?.id) &&
+        Boolean(suscripcion?.token);
+
     const actualizarBotonNotificaciones = () => {
         const suscripcion = suscripcionPush();
-        const activadas = suscripcion?.optedIn === true && Boolean(suscripcion?.id);
+        const activadas = pushConfirmado(suscripcion);
         botonNotificaciones.textContent = activadas ? "✓" : "♢";
         botonNotificaciones.setAttribute("aria-pressed", String(activadas));
         botonNotificaciones.title = activadas
@@ -2699,7 +2704,7 @@ if (botonNotificaciones) {
         const inicio = Date.now();
         while (Date.now() - inicio < limiteMs) {
             const suscripcion = suscripcionPush();
-            if (suscripcion?.optedIn === true && suscripcion?.id) return suscripcion;
+            if (pushConfirmado(suscripcion)) return suscripcion;
             await new Promise(resolve => setTimeout(resolve, 300));
         }
         return null;
@@ -2726,7 +2731,7 @@ if (botonNotificaciones) {
             }
 
             const suscripcion = suscripcionPush();
-            if (suscripcion?.optedIn === true && suscripcion?.id) {
+            if (pushConfirmado(suscripcion)) {
                 actualizarBotonNotificaciones();
                 botonNotificaciones.title = "Ya recibes las notificaciones diarias";
                 return;
