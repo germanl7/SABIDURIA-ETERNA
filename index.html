@@ -173,9 +173,9 @@
             }]
           }
         },
-        serviceWorkerPath: new URL("sw.js", document.baseURI).pathname,
+        serviceWorkerPath: new URL("push/OneSignalSDKWorker.js", document.baseURI).pathname.slice(1),
         serviceWorkerParam: {
-          scope: new URL("./", document.baseURI).pathname
+          scope: new URL("push/", document.baseURI).pathname
         }
       });
     });
