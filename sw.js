@@ -1,5 +1,3 @@
-importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
-
 const CACHE_NAME = "sabiduria-eterna-v60";
 const BASE = self.registration.scope;
 const APP_FILES = [
