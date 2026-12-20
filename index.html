@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=cabecera-fija-superior-2">
+  <link rel="stylesheet" href="style.css?v=notificaciones-en-menu-1">
 </head>
 <body>
   <main class="escenario">
@@ -58,9 +58,7 @@
         <div class="acciones-lector">
           <button id="abrirHerramientasAudio" class="boton-icono boton-audio" type="button" aria-label="Abrir música y lectura en voz alta" title="Música y lectura en voz alta" aria-expanded="false">♫</button>
           <button id="favoritoActual" class="boton-icono boton-favorito" type="button" aria-label="Guardar reflexión favorita" title="Guardar en favoritos" aria-pressed="false">☆</button>
-          <button id="activarNotificaciones" class="boton-icono boton-notificaciones" type="button" aria-label="Activar notificaciones diarias" title="Activar reflexión diaria" aria-pressed="false">♢</button>
           <button id="pantallaCompleta" class="boton-icono" type="button" aria-label="Activar pantalla completa" title="Pantalla completa">⛶</button>
-          <button id="cerrarLibro" class="boton-icono" type="button" aria-label="Cerrar libro" title="Cerrar libro">×</button>
         </div>
       </div>
       <div class="progreso-lectura" role="progressbar" aria-label="Progreso de lectura del libro" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
@@ -133,6 +131,11 @@
           <button id="cerrarBiblioteca" class="boton-cerrar-biblioteca" type="button" aria-label="Cerrar biblioteca">×</button>
         </div>
         <div class="biblioteca-intro">Presentación, dedicatoria, frase de apertura, prólogo, índice y los 15 capítulos de esta edición.</div>
+        <div class="opcion-notificaciones-menu">
+          <span class="opcion-notificaciones-icono" aria-hidden="true">♢</span>
+          <div class="opcion-notificaciones-texto"><strong>Reflexión diaria</strong><small>Recibe tu recordatorio cada día</small></div>
+          <button id="activarNotificaciones" class="boton-notificaciones-menu" type="button" aria-label="Activar notificaciones diarias" title="Activar reflexión diaria" aria-pressed="false">Activar</button>
+        </div>
         <label class="buscador-indice"><span class="sr-only">Buscar en el libro</span><input id="buscarContenido" type="search" autocomplete="off" placeholder="Buscar palabra, frase o reflexión…" aria-label="Buscar en los títulos y el contenido de las reflexiones"><span aria-hidden="true">⌕</span></label>
         <p id="resultadoBusqueda" class="resultado-busqueda" aria-live="polite">Explora los capítulos y sus reflexiones.</p>
         <div class="indice-general-titulo">ÍNDICE GENERAL</div>
