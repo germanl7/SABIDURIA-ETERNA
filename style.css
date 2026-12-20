@@ -2742,5 +2742,3 @@ body,
 @media(prefers-reduced-motion:reduce) {
   #libro .pagina.pasando-adelante,#libro .pagina.pasando-atras { animation:none!important; }
 }
-
-
