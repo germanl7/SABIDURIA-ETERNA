@@ -7,7 +7,6 @@ const libro = document.getElementById("libro");
 const pagina = document.getElementById("pagina");
 
 const abrirLibro = document.getElementById("abrirLibro");
-const cerrarLibro = document.getElementById("cerrarLibro");
 const volverInicio = document.getElementById("volverInicio");
 
 const anterior = document.getElementById("anterior");
@@ -2917,11 +2916,11 @@ function crearBiblioteca() {
     listaBiblioteca.appendChild(resumen);
 
     const partes = {
-        "Capítulo I": "PARTE I · VIDA, CARÁCTER Y DECISIONES",
-        "Capítulo VI": "PARTE II · CONOCIMIENTO, REFLEXIÓN Y SUPERACIÓN",
-        "Capítulo XI": "PARTE III · VERDAD, CRECIMIENTO Y SABIDURÍA",
-        "Capítulo XIV": "PARTE IV · DIOS, FE Y ORACIÓN",
-        "Capítulo XV": "PARTE V · AMOR Y FAMILIA"
+        "Capítulo I": "PARTE I · FE, VALOR Y RELACIONES",
+        "Capítulo V": "PARTE II · PROPÓSITO Y PENSAMIENTO",
+        "Capítulo VII": "PARTE III · AMOR Y FORTALEZA",
+        "Capítulo IX": "PARTE IV · FILOSOFÍA Y DISCIPLINA",
+        "Capítulo XI": "PARTE V · VERDAD, CRECIMIENTO Y FAMILIA"
     };
     let grupoActual = null;
     paginas.forEach((item, indice) => {
