@@ -798,13 +798,13 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-        {
+    {
         tipo: "reflexion",
         titulo: "La victoria y la derrota",
-        texto: "La vida es una constante batalla donde se gana o se pierde. Si ganaste, celébralo con humildad. Si perdiste, acéptalo con dignidad.\\n\\n— Hans Soler."
+        texto: "La vida es una constante batalla donde se gana o se pierde. Si ganaste, celébralo con humildad. Si perdiste, acéptalo con dignidad.\n\n— Hans Soler."
     },
 
-{
+    {
         tipo: "capitulo",
         numero: "Capítulo IX",
         titulo: "Sabiduría de los filósofos",
@@ -1157,13 +1157,13 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-        {
+    {
         tipo: "reflexion",
         titulo: "La confianza se construye con coherencia",
         texto: `Una gota de mentira puede contaminar un mar de confianza. La honestidad y la sinceridad dan solidez a nuestras relaciones; la puntualidad también demuestra respeto por el tiempo de los demás. Y las acciones deben respaldar las palabras: una promesa tiene sentido cuando se convierte en hechos.`
     },
 
-{
+    {
         tipo: "capitulo",
         numero: "Capítulo XII",
         titulo: "Crecimiento personal",
@@ -1235,7 +1235,7 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         `
     },
 
-        {
+    {
         tipo: "reflexion",
         titulo: "El tiempo de florecer",
         texto: `A veces, la vida nos enseña que no todas las raíces se ven, no todas las heridas se cuentan y no todas las flores brotan al mismo tiempo. Cada persona tiene su historia, su proceso y su manera de florecer.`
@@ -1251,7 +1251,7 @@ No eres una mala persona por dedicarte un tiempo para ti. Tampoco eres una mala 
 Recuerda: no eres todo lo que tus pensamientos te hacen creer.`
     },
 
-{
+    {
         tipo: "capitulo",
         numero: "Capítulo XIII",
         titulo: "El amor y el valor de la familia",
