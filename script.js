@@ -1252,12 +1252,34 @@ Recuerda: no eres todo lo que tus pensamientos te hacen creer.`
     },
 
     {
+        tipo: "reflexion",
+        titulo: "La luz que llevas dentro",
+        texto: `Ojalá la vida te abrace en todos esos días en que nadie lo haga, que nunca te falten motivos para sonreír y que, incluso cuando el mundo se apague, encuentres luz dentro de ti.
+
+Y si algún día dudas de lo mucho que vales, recuerda que hasta las estrellas son hermosas sin saber que alguien las contempla.`
+    },
+
+    {
         tipo: "capitulo",
         numero: "Capítulo XIII",
         titulo: "El amor y el valor de la familia",
         descripcion:
             "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos.",
         frase: "La familia es una historia compartida que merece cuidado, amor y reconocimiento."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Las espinas de una rosa",
+        texto: `Toda rosa tiene sus espinas. Muéstrame cuáles son las tuyas y yo te mostraré unas manos dispuestas a acompañarte incluso en tus momentos difíciles.`
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Encontrarte en todas partes",
+        texto: `A veces no te extraño por estar lejos; te extraño porque todo me habla de ti: una canción, un atardecer, una calle y hasta el silencio me recuerda a ti.
+
+Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas partes; porque aunque mis ojos no puedan verte, mi corazón encuentra mil formas de recordarte.`
     },
 
     {
