@@ -118,18 +118,6 @@ const paginas = [
 
     {
         tipo: "reflexion",
-        titulo: "Una nueva oportunidad",
-        texto: `
-            Dios siempre te da otra oportunidad. Cuando menos lo esperas,
-            la vida te regala una nueva oportunidad para ser feliz, para
-            empezar de nuevo y para corregir lo que salió mal.
-            No te rindas, porque lo que para ti parece el fin,
-            para Dios puede ser un nuevo comienzo.
-        `
-    },
-
-    {
-        tipo: "reflexion",
         titulo: "La fe también exige acción",
         texto: "“Reza como si todo dependiera de Dios... Pero actúa como si todo dependiera de ti.” —Anónimo\n\nConfiar no es cruzarse de brazos. Pedir ayuda al cielo no significa abandonar tu tarea en la tierra. Esta frase nos recuerda que fe y acción no son opuestas, sino aliadas.\n\nLa fe te da dirección. La acción, el camino.\n\nEsperar sin moverte es miedo disfrazado de espiritualidad. Moverte sin confiar es ego disfrazado de valentía.\n\nHoy, haz ambas cosas: eleva tu mirada, pero también tus pasos.\n\nDios abrirá las puertas, pero tú debes llamar."
     },
@@ -167,7 +155,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Las puertas que Dios abre",
         texto: `
-            La puerta que te abriré es mucho más grande que la que se cerró. No te lamentes, no mires atrás con tristeza ni insistas en retener lo que ya terminó. Si la cerré fue porque no sostenía tu propósito ni te llevaría al destino que tengo preparado para ti. Si permití que se terminara fue porque algo infinitamente mayor, más valioso y lleno de bendición viene en camino.
+            A veces, el final de una etapa puede abrir espacio para un nuevo comienzo. No te aferres a lo que ya terminó ni mires atrás con tristeza permanente. Date tiempo para comprender lo ocurrido, aprender de la experiencia y reconocer las nuevas oportunidades que puedan aparecer.
         `
     },
 
@@ -175,7 +163,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "La alegría del arrepentimiento",
         texto: `
-            Del mismo modo les digo que habrá más alegría en los cielos por un pecador que se arrepiente, que por 99 personas justas que no deben arrepentirse.
+            «Les digo que habrá más alegría en el cielo por un pecador que se arrepiente que por noventa y nueve justos que no necesitan arrepentirse». (Lucas 15:7, paráfrasis).
         `
     },
 
@@ -325,17 +313,6 @@ const paginas = [
             pero no quieren que seas más que ellos. Hay personas que te quieren bien,
             pero no soportan verte crecer. Cuidado con quién compartes tus sueños,
             porque algunos sonríen contigo pero no celebran tus victorias.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "La envidia no detiene tu camino",
-        texto: `
-            El odio de los falsos es la prueba de que vas por el camino correcto.
-            Cuando los que no te conocen te juzgan, y los que se dicen amigos te
-            envidian, no es fracaso: es señal de que estás avanzando.
-            Quien no brilla, siempre querrá apagar la luz de los demás.
         `
     },
 
@@ -506,7 +483,7 @@ const paginas = [
         titulo: "El tiempo es la verdadera riqueza",
         destacada: true,
         texto: `
-            La vida no es solo trabajar; hay que dejarle un buen capítulo para la locura que tenga cada uno. Porque una cosa que haces por obligación, no sos libre; sos libre cuando gastas tiempo de tu vida en cosas que a ti te motivan, que te gustan. Entonces no es solo una cuestión de riqueza, es una cuestión de felicidad, porque pasas por la vida y tú no compras con plata, compras con el tiempo de tu vida que gastaste para tener esa plata. Pero el tiempo de la vida no se repone. La vida es una aventura, y no queda tiempo de tu vida para gastarlo en los afectos; al final es lo único que te vas a llevar.
+            La vida no consiste solamente en trabajar. También necesitamos reservar tiempo para aquello que nos inspira, nos alegra y nos permite compartir con quienes queremos. El dinero puede recuperarse; el tiempo, no. Por eso, la riqueza también consiste en decidir con conciencia cómo usamos nuestros días y en no dejar para después los afectos que dan sentido a nuestra vida.
         `
     },
 
@@ -863,21 +840,6 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
 
     {
         tipo: "reflexion",
-        titulo: "Todavía puedes",
-        texto: `
-            El error más grande no es fallar. El error más grande es creer
-            que no puedes.
-
-            Una vez que te convences de que no eres capaz, dejas de intentarlo.
-            Fallar es parte del camino. Rendirse antes de empezar es el verdadero
-            fracaso.
-
-            Nunca te digas "no puedo". Di: "aún no puedo, pero lo lograré".
-        `
-    },
-
-    {
-        tipo: "reflexion",
         titulo: "Levántate",
         texto: `
             Levántate. No importa cuántas veces caigas, ni cuánto te duela.
@@ -1067,7 +1029,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
             Si no proteges tu centro, perderás tu batalla.
 
             Tu centro es tu paz, tus principios, tu esencia.
-            Si lo dejas que se contamine, que se rompa, que se lleve,
+            Si permites que las dificultades te aparten de tus valores,
             ya no eres tú.
 
             Todo lo externo puede cambiar, pero tu centro debe permanecer firme.
@@ -1194,14 +1156,6 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         titulo: "El arrepentimiento de lo que nunca intentamos",
         texto: `
             Algún día vas a recordar esta etapa de tu vida y desearás haber hecho algunas cosas de otra manera. Vas a pensar en ese proyecto que nunca comenzaste, en aquella habilidad que siempre quisiste desarrollar, en las veces que sabías que debías cambiar pero preferiste esperar. Y quizás lo más doloroso no sea recordar los errores que cometiste, sino darte cuenta de que hubo cosas que ni siquiera intentaste. No fracasaste en ellas; simplemente las dejaste pendientes, hasta que la vida siguió avanzando sin esperarte, porque el tiempo tiene una característica que deberías tomar mucho más en serio.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "El peso del arrepentimiento",
-        texto: `
-            ¿Sabes qué puede pesar más que un error? El arrepentimiento de mirar atrás y pensar: «Debí haberlo intentado». En lugar de arriesgarlo todo impulsivamente, atrévete a dar hoy un primer paso sensato hacia aquello que valoras.
         `
     },
 
