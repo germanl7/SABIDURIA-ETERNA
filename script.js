@@ -259,7 +259,7 @@ const paginas = [
             
             No importa cuán difícil sea la batalla que estés enfrentando, no estás solo.
             
-            Yo, prometo estar a tu lado, fortalecerte y sostenerte.
+            Dios promete estar a tu lado, fortalecerte y sostenerte.
             
             Cuando sientas que ya no puedes más, recuerda que mi poder es mayor que cualquier dificultad.
             
@@ -617,7 +617,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Como un atardecer y un amanecer",
-        texto: "Eres tan bonita como un atardecer, y brillas tan hermoso como el amanecer, que me gustaría permanecer siempre en tu ser."
+        texto: "Eres tan bonita como un atardecer y brillas tan hermosa como el amanecer. Me gustaría permanecer siempre a tu lado."
     },
 
     {
@@ -679,7 +679,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Cuando el silencio habla",
         texto: `
-            Mi silencio es la peor versión de mi. Porque a mi me encanta habar, Reír, Bromear. Hacer ruido de mil formas y cuando llega el silencio,Es porque algo se rompió dentro de mi. 
+            Mi silencio es mi peor versión, porque a mí me encanta hablar, reír y bromear; hacer ruido de mil formas. Cuando llega el silencio, es porque algo dentro de mí necesita atención. 
         `
     },
 
@@ -816,7 +816,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "La fuerza que aprendí de mi madre",
         texto: `
-            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos sus lágrimas y esas batallas que libró en silencio,De ella aprendí ser fuerte, a levantarme después de cada caída y a nunca rendirme.Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mi gracias Dios por darme una madre como ella Te amo mamita.
+            Fui criado por una mujer que, aunque la vida no siempre la trató bien, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos, sus lágrimas y las batallas que libró en silencio. De ella aprendí a ser fuerte, a levantarme después de cada caída y a no rendirme. Quizá no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Si hoy soy quien soy, es porque llevo un pedacito de ella en mí. Gracias a Dios por darme una madre como ella. Te amo, mamita.
         `
     },
 
@@ -910,7 +910,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "Agradecer haberlo atravesado",
         texto: `
-            Cuando este año termine, no voy a celebrarlo; voy a agradecer haberlo atravesado. Me golpeó, me rompió, me obligó a reconstruirme y, en el proceso, me enseñó quién soy y qué realmente importa. No fue un año fácil, pero sí uno que me cambio.
+            Cuando este año termine, no voy a celebrar que haya pasado; voy a agradecer haberlo atravesado. Fue un periodo difícil que me obligó a reconstruirme y, en el proceso, me enseñó quién soy y qué realmente importa. No fue un año fácil, pero sí uno que me cambió.
         `
     },
 
@@ -918,7 +918,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "Sigue de pie y actúa",
         texto: `
-            Aunque no vea resultados, siga de pie y actúe. No se rinda y actúe. Nadie le aplaude, siga de pie. Estás cansado: levántese y actúe. Resista y siga de pie, aunque duela, aunque nadie crea en usted. Y si te comienzan a llamar loco, siga solo, sin voltear atrás, porque el que se mueve al final llega más lejos que el que espera señales.
+            Aunque no veas resultados, sigue de pie y actúa. No te rindas. Aunque nadie te aplauda y estés cansado, continúa avanzando con paciencia. No necesitas demostrarle nada a los demás: concéntrate en tus objetivos y da un paso a la vez. La constancia puede llevarte más lejos que esperar el momento perfecto.
         `
     },
 
@@ -953,56 +953,41 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
 
     {
         tipo: "reflexion",
-        titulo: "Nietzsche — Propósito y sentido",
+        titulo: "Nietzsche — La felicidad y la superación",
+        referencia: "Reflexión basada en una idea de El Anticristo, §2; no es una cita textual.",
         texto: `
-            Nietzsche lo descubrió: no buscas felicidad. Buscas poder,
-            propósito y sentido.
+            Nietzsche relacionó la felicidad con la sensación de crecimiento y superación. En El Anticristo, §2, vincula la felicidad con sentir que aumenta la propia fuerza y que se supera una resistencia.
 
-            La felicidad es solo el efecto secundario de sentir que avanzas.
-            No persigas la felicidad directamente: se escapa.
-
-            Persigue metas, supera retos, vive con propósito.
-            Y cuando menos lo esperes, la felicidad vendrá sola.
+            Esta idea no significa buscar poder sobre otras personas. Puede entenderse como una invitación a desarrollar nuestras capacidades, afrontar dificultades y superarnos sin convertir la vida en una competencia permanente.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Nietzsche — Ser diferente",
+        titulo: "La libertad de pensar por uno mismo",
+        referencia: "Reflexión contemporánea; no es una cita textual de Nietzsche.",
         texto: `
-            Nietzsche criticó a quienes buscan la seguridad a costa de su libertad.
+            Pensar por uno mismo exige examinar las ideas que recibimos y atrevernos a cambiar de opinión cuando encontramos mejores razones. No se trata de llevar la contraria a los demás, sino de no entregarles nuestra capacidad de juicio.
 
-            Decía: el hombre que no se atreve a ser diferente,
-            se convierte en esclavo de la opinión ajena.
-
-            No vivas para complacer a la multitud. No dejes que el miedo
-            te robe la originalidad.
-
-            Quien prefiere la comodidad a su esencia,
-            pierde lo único que de verdad tiene: sí mismo.
+            Escucha distintas perspectivas, conserva tu criterio y procura que tus decisiones reflejen tus principios, no solamente el deseo de agradar.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Maquiavelo — Guarda tus pensamientos",
+        titulo: "La prudencia al compartir tus planes",
+        referencia: "Reflexión contemporánea; no es una cita textual de Maquiavelo.",
         texto: `
-            Maquiavelo dijo: Nunca reveles completamente tu pensamiento.
-            Deja que los demás crean que te entienden, pero nunca dejes
-            que sepan todo lo que sabes.
-
-            Quien conoce todos tus planes, tiene poder sobre ti.
-            Mantén cierta distancia, guarda tus secretos y nunca des toda
-            tu verdad a quien no ha demostrado merecerla.
+            No es necesario contar todos tus proyectos a cualquier persona. Antes de compartir algo importante, piensa si esa persona sabrá escucharte con respeto y discreción. La prudencia no consiste en desconfiar de todo el mundo, sino en elegir con cuidado qué compartes y con quién.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Maquiavelo — Lo material",
+        titulo: "Maquiavelo — El patrimonio y el poder",
+        referencia: "Nicolás Maquiavelo, El príncipe, capítulo XVII.",
         texto: `
-            Maquiavelo dijo: Los hombres olvidan más rápido la muerte de su padre
-            que la pérdida de su patrimonio.
+            Maquiavelo escribió que los hombres olvidan más pronto la muerte de su padre que la pérdida de su patrimonio. La frase aparece en el capítulo XVII de El príncipe, en el contexto de su advertencia a los gobernantes sobre no apoderarse de los bienes de sus súbditos.
 
             La naturaleza humana es así: muchos valoran más lo material que lo espiritual.
 
@@ -1013,62 +998,41 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
 
     {
         tipo: "reflexion",
-        titulo: "Maquiavelo — Amistades desiguales",
+        titulo: "La amistad y la conveniencia",
+        referencia: "Reflexión contemporánea; no es una cita de Maquiavelo.",
         texto: `
-            Maquiavelo dijo: No seas amigo de alguien que tiene más poder que tú,
-            sin que te necesite.
-
-            Porque cuando ya no le sirvas, te olvidará más rápido de lo que te conoció.
-
-            La amistad desigual no dura. Si solo tú das y el otro solo recibe,
-            no es amistad: es conveniencia.
+            Una amistad pierde equilibrio cuando una persona solo da y la otra únicamente recibe. La diferencia de recursos o responsabilidades no impide una amistad sincera; lo importante es que exista respeto, consideración y reciprocidad.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Maquiavelo — Las dos caras",
+        titulo: "Las apariencias y los hechos",
+        referencia: "Reflexión contemporánea; no es una cita textual de Maquiavelo.",
         texto: `
-            Maquiavelo dijo: La gente tiene dos caras.
-
-            Una cuando te necesita, y otra cuando ya le diste todo.
-            No te sorprendas, solo viste la que quiso mostrarte.
-
-            No te fíes de quien te sonríe solo cuando algo quiere.
-            Observa cómo trata a los demás cuando nada necesita.
-            Ahí está su verdadera cara.
+            Las palabras pueden causar una buena impresión, pero son las acciones las que permiten conocer mejor a una persona. Observa si existe coherencia entre lo que alguien promete y lo que hace, sin juzgar únicamente por una impresión o un momento aislado.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Séneca — La felicidad interior",
+        titulo: "Séneca — La felicidad y la virtud",
+        referencia: "Reflexión inspirada en De vita beata (Sobre la vida feliz); no es una cita textual.",
         texto: `
-            Séneca dijo: La felicidad no es algo que se consigue,
-            sino algo que se aprende.
+            En Sobre la vida feliz, Séneca examina qué significa vivir bien y relaciona la felicidad con la sabiduría y la virtud. Desde esa perspectiva, una vida valiosa no depende únicamente de las circunstancias externas: también importa cómo pensamos, elegimos y actuamos.
 
-            No busques la felicidad fuera de ti: está dentro.
-            No depende de lo que te pase, sino de cómo reaccionas
-            a lo que te pasa.
-
-            La verdadera fuerza no es controlar lo que nos rodea,
-            sino dominar lo que llevamos dentro.
+            La serenidad no consiste en controlar todo lo que sucede, sino en cultivar el juicio y el carácter para responder de la mejor manera posible.
         `
     },
 
     {
         tipo: "reflexion",
-        titulo: "Marco Aurelio — El miedo al futuro",
+        titulo: "Marco Aurelio — No te inquietes por el futuro",
+        referencia: "Paráfrasis inspirada en Meditaciones, libro 7, §8; no es una cita textual.",
         texto: `
-            Marco Aurelio dijo: Le tienes miedo a algo que no existe.
+            No permitas que el futuro te inquiete antes de tiempo. Si llega aquello que hoy te preocupa, podrás afrontarlo con la misma razón que te ayuda a responder a las dificultades del presente.
 
-            El futuro aún no sucede, y cuando llegue, será tal como tú
-            lo enfrentes, no como lo imaginas.
-
-            El miedo vive en el futuro, no en el presente.
-            Sufres por algo que quizás nunca pase.
-
-            El ahora es tuyo.
+            Atiende lo que está en tus manos ahora y no conviertas todas las posibilidades en certezas. Prepararte con serenidad es más útil que sufrir por adelantado.
         `
     },
 
@@ -1076,13 +1040,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "Estoicismo — Todo está conectado",
         texto: `
-            La ley estoica de la Sympatheia dice: Tú eres parte del todo,
-            y el todo está en ti.
-
-            Lo que haces a los demás, te lo haces a ti mismo.
-            El universo está conectado. No estás solo ni separado.
-
-            Todo lo que das, vuelve. Todo lo que hieres, te duele.
+            La sympatheia era una idea del estoicismo antiguo que expresaba la interconexión de todas las partes del universo. Desde esa perspectiva, nuestras acciones afectan a otras personas y al mundo que compartimos. No significa que todo lo que hacemos vuelva automáticamente a nosotros, sino que formamos parte de una realidad relacionada.
         `
     },
 
@@ -1119,19 +1077,12 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
 
     {
         tipo: "reflexion",
-        titulo: "Sócrates y el valor de pedir ayuda",
+        titulo: "Sócrates y el valor de reconocer lo que no sabemos",
+        referencia: "Reflexión inspirada en el método socrático; no es una cita histórica.",
         texto: `
-            Sócrates probablemente consideraría que pedir ayuda no es una señal de debilidad, sino una muestra de reconocer los límites del propio conocimiento.
+            La filosofía de Sócrates destaca la importancia de examinar nuestras propias ideas y reconocer los límites de nuestro conocimiento. Desde esa perspectiva, pedir orientación no es una señal de debilidad: puede ser una forma honesta de aprender.
 
-            Una de las características de su filosofía era reconocer que uno puede estar equivocado o no saber algo. Desde esa perspectiva, sería contradictorio pretender saberlo todo y rechazar ayuda simplemente por orgullo.
-
-            Además, Sócrates entendía el aprendizaje como algo que ocurre mediante el diálogo. Preguntar, escuchar y aceptar que otra persona puede enseñarnos son formas de acercarnos al conocimiento.
-
-            Pero también haría una distinción: pedir ayuda no significa entregar completamente tu responsabilidad a otra persona. Puedes recibir orientación, consejo o conocimiento, pero sigues siendo responsable de examinarlo y decidir cómo actuar.
-
-            Y podría preguntarte:
-
-            "¿Qué es más ignorante: reconocer que no sabes, o fingir que sabes para no tener que pedir ayuda?"
+            El diálogo, las preguntas y la disposición a revisar lo que creemos saber ayudan a acercarnos a una comprensión más clara. Escuchar a otras personas no significa entregarles nuestras decisiones; significa considerar sus razones y pensar por cuenta propia.
         `
     },
 
@@ -1250,7 +1201,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "El peso del arrepentimiento",
         texto: `
-            Sabes qué duele más que un puñetazo? El arrepentimiento: llegar a viejo, mirar atrás y decir «debí haberlo intentado». Ese dolor no se quita con nada. Arriésgalo todo hoy.
+            ¿Sabes qué puede pesar más que un error? El arrepentimiento de mirar atrás y pensar: «Debí haberlo intentado». En lugar de arriesgarlo todo impulsivamente, atrévete a dar hoy un primer paso sensato hacia aquello que valoras.
         `
     },
 
@@ -1258,7 +1209,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "El poder del enfoque y la perseverancia",
         texto: `
-            La obsesión vence absolutamente todo. La gente te dirá que vayas con calma, que todo llega a su tiempo... mentira. Nada llega solo; nada. Las cosas grandes solo le llegan al que las persigue sin descanso. La obsesión no es locura, es enfoque total.
+            La constancia puede llevarte más lejos que esperar a que todo llegue por sí solo. Avanzar requiere paciencia, enfoque y esfuerzo, pero también descanso y equilibrio. No confundas la perseverancia con exigirte sin medida: un objetivo importante se construye paso a paso.
         `
     },
 
