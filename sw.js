@@ -6,6 +6,7 @@ const APP_FILES = [
   BASE + "style.css",
   BASE + "style.css?v=colores-originales-1",
   BASE + "style.css?v=dorado-original-restaurado-1",
+  BASE + "style.css?v=dorado-logo-1",
   BASE + "script.js",
   BASE + "script.js?v=revision-libro-5",
   BASE + "Sabidur%C3%ADa%20Eterna_%20Luz%20y%20Reflexi%C3%B3n.png",
