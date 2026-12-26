@@ -556,8 +556,8 @@ const paginas = [
         numero: "Capítulo VII",
         titulo: "Amor y emociones",
         descripcion:
-            "Reflexiones sobre el amor, el miedo a perder y la verdadera compañía.",
-        frase: "El amor se comprende mejor en la presencia, el respeto y la compañía sincera."
+            "Reflexiones sobre el amor, las emociones, los vínculos y el valor de la familia.",
+        frase: "El amor se expresa en el respeto, la compañía sincera y el cuidado de quienes forman parte de nuestra vida."
     },
 
 {
@@ -744,6 +744,79 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         referencia: "Club del Escritor de la vida",
         texto: `
             Cómo le digo a mi mente que deje de pensarte. A mi corazón que deje de extrañarte. A mis ojos que dejen de buscarte. Al silencio que deje de nombrarte. A mi insomnio que deje de recordarte. A mi alma que deje de añorarte.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Las espinas de una rosa",
+        texto: `Toda rosa tiene sus espinas. Muéstrame cuáles son las tuyas y yo te mostraré unas manos dispuestas a acompañarte incluso en tus momentos difíciles.`
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Encontrarte en todas partes",
+        texto: `A veces no te extraño por estar lejos; te extraño porque todo me habla de ti: una canción, un atardecer, una calle y hasta el silencio me recuerda a ti.
+
+Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas partes; porque aunque mis ojos no puedan verte, mi corazón encuentra mil formas de recordarte.`
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Mi mujer fuerte",
+        texto: "Casi no te lo conté, pero gracias por cuidar tan bien de mí. Siempre serás la primera persona que amé y admiré. Siempre serás mi ejemplo de perseverancia...\n\nMI MUJER FUERTE...."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Mi madre, mi luz y mi orgullo",
+        texto: "Mamita, tú eres mi luz en la oscuridad, mi orgullo, mi todo. Te amo más que a mi vida, mamá. "
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Gracias por tus oraciones, mamita",
+        texto: "Gracias, mamita, por tus oraciones, por tu amor y por siempre pedirle a Dios por mí. Tenerte en mi vida es mi mayor bendición. Te amo mucho."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El amor incondicional de una madre",
+        destacada: true,
+        texto: `
+            Mamá, gracias por darme lo que nunca nadie podrá darme jamás: tus palabras sinceras y tu amor incondicional. Te amo, mami.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Todo lo que soy lleva tu huella",
+        texto: `
+            Mamá, hoy quiero recordarte cuánto te admiro y te agradezco por cada sacrificio, cada consejo y cada momento en que estuviste a mi lado. Todo lo que soy lleva tu huella. Te quiero mucho, hoy y siempre.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El amor más grande de mi vida",
+        texto: `
+            Que si amo a mi madre... yo la adoro. Eso es lo más lindo que tengo en la vida. ¿Y cómo no dar la vida por ella, si ella me la dio?
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Una historia que nos une: mis hermanos",
+        texto: `
+            Para mis hermanos: solo nosotros sabemos lo que vivimos, lo que tuvimos, lo que nos faltó y los recuerdos que marcaron nuestra infancia. Nos une mucho más que la sangre; nos une una historia que nadie más podrá entender. Los amo, y deseo de corazón verlos felices, cumpliendo sus sueños y recibiendo todo lo bonito que merecen.
+        `
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La fuerza que aprendí de mi madre",
+        texto: `
+            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos sus lágrimas y esas batallas que libró en silencio,De ella aprendí ser fuerte, a levantarme después de cada caída y a nunca rendirme.Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mi gracias Dios por darme una madre como ella Te amo mamita.
         `
     },
 
@@ -1337,88 +1410,6 @@ Y si algún día dudas de lo mucho que vales, recuerda que hasta las estrellas s
     },
 
     {
-        tipo: "capitulo",
-        numero: "Capítulo XIII",
-        titulo: "El amor y el valor de la familia",
-        descripcion:
-            "Palabras de gratitud, amor y reconocimiento para una madre y para los hermanos.",
-        frase: "La familia es una historia compartida que merece cuidado, amor y reconocimiento."
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Las espinas de una rosa",
-        texto: `Toda rosa tiene sus espinas. Muéstrame cuáles son las tuyas y yo te mostraré unas manos dispuestas a acompañarte incluso en tus momentos difíciles.`
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Encontrarte en todas partes",
-        texto: `A veces no te extraño por estar lejos; te extraño porque todo me habla de ti: una canción, un atardecer, una calle y hasta el silencio me recuerda a ti.
-
-Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas partes; porque aunque mis ojos no puedan verte, mi corazón encuentra mil formas de recordarte.`
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Mi mujer fuerte",
-        texto: "Casi no te lo conté, pero gracias por cuidar tan bien de mí. Siempre serás la primera persona que amé y admiré. Siempre serás mi ejemplo de perseverancia...\n\nMI MUJER FUERTE...."
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Mi madre, mi luz y mi orgullo",
-        texto: "Mamita, tú eres mi luz en la oscuridad, mi orgullo, mi todo. Te amo más que a mi vida, mamá. "
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Gracias por tus oraciones, mamita",
-        texto: "Gracias, mamita, por tus oraciones, por tu amor y por siempre pedirle a Dios por mí. Tenerte en mi vida es mi mayor bendición. Te amo mucho."
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "El amor incondicional de una madre",
-        destacada: true,
-        texto: `
-            Mamá, gracias por darme lo que nunca nadie podrá darme jamás: tus palabras sinceras y tu amor incondicional. Te amo, mami.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Todo lo que soy lleva tu huella",
-        texto: `
-            Mamá, hoy quiero recordarte cuánto te admiro y te agradezco por cada sacrificio, cada consejo y cada momento en que estuviste a mi lado. Todo lo que soy lleva tu huella. Te quiero mucho, hoy y siempre.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "El amor más grande de mi vida",
-        texto: `
-            Que si amo a mi madre... yo la adoro. Eso es lo más lindo que tengo en la vida. ¿Y cómo no dar la vida por ella, si ella me la dio?
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "Una historia que nos une: mis hermanos",
-        texto: `
-            Para mis hermanos: solo nosotros sabemos lo que vivimos, lo que tuvimos, lo que nos faltó y los recuerdos que marcaron nuestra infancia. Nos une mucho más que la sangre; nos une una historia que nadie más podrá entender. Los amo, y deseo de corazón verlos felices, cumpliendo sus sueños y recibiendo todo lo bonito que merecen.
-        `
-    },
-
-    {
-        tipo: "reflexion",
-        titulo: "La fuerza que aprendí de mi madre",
-        texto: `
-            Fui criado por una mujer que, aunque la vida no siempre la trató bonito, nunca dejó de darlo todo por sus hijos. Vi sus sacrificios, sus desvelos sus lágrimas y esas batallas que libró en silencio,De ella aprendí ser fuerte, a levantarme después de cada caída y a nunca rendirme.Quizás no tuvo todo lo que merecía, pero nos dio mucho más de lo que tenía. Y si hoy soy quien soy, es porque llevo un pedacito de ella en mi gracias Dios por darme una madre como ella Te amo mamita.
-        `
-    },
-
-    {
         tipo: "editorial",
         seccion: "SOBRE ESTA OBRA",
         titulo: "Una obra para seguir creciendo",
@@ -1520,7 +1511,148 @@ const CLAVE_LECTURA_TITULO = "sabiduriaEterna_ultimaPaginaTitulo";
 const CLAVE_FAVORITOS = "sabiduriaEterna_favoritos";
 const CLAVE_CAPITULOS_VISITADOS = "sabiduriaEterna_capitulosVisitados";
 
-const VERSION_CONTENIDO = "9";
+const VERSION_CONTENIDO = "10";
+const TITULOS_PAGINAS_VERSION_9 = [
+    "Una invitación a la sabiduría",
+    "A quienes buscan comprender",
+    "Una verdad para comenzar",
+    "El comienzo de un camino interior",
+    "Dios, fe y oración",
+    "Fuerza, amor y dominio propio",
+    "La promesa de Rut",
+    "La juventud y sus decisiones",
+    "Una nueva oportunidad",
+    "La fe también exige acción",
+    "Oración de agradecimiento",
+    "Confía y deja que Dios actúe",
+    "Una oración por los tiempos que vienen",
+    "El Padre nuestro",
+    "Las puertas que Dios abre",
+    "La alegría del arrepentimiento",
+    "Dios transforma nuestro corazón",
+    "Nunca olvides agradecer a Dios",
+    "Oración para comenzar el día",
+    "El Señor es mi pastor",
+    "Vivir para agradar a Dios",
+    "Salmo 71:1-8",
+    "No tengas miedo: Dios está contigo",
+    "Valor propio",
+    "Tu verdadero valor",
+    "No te destruyas por los demás",
+    "Una mujer maravillosa",
+    "Relaciones y entorno",
+    "No todos somos iguales",
+    "Cuando tu crecimiento incomoda",
+    "La envidia no detiene tu camino",
+    "No necesitas explicarte",
+    "No se puede volar junto a quienes te despluman",
+    "Cuando la oscuridad revela las compañías",
+    "Una persona con quien hablar sin máscaras",
+    "El poder del silencio",
+    "Aléjate de quien te resta",
+    "Generosidad y nobleza",
+    "La constancia del bien",
+    "El regalo más valioso",
+    "La riqueza de poder ayudar",
+    "La verdadera clase",
+    "Bondad con límites",
+    "Propósito y libertad",
+    "Tu propio propósito",
+    "Aprender a decir no",
+    "El tiempo es la verdadera riqueza",
+    "El valor de atreverse a cambiar",
+    "Pensamiento crítico",
+    "Pensar antes de creer",
+    "Leer de derecha a izquierda",
+    "Amor y emociones",
+    "El sol, la noche y tú",
+    "El capítulo más hermoso",
+    "Un amor sin juegos",
+    "Qué hermoso fue enamorarme de ti",
+    "Siempre serás mi persona favorita",
+    "Una historia que elijo creer",
+    "Si no eres el amor de mi vida",
+    "Bonita",
+    "Amarte fue mi castigo",
+    "Como un atardecer y un amanecer",
+    "Las almas que se reconocen",
+    "El amor es paciente y verdadero",
+    "Hermosa ante los ojos de Dios",
+    "El miedo a perder",
+    "El amor que permanece",
+    "La tristeza también tiene su momento",
+    "Cuando el silencio habla",
+    "Un mundo sin tu risa",
+    "Encontrarte antes",
+    "Lo que nunca llegamos a ser",
+    "Decir que me gustas se queda pequeño",
+    "Cómo dejar de pensarte",
+    "Fortaleza y resiliencia",
+    "Aún quedan momentos hermosos",
+    "Cuida lo que tendrás mañana",
+    "No entregues tu paz",
+    "Todavía puedes",
+    "Levántate",
+    "Jamás te des por vencido",
+    "Agradecer haberlo atravesado",
+    "Sigue de pie y actúa",
+    "La victoria y la derrota",
+    "Sabiduría de los filósofos",
+    "Ser mejor y saberlo demasiado",
+    "El pozo y el agua",
+    "Nietzsche — Propósito y sentido",
+    "Nietzsche — Ser diferente",
+    "Maquiavelo — Guarda tus pensamientos",
+    "Maquiavelo — Lo material",
+    "Maquiavelo — Amistades desiguales",
+    "Maquiavelo — Las dos caras",
+    "Séneca — La felicidad interior",
+    "Marco Aurelio — El miedo al futuro",
+    "Estoicismo — Todo está conectado",
+    "Estoicismo — No sufras antes de tiempo",
+    "Estoicismo — Protege tu centro",
+    "Sócrates y el valor de pedir ayuda",
+    "La sabiduría se vive",
+    "Nunca dejes de aprender",
+    "Disciplina y éxito",
+    "La dificultad de hoy, la facilidad de mañana",
+    "La disciplina transforma",
+    "Prepárate antes de la oportunidad",
+    "Empieza hoy",
+    "La persistencia y la confianza en uno mismo",
+    "El arrepentimiento de lo que nunca intentamos",
+    "El peso del arrepentimiento",
+    "El poder del enfoque y la perseverancia",
+    "Verdad y sinceridad",
+    "La verdad no necesita memoria",
+    "Lo que callas también habla",
+    "La confianza se construye con coherencia",
+    "Crecimiento personal",
+    "Soltar para volver a florecer",
+    "Quejarse sin cambiar también es aceptar",
+    "Confía en tu propio proceso",
+    "Habla con tus demonios",
+    "Cambia tu mirada",
+    "Desde el fondo solo queda subir",
+    "El carácter se construye cada día",
+    "El tiempo de florecer",
+    "Date tiempo para ti",
+    "La luz que llevas dentro",
+    "El amor y el valor de la familia",
+    "Las espinas de una rosa",
+    "Encontrarte en todas partes",
+    "Mi mujer fuerte",
+    "Mi madre, mi luz y mi orgullo",
+    "Gracias por tus oraciones, mamita",
+    "El amor incondicional de una madre",
+    "Todo lo que soy lleva tu huella",
+    "El amor más grande de mi vida",
+    "Una historia que nos une: mis hermanos",
+    "La fuerza que aprendí de mi madre",
+    "Una obra para seguir creciendo",
+    "El camino continúa",
+    "SABIDURÍA ETERNA"
+];
 const TITULOS_PAGINAS_VERSION_8 = [
     "Una invitación a la sabiduría",
     "A quienes buscan comprender",
@@ -2322,7 +2454,9 @@ function migrarDatosGuardados() {
         const versionAnterior = localStorage.getItem(CLAVE_VERSION_CONTENIDO) || "1";
         if (versionAnterior === VERSION_CONTENIDO) return;
 
-        const titulosAnteriores = versionAnterior === "8"
+        const titulosAnteriores = versionAnterior === "9"
+            ? TITULOS_PAGINAS_VERSION_9
+            : versionAnterior === "8"
             ? TITULOS_PAGINAS_VERSION_8
             : versionAnterior === "7"
             ? TITULOS_PAGINAS_VERSION_7
