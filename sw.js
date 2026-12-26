@@ -1,4 +1,4 @@
-const CACHE_NAME = "sabiduria-eterna-v71";
+const CACHE_NAME = "sabiduria-eterna-v72";
 const BASE = self.registration.scope;
 const APP_FILES = [
   BASE,
@@ -10,6 +10,7 @@ const APP_FILES = [
   BASE + "script.js?v=revision-libro-5",
   BASE + "Sabidur%C3%ADa%20Eterna_%20Luz%20y%20Reflexi%C3%B3n.png",
   BASE + "favicon.svg",
+  BASE + "logo-sabiduria.svg",
   BASE + "icon-192.png",
   BASE + "icon-512.png",
   BASE + "manifest.webmanifest"
