@@ -2742,3 +2742,9 @@ body,
 @media(prefers-reduced-motion:reduce) {
   #libro .pagina.pasando-adelante,#libro .pagina.pasando-atras { animation:none!important; }
 }
+
+
+/* Emblema oficial de Sabiduría Eterna */
+#libro .marca-libro { display:flex; align-items:center; justify-content:center; gap:9px; }
+#libro .marca-libro .logo-marca { display:block; width:30px; height:30px; object-fit:contain; flex:0 0 30px; filter:drop-shadow(0 0 7px rgba(204,157,76,.28)); }
+@media(max-width:700px) { #libro .marca-libro { gap:6px; } #libro .marca-libro .logo-marca { width:25px; height:25px; flex-basis:25px; } }
