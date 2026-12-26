@@ -131,7 +131,7 @@ const paginas = [
     {
         tipo: "reflexion",
         titulo: "Confía y deja que Dios actúe",
-        texto: "ÉXODO 14:14\n\n“Jehová peleará por vosotros, y vosotros estaréis tranquilos.”\n\nNo te desesperes, no cargues con un peso que tú solo no te corresponde, hoy tu deber es soltar el control, mantener la paz y confiar, deja que Dios se encargue de tus batallas, la victoria ya está asegurada para ti."
+        texto: "Éxodo 14:14\n\n«Jehová peleará por vosotros, y vosotros estaréis tranquilos».\n\nNo te desesperes ni cargues tú solo con lo que no te corresponde. Procura mantener la calma, actuar con prudencia y confiar en Dios. La fe también puede ayudarte a encontrar serenidad en medio de las dificultades."
     },
 
     {
@@ -1155,7 +1155,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "El arrepentimiento de lo que nunca intentamos",
         texto: `
-            Algún día vas a recordar esta etapa de tu vida y desearás haber hecho algunas cosas de otra manera. Vas a pensar en ese proyecto que nunca comenzaste, en aquella habilidad que siempre quisiste desarrollar, en las veces que sabías que debías cambiar pero preferiste esperar. Y quizás lo más doloroso no sea recordar los errores que cometiste, sino darte cuenta de que hubo cosas que ni siquiera intentaste. No fracasaste en ellas; simplemente las dejaste pendientes, hasta que la vida siguió avanzando sin esperarte, porque el tiempo tiene una característica que deberías tomar mucho más en serio.
+            Algún día recordarás esta etapa de tu vida y quizá pensarás en algunas cosas que te habría gustado hacer de otra manera: aquel proyecto que no comenzaste, esa habilidad que querías desarrollar o los cambios que pospusiste. A veces no lamentamos tanto los errores cometidos como las oportunidades que nunca nos atrevimos a explorar. El tiempo sigue avanzando; por eso, cuando algo sea importante para ti, considera dar el primer paso mientras tengas la oportunidad.
         `
     },
 
