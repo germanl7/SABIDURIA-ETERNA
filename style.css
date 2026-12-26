@@ -2744,27 +2744,3 @@ body,
 }
 
 
-/* Emblema oficial de Sabiduría Eterna */
-#libro .marca-libro { display:flex; align-items:center; justify-content:center; gap:9px; }
-#libro .marca-libro .logo-marca { display:block; width:30px; height:30px; object-fit:contain; flex:0 0 30px; filter:drop-shadow(0 0 7px rgba(204,157,76,.28)); }
-@media(max-width:700px) { #libro .marca-libro { gap:6px; } #libro .marca-libro .logo-marca { width:25px; height:25px; flex-basis:25px; } }
-
-
-/* Emblema visible también en la portada principal */
-.portada-clicable { position: relative; }
-.logo-portada {
-  position: absolute;
-  z-index: 8;
-  top: clamp(12px, 2.8vw, 22px);
-  right: clamp(12px, 2.8vw, 22px);
-  width: clamp(48px, 8vw, 66px);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  padding: 4px;
-  border: 1px solid rgba(214, 170, 88, .82);
-  border-radius: 50%;
-  background: rgba(8, 7, 5, .86);
-  box-shadow: 0 3px 16px rgba(0,0,0,.72), 0 0 15px rgba(190,145,65,.25);
-  pointer-events: none;
-}
