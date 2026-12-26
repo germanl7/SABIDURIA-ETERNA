@@ -95,6 +95,27 @@ const paginas = [
         frase: "La fe se fortalece cuando la esperanza se convierte en oración y nuestras acciones reflejan lo que creemos."
     },
 
+{
+        tipo: "reflexion",
+        titulo: "Fuerza, amor y dominio propio",
+        referencia: "Reflexión basada en 2 Timoteo 1:7.",
+        texto: "La Escritura nos recuerda que Dios no nos ha dado un espíritu de cobardía, sino de poder, amor y dominio propio. Cuando aparezcan el miedo o la incertidumbre, recuerda que puedes buscar en la fe la fortaleza para actuar con serenidad, amor y sabiduría."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La promesa de Rut",
+        referencia: "Rut 1:16-17.",
+        texto: "«A donde tú vayas, iré yo, y donde vivas, viviré. Tu pueblo será mi pueblo, y tu Dios será mi Dios». Estas palabras expresan la lealtad y el compromiso de Rut con Noemí. Nos recuerdan el valor de acompañar a quienes amamos con fidelidad y respeto."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "La juventud y sus decisiones",
+        referencia: "Reflexión basada en Eclesiastés 11:9-10.",
+        texto: "Joven, disfruta de tu juventud y alegra tu corazón. Sigue tus caminos con responsabilidad, pero recuerda que tus decisiones tienen importancia. Aparta de tu vida aquello que te hace daño y procura vivir cada etapa con alegría, conciencia y sabiduría."
+    },
+
     {
         tipo: "reflexion",
         titulo: "Una nueva oportunidad",
@@ -288,6 +309,12 @@ const paginas = [
         descripcion:
             "Sobre las personas que nos rodean, sus intenciones y nuestros límites.",
         frase: "Las personas que elegimos cerca también influyen en el camino que construimos."
+    },
+
+{
+        tipo: "reflexion",
+        titulo: "No todos somos iguales",
+        texto: "No todas las personas mienten ni todos actuamos de la misma manera. Cada quien demuestra con sus decisiones lo que valora, lo que está dispuesto a cuidar y aquello que puede perder. No permitas que una mala experiencia te haga desconfiar de todo el mundo; aprende a observar los hechos y a dar confianza con prudencia."
     },
 
     {
@@ -711,6 +738,12 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         frase: "La fortaleza no consiste en no caer, sino en aprender y continuar."
     },
 
+{
+        tipo: "reflexion",
+        titulo: "Aún quedan momentos hermosos",
+        texto: "Aún te quedan momentos hermosos por vivir. Lo mejor de tu historia no tiene por qué haber ocurrido ya. Aunque hoy atravieses una etapa difícil, todavía puedes conocer nuevos lugares, aprender, descubrir oportunidades y encontrar motivos para agradecer. No confundas una temporada complicada con todo lo que puede llegar a ser tu vida."
+    },
+
     {
         tipo: "reflexion",
         titulo: "Cuida lo que tendrás mañana",
@@ -811,6 +844,20 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         descripcion:
             "Pensamientos atribuidos a grandes pensadores sobre la vida, el carácter y el sentido.",
         frase: "Los grandes pensadores nos dejan preguntas que cada generación debe volver a examinar."
+    },
+
+{
+        tipo: "reflexion",
+        titulo: "Ser mejor y saberlo demasiado",
+        referencia: "Relato tradicional sobre la humildad.",
+        texto: "Un monje alcanzó una disciplina que nadie en su monasterio igualaba. Ayunaba más, meditaba durante más horas y procuraba no cometer errores. Con los años, comenzó a mirar a los demás por encima del hombro. Su orgullo terminó alejándolo de aquello que debía cultivar: la humildad.\n\nLa enseñanza es sencilla: esforzarse por mejorar es valioso, pero sentirse superior por ello puede convertir una virtud en motivo de soberbia. Ser mejor no significa creerse más que los demás."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El pozo y el agua",
+        referencia: "Cuento tradicional atribuido a Birbal.",
+        texto: "Un hombre vendió su pozo a otro, pero al día siguiente regresó para cobrarle por el agua que permanecía dentro. «Te vendí el pozo, no el agua», afirmó. El comprador acudió a Birbal, quien le respondió al vendedor que, si el agua era suya y el pozo pertenecía al comprador, debía pagar por ocuparlo o retirar el agua.\n\nQuien intenta aprovecharse de los demás mediante trampas puede terminar atrapado en sus propias contradicciones. La honestidad también consiste en respetar los acuerdos."
     },
 
     {
@@ -1038,6 +1085,12 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         frase: "La disciplina convierte las intenciones en pasos y los pasos en resultados."
     },
 
+{
+        tipo: "reflexion",
+        titulo: "La dificultad de hoy, la facilidad de mañana",
+        texto: "Las excusas hacen que hoy sea fácil, pero mañana más difícil. La disciplina hace que hoy sea difícil, pero mañana más fácil. Cada pequeño esfuerzo que realizas con constancia puede convertirse en una oportunidad y en una capacidad que antes no tenías."
+    },
+
     {
         tipo: "reflexion",
         titulo: "La disciplina transforma",
@@ -1170,6 +1223,12 @@ Que tienes esa bonita manera de aparecer en mis pensamientos y convertir cualqui
         descripcion:
             "Cambiar nuestra mirada, aprender de las caídas y construir carácter.",
         frase: "Crecer es revisar nuestras ideas y permitir que la experiencia nos enseñe."
+    },
+
+{
+        tipo: "reflexion",
+        titulo: "Soltar para volver a florecer",
+        texto: "Los árboles dejan caer sus hojas en otoño, quizás para recordarnos que soltar no significa perder, sino prepararnos para volver a florecer. Hay etapas que terminan y cambios que no podemos evitar. Aceptarlos con paciencia también forma parte de crecer."
     },
 
     {
