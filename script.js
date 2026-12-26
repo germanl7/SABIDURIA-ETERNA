@@ -171,7 +171,7 @@ const paginas = [
         tipo: "reflexion",
         titulo: "Dios transforma nuestro corazón",
         texto: `
-            Un humano no puede cambiar verdaderamente por sí solo; necesita reconocer que hay alguien más grande que él: Dios, nuestro Creador. Porque podemos tener dinero, inteligencia, fuerza y muchas capacidades, pero si no tenemos a Dios en nuestro corazón, siempre habrá algo que nos hará falta. Dios no nos creó para vivir haciendo daño, guardando rencor, envidiando al prójimo o creyéndonos superiores a los demás. Nos creó para amar, perdonar, ayudar, ser humildes y hacer el bien incluso cuando nadie nos está mirando. Recuerda algo: no se trata de ser perfectos, se trata de reconocer nuestros errores, arrepentirnos y permitir que Dios transforme nuestro corazón. Porque el verdadero cambio no comienza cuando cambia el mundo que nos rodea, sino cuando dejamos que Dios cambie lo que llevamos dentro.
+            Una persona no siempre puede transformar por sí sola todos sus hábitos; desde la fe, puede encontrar orientación en Dios, a quien reconoce como su Creador. Porque podemos tener dinero, inteligencia, fuerza y muchas capacidades, pero si no tenemos a Dios en nuestro corazón, siempre habrá algo que nos hará falta. Dios no nos creó para vivir haciendo daño, guardando rencor, envidiando al prójimo o creyéndonos superiores a los demás. Nos creó para amar, perdonar, ayudar, ser humildes y hacer el bien incluso cuando nadie nos está mirando. Recuerda algo: no se trata de ser perfectos, se trata de reconocer nuestros errores, arrepentirnos y permitir que Dios transforme nuestro corazón. Porque el verdadero cambio no comienza cuando cambia el mundo que nos rodea, sino cuando dejamos que Dios cambie lo que llevamos dentro.
         `
     },
 
@@ -1068,15 +1068,7 @@ Qué curioso es amar a la distancia, no tenerte cerca y encontrarte en todas par
         tipo: "reflexion",
         titulo: "Nunca dejes de aprender",
         texto: `
-            La verdadera sabiduría no está en saberlo todo,
-            sino en saber que siempre puedes aprender.
-
-            Cada día es una nueva oportunidad para entender un poco más la vida.
-            Nadie lo sabe todo.
-
-            Quien cree saberlo todo, dejó de aprender.
-            Mantén la humildad: el universo es inmenso,
-            y siempre hay algo nuevo que descubrir.
+            La verdadera sabiduría no consiste en saberlo todo, sino en reconocer que siempre podemos aprender. Cada día ofrece una oportunidad para comprender un poco más la vida. Nadie lo sabe todo; por eso, mantener la humildad y la curiosidad nos permite seguir descubriendo.
         `
     },
 
