@@ -38,7 +38,7 @@ jobs:
           const missing = [...new Set([...js.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map(x => x[1]).filter(id => !ids.includes(id)))];
           if (missing.length) throw new Error('Referencias DOM sin elemento: ' + missing.join(', '));
           const chapters = [...js.matchAll(/tipo:\s*["']capitulo["']/g)].length;
-          if (chapters !== 13) throw new Error('Se esperaban 13 capítulos y se encontraron ' + chapters);
+          if (chapters !== 12) throw new Error('Se esperaban 12 capítulos y se encontraron ' + chapters);
           if (manifest.start_url !== './' || manifest.scope !== './') throw new Error('El alcance del manifiesto no coincide con GitHub Pages.');
           for (const match of html.matchAll(/(?:src|href)=["']([^"']+)["']/g)) {
             const raw = match[1];
@@ -49,5 +49,5 @@ jobs:
           for (const match of js.matchAll(/["'](Musica_[^"']+\.m4a)["']/g)) {
             if (!fs.existsSync(match[1])) throw new Error('Audio no encontrado: ' + match[1]);
           }
-          console.log('Validación correcta: DOM, manifiesto, 13 capítulos y recursos locales.');
+          console.log('Validación correcta: DOM, manifiesto, 12 capítulos y recursos locales.');
           NODE
