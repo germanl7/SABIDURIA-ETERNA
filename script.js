@@ -560,6 +560,24 @@ const paginas = [
         frase: "El amor se comprende mejor en la presencia, el respeto y la compañía sincera."
     },
 
+{
+        tipo: "reflexion",
+        titulo: "El sol, la noche y tú",
+        texto: "Me enamoré del sol, sabiendo que anochecería. Después me enamoré de la noche, sabiendo que amanecería. Más tarde me enamoré de ti, aun sabiendo que quizá nunca sentirías lo mismo. Y aunque presentía que podía doler, tardé en comprender que no debía entregar mis ilusiones a quien no podía corresponderlas."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "El capítulo más hermoso",
+        texto: "Fuiste el capítulo más hermoso de mi historia, pero también uno de los más difíciles de cerrar. Hay personas que dejan recuerdos importantes, aunque sus caminos ya no continúen junto al nuestro."
+    },
+
+    {
+        tipo: "reflexion",
+        titulo: "Un amor sin juegos",
+        texto: "En mis planes no está jugar contigo ni mucho menos lastimarte. Quiero construir un cariño sincero, en el que haya respeto, confianza y libertad para que ambos podamos ser nosotros mismos."
+    },
+
     {
         tipo: "reflexion",
         titulo: "Qué hermoso fue enamorarme de ti",
